@@ -1,0 +1,29 @@
+---
+interface Props {
+  active?: 'home' | 'projects' | 'learning' | 'colophon'
+}
+
+const { active = 'home' } = Astro.props
+const isHome = active === 'home'
+---
+
+<header class="ds-header">
+  <div class="ds-header-inner">
+    <a class="ds-brand" href="/">
+      <span class="ds-signal" aria-hidden="true"></span>
+      <span>MTEIXIDO.DEV</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <ul class="ds-nav-list">
+        <li><a class="ds-nav-link" href={isHome ? '#about' : '/#about'}>Perfil</a></li>
+        <li><a class="ds-nav-link" href={isHome ? '#projects' : '/#projects'} aria-current={active === 'projects' ? 'page' : undefined}>Proyectos</a></li>
+        <li><a class="ds-nav-link" href={isHome ? '#formacion' : '/#formacion'}>Formación</a></li>
+        <li><a class="ds-nav-link" href="/genai/" aria-current={active === 'learning' ? 'page' : undefined}>GenAI</a></li>
+        <li><a class="ds-nav-link" href="/colophon/" aria-current={active === 'colophon' ? 'page' : undefined}>Colofón</a></li>
+        <li><a class="ds-nav-link" href={isHome ? '#contact' : '/#contact'}>Contacto</a></li>
+        <li><button type="button" class="ds-kbd-btn" data-cmdk-open aria-label="Abrir paleta de comandos rápidos">Ctrl+K</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ds-scroll-progress" data-scroll-progress aria-hidden="true"></div>
+</header>

@@ -1,0 +1,36 @@
+schema_version: 1
+task_id: "20261225-technical-pm-positioning-and-cv"
+review_status: pending
+summary: "Reposition the Datasheet Industrial portfolio around Technical Product Manager (product, multicloud infrastructure, applied AI) and add a downloadable single-page ATS CV PDF."
+knowledge_delta:
+  added_nodes:
+    - path: "public/cv-marc-teixido.pdf"
+      fact: "Single-page A4 ATS-friendly Spanish CV generated directly from src/data/portfolio.ts and linked from Hero, About, Footer, Colophon, CommandPalette and /llms.txt."
+      evidence: "scripts/generate-public-assets.mjs; tests/static-output.test.ts; tests/e2e/site.spec.ts"
+    - path: "scripts/generate-public-assets.mjs"
+      fact: "Deterministic Playwright + esbuild generator emitting public/og-card.png (1200x630) from public/og-card.svg and public/cv-marc-teixido.pdf (single-page A4) from src/data/portfolio.ts."
+      evidence: "scripts/generate-public-assets.mjs"
+  changed_nodes:
+    - path: "src/data/portfolio.ts"
+      fact: "Owner-approved HR repositioning (2026-12-25): Technical Product Manager at Taurus Research & Development (roadmap IoT multiplataforma, uso/observabilidad, gestión de infraestructura multicloud con modernización en Terraform como hito y ciberseguridad), previous role at MCSystems (único desarrollador interno, Python/Django, MQTT, modelos estadísticos predictivos), availability (Remoto · Híbrido Barcelona · Lleida), three pillars (Producto y negocio, Base técnica y cloud, IA aplicada y prototipado), recruiter capabilities list, project stacks (Ainkii Astro+FastAPI/Python; ButiPunt Astro client-side validated in a 100-person tournament in Granyena de les Garrigues), and downloadable CV PDF."
+      evidence: "Owner HR interview and approval on 2026-12-25; src/data/portfolio.ts; tests/unit/profile.test.ts"
+    - path: "src/components/HeroSection.astro"
+      fact: "Displays availability/location/CET metadata, updates the 3-way lens switcher to Resumen 30s, Producto y Negocio, and Cloud e IA aplicada, promotes Descargar CV (PDF) as a signal CTA, and removes the low-activity GitHub link from recruiter surfaces."
+      evidence: "src/components/HeroSection.astro; tests/e2e/site.spec.ts; tests/e2e/performance.spec.ts"
+    - path: "src/components/AboutSection.astro"
+      fact: "Updates the 4-stage interactive bridge inspector, expands .profile-facts to three desktop columns, adds a Capacidades y stack card, and includes a CV PDF download action."
+      evidence: "src/components/AboutSection.astro; src/index.css; tests/e2e/site.spec.ts"
+    - path: "src/components/SiteFooter.astro"
+      fact: "Targets Technical Product Manager opportunities (remoto, híbrido Barcelona, Lleida) with email, copy email, CV PDF download, and LinkedIn."
+      evidence: "src/components/SiteFooter.astro; src/components/CommandPalette.astro"
+    - path: "public/og-card.svg"
+      fact: "Datasheet Industrial social card and its rendered PNG updated to Technical Product Manager · Producto digital, multicloud e IA aplicada."
+      evidence: "public/og-card.svg; public/og-card.png; tests/static-output.test.ts"
+  deprecated_nodes: []
+  adr_needed: false
+  adr_reason: "Preserves the Datasheet Industrial design system, static Astro architecture, and existing routes while adding a static downloadable CV asset."
+  design_changed: false
+  design_notes: "Uses existing Datasheet Industrial colors, typography, chips, and 3-column desktop grid extension for .profile-facts."
+  stale_knowledge: []
+reviewed_by: ""
+reviewed_at: null

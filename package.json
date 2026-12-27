@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "test:container": "bash scripts/verify-container-image.sh",
     "measure:assets": "node scripts/measure-route-assets.mjs",
+    "generate:motion": "node scripts/generate-project-motion.mjs",
     "benchmark:lighthouse": "node scripts/benchmark-lighthouse.mjs",
     "verify:agents": "python3 .agents/scripts/validate_design.py .agents/DESIGN.md && python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
     "verify": "npm run verify:agents && npm run check && npm run test:unit && npm run build && npm run test:static && npm run measure:assets"

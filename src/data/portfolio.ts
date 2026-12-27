@@ -1,5 +1,5 @@
-export const PROFILE_SOURCE_ID = 'profile-2026-09-16' as const
-export const PROJECT_SOURCE_ID = 'public-projects-2026-09-16' as const
+export const PROFILE_SOURCE_ID = 'profile-2026-12-25' as const
+export const PROJECT_SOURCE_ID = 'public-projects-2026-12-25' as const
 
 export type ProfileFact = {
   label: string
@@ -19,6 +19,11 @@ export type Experience = {
   sourceId: typeof PROFILE_SOURCE_ID
 }
 
+export type ProjectMotionChapter = {
+  time: number
+  label: string
+}
+
 export type Project = {
   id: 'ainkii' | 'butipunt'
   canonicalName: string
@@ -29,11 +34,20 @@ export type Project = {
   website: string
   websiteLabel: string
   logo: { src: string; width: number; height: number }
+  motion: {
+    video: string
+    poster: string
+    durationSeconds: number
+    summary: string
+    chapters: ProjectMotionChapter[]
+  }
   href: string
   teaser: string
   description: string
   focus: string
   tags: string[]
+  stack: string[]
+  proof: string
   audience: string
   model: string[]
   capabilities: string[]
@@ -52,6 +66,8 @@ export type ProfessionalProfile = {
     fullName: string
     displayName: string
     location: string
+    availability: string
+    focus: string
     headline: string
     positioning: string
     summary: string
@@ -63,6 +79,7 @@ export type ProfessionalProfile = {
     }
   }
   facts: ProfileFact[]
+  capabilities: string[]
   experience: Experience[]
   education: {
     qualification: string
@@ -80,6 +97,8 @@ export type ProfessionalProfile = {
   contacts: {
     email: string
     linkedin: string
+    cvPdf: string
+    cvFilename: string
   }
   knowledgePolicy: {
     unknownAnswer: string
@@ -90,57 +109,74 @@ export type ProfessionalProfile = {
 export const professionalProfile: ProfessionalProfile = {
   source: {
     id: PROFILE_SOURCE_ID,
-    reviewedAt: '2026-09-16',
+    reviewedAt: '2026-12-25',
     visibility: 'public',
-    authority: 'Fuente factual proporcionada por Marc Teixidó Rosauro.',
+    authority: 'Fuente factual revisada con Marc Teixidó Rosauro.',
   },
   identity: {
     fullName: 'Marc Teixidó Rosauro',
     displayName: 'Marc Teixidó',
     location: 'Balaguer, Lleida',
-    headline: 'Ingeniero de software y responsable de proyectos IT',
-    positioning: 'Ingeniería de software y gestión de proyectos IT con orientación a producto',
-    summary: 'Desarrollo software y lidero proyectos IT, conectando necesidades de negocio, decisiones técnicas y entrega. Mi experiencia combina desarrollo full-stack con la gestión del roadmap, la coordinación entre departamentos y la ejecución con desarrolladores externos.',
-    aboutIntro: 'Mi trayectoria combina desarrollo de aplicaciones de negocio, migración de plataformas y responsabilidad sobre un producto IoT. Además, desarrollo productos propios, manteniendo una práctica técnica activa y una perspectiva que conecta software, producto y negocio.',
+    availability: 'Remoto · Híbrido Barcelona · Lleida',
+    focus: 'Producto · Negocio · IA aplicada',
+    headline: 'Technical Product Manager · Producto digital, cloud e IA aplicada',
+    positioning: 'Technical Product Manager con base de ingeniería en Python, experiencia en entornos multicloud y enfoque práctico en IA aplicada',
+    summary: 'Con base real de ingeniería en Python e IoT, lidero producto digital multiplataforma e infraestructura multicloud conectando negocio, métricas y criterio técnico, apoyándome en flujos modernos de IA y agentes para validar y construir soluciones con rapidez.',
+    aboutIntro: 'Venir del código me permite priorizar con criterio realista, medir el coste técnico de cada decisión y apoyarme en la IA para pasar antes de la idea a algo usable.',
     seo: {
-      title: 'Marc Teixidó — Ingeniería de software y proyectos IT',
-      description: 'Desarrollo full-stack, orientación a producto y gestión de proyectos IT. Experiencia, proyectos y formación de Marc Teixidó.',
-      imageAlt: 'Marc Teixidó — Ingeniero de software y responsable de proyectos IT, con experiencia en desarrollo full-stack y gestión del roadmap.',
+      title: 'Marc Teixidó — Technical Product Manager · Producto, cloud e IA aplicada',
+      description: 'Technical Product Manager con base de ingeniería en Python, experiencia en producto IoT, infraestructura multicloud y enfoque práctico en IA aplicada.',
+      imageAlt: 'Marc Teixidó — Technical Product Manager especializado en producto digital, arquitectura multicloud e IA aplicada.',
     },
   },
   facts: [
     {
-      label: 'Desarrollo de software',
-      value: 'Full-stack',
-      context: 'Aplicaciones de negocio con Django, procesos asíncronos, datos y despliegues.',
+      label: 'Producto y negocio',
+      value: 'Roadmap y métricas',
+      context: 'Definición de roadmap, descubrimiento y priorización de producto desde métricas de uso, observabilidad y objetivos de dirección, negocio y distribuidores.',
     },
     {
-      label: 'Gestión de proyectos IT',
-      value: 'Roadmap y ejecución',
-      context: 'Coordinación entre departamentos y desarrolladores externos, desde las necesidades de producto hasta las entregas.',
+      label: 'Base técnica y cloud',
+      value: 'Cloud y criterio técnico',
+      context: 'Base en desarrollo Python/Django, gestión directa de infraestructura multicloud, revisión técnica (incluido TypeScript) y despliegues multiplataforma.',
     },
+    {
+      label: 'IA aplicada y prototipado',
+      value: 'LLMs y agentes',
+      context: 'Uso avanzado de modelos, agentes de desarrollo y automatización para diseñar, prototipar y llevar a producción productos reales con rapidez.',
+    },
+  ],
+  capabilities: [
+    'Roadmap y descubrimiento',
+    'Métricas y observabilidad',
+    'Infraestructura multicloud',
+    'Python · FastAPI · Django',
+    'TypeScript (revisión técnica)',
+    'Astro',
+    'IoT y MQTT',
+    'LLMs y flujos agénticos',
   ],
   experience: [
     {
       id: 'current-it-projects',
       company: 'Taurus Research & Development',
-      role: 'Responsable de proyectos IT',
-      startDate: '2025',
+      role: 'Technical Product Manager',
+      startDate: '2025-06',
       endDate: null,
-      period: '2025 — Actualidad',
+      period: 'Jun 2025 — Actualidad',
       location: 'Cataluña',
-      summary: 'Soy responsable del roadmap de un producto IoT con servicios web, móviles y cloud. Coordino su ejecución con desarrolladores externos y hago seguimiento de las entregas. Trabajo con atención al cliente, marketing y comercial para traducir las necesidades del producto en prioridades de desarrollo. Colaboro también con dirección y distribuidores en un entorno internacional. Además, incorporo automatizaciones con IA en procesos de documentación, contenido y monitorización.',
+      summary: 'Propongo y lidero el roadmap de un producto IoT multiplataforma (web, app móvil, cloud y firmware), alineando prioridades entre dirección, áreas de negocio y distribuidores internacionales. Analizo métricas de uso y observabilidad del sistema para detectar oportunidades de mejora, priorizar el backlog y validar decisiones de producto. Traduzco necesidades de negocio en especificaciones técnicas acotadas, reviso arquitectura e implementaciones (incluido TypeScript) y asumo los despliegues en producción. Gestiono la infraestructura multicloud del producto; lideré su modernización y estandarización con Terraform, la actualización de dependencias críticas y la auditoría de ciberseguridad del sistema. Diseño e implanto flujos con IA para automatizar documentación, generación de contenido y monitorización operativa.',
       sourceId: PROFILE_SOURCE_ID,
     },
     {
       id: 'mcsystems',
       company: 'MCSystems',
-      role: 'Desarrollador full-stack con Django',
+      role: 'Ingeniero de software full-stack (Python / Django)',
       startDate: '2022-09',
       endDate: '2025-06',
-      period: '2022 — 2025',
+      period: 'Sep 2022 — Jun 2025',
       location: 'Cataluña',
-      summary: 'Fui responsable de la migración de la plataforma interna de la empresa. Desarrollé funcionalidades de CRM y ERP con Django, procesos asíncronos con Celery y RabbitMQ, dashboards y modelos predictivos sobre datos de sensores. Gestioné también despliegues, migraciones y entornos de pruebas y producción.',
+      summary: 'Único desarrollador interno de la startup, colaborando directamente con dirección para definir y construir la evolución técnica de la plataforma IoT. Lideré la migración de la plataforma interna (CRM y ERP en Python y Django con procesos asíncronos en Celery y RabbitMQ), asumiendo despliegues y entornos de pruebas y producción. Diseñé e integré la arquitectura de ingesta MQTT para sensores IoT dentro de la plataforma. Desarrollé paneles de seguimiento y modelos estadísticos predictivos sobre datos de consumo para anticipar reposiciones y planificar entregas en granjas, aportando un argumento comercial clave para grandes integradoras.',
       sourceId: PROFILE_SOURCE_ID,
     },
   ],
@@ -149,79 +185,110 @@ export const professionalProfile: ProfessionalProfile = {
     institution: 'Universitat de Lleida',
     startYear: 2018,
     endYear: 2022,
-    context: 'El grado me dio una base transversal en electrónica, automatización y programación. Orienté mis optativas hacia el Internet de las Cosas (IoT), la programación y las comunicaciones.',
+    context: 'Base transversal en ingeniería, programación y comunicaciones. Orienté las optativas hacia el Internet de las Cosas (IoT), la programación y los sistemas conectados.',
   },
   languages: [
-    { language: 'Catalán', level: 'Nativo', context: 'Uso habitual en entornos personales y profesionales.' },
-    { language: 'Español', level: 'Nativo', context: 'Uso habitual en entornos personales y profesionales.' },
-    { language: 'Inglés', level: 'Uso profesional', context: 'Reuniones, documentación y comunicación técnica con equipos y distribuidores internacionales.' },
+    { language: 'Catalán', level: 'Nativo', context: '' },
+    { language: 'Español', level: 'Nativo', context: '' },
+    { language: 'Inglés', level: 'Uso profesional técnico', context: 'Reuniones técnicas, documentación y comunicación habitual con equipos y distribuidores internacionales.' },
   ],
   projects: [
+    {
+      id: 'butipunt',
+      canonicalName: 'ButiPunt',
+      aliases: [],
+      category: 'Producto web en producción',
+      status: 'Disponible',
+      availability: 'Aplicación pública y gratuita. Validada en directo en un torneo presencial de 100 personas en Granyena de les Garrigues.',
+      website: 'https://butipunt.mteixido.dev/',
+      websiteLabel: 'Abrir ButiPunt',
+      logo: { src: '/media/projects/butipunt-logo.svg', width: 320, height: 100 },
+      motion: {
+        video: '/media/projects/butipunt-demo.webm',
+        poster: '/media/projects/butipunt-poster.webp',
+        durationSeconds: 14,
+        summary: 'Recorrido animado de ButiPunt: alta de parejas sin registro, anotación de resultados con empates, clasificación en directo por victorias, diferencia y puntos a favor, y proyección de mesas a pantalla completa.',
+        chapters: [
+          { time: 0, label: '01 · Preparación' },
+          { time: 3.3, label: '02 · Mesas y clasificación' },
+          { time: 8.2, label: '03 · Proyección en sala' },
+          { time: 11.4, label: '04 · Validado en directo' },
+        ],
+      },
+      href: '/proyectos/butipunt/',
+      teaser: 'He diseñado y construido una aplicación web sin registro para organizar torneos presenciales de butifarra: parejas, mesas, rondas, resultados y clasificación con guardado local.',
+      description: 'He diseñado y construido ButiPunt para llevar la organización de un torneo presencial de butifarra de principio a fin. Reúne parejas, mesas, rondas y clasificación en directo mientras las partidas se juegan en la mesa.',
+      focus: 'El juego, en la mesa. El torneo, organizado.',
+      tags: ['Astro (client-side)', 'Sin backend ni registro', 'Guardado local'],
+      stack: ['Astro (client-side)', 'Sin backend', 'Guardado local'],
+      proof: 'Utilizada en producción en un torneo presencial de 100 personas en Granyena de les Garrigues.',
+      audience: 'Personas que organizan torneos presenciales de butifarra por parejas.',
+      model: ['Parejas', 'Rondas', 'Resultados', 'Clasificación'],
+      capabilities: [
+        'Crear un torneo con nombre, número de rondas y los dos jugadores de cada pareja, con guardado automático en el navegador.',
+        'Sortear la primera ronda, ajustar emparejamientos si hace falta y proyectar las mesas asignadas a pantalla completa.',
+        'Anotar y confirmar resultados (incluidos empates), corregir los de la ronda actual y consultar rondas anteriores.',
+        'Actualizar la clasificación en directo por victorias, diferencia de puntos y puntos totales a favor para preparar las siguientes rondas.',
+      ],
+      principle: 'Las partidas se juegan en la mesa; la aplicación lleva la organización.',
+      sourceId: PROJECT_SOURCE_ID,
+    },
     {
       id: 'ainkii',
       canonicalName: 'Ainkii',
       aliases: ['Ainki'],
-      category: 'Producto educativo personal',
+      category: 'Producto educativo con IA',
       status: 'En desarrollo',
       availability: 'Presentación y demo públicas. Aplicación interna en desarrollo, todavía sin acceso público.',
       website: 'https://ainkii.mteixido.dev/',
       websiteLabel: 'Ver presentación y demo',
       logo: { src: '/media/projects/ainkii-logo.svg', width: 320, height: 100 },
+      motion: {
+        video: '/media/projects/ainkii-demo.webm',
+        poster: '/media/projects/ainkii-poster.webp',
+        durationSeconds: 14,
+        summary: 'Recorrido animado de Ainkii: lectura del temario con requisitos previos, práctica con tarjetas vinculadas, estadísticas de constancia de 16 semanas e IA editorial con revisión docente obligatoria.',
+        chapters: [
+          { time: 0, label: '01 · Temario conectado' },
+          { time: 3.5, label: '02 · Tarjetas y constancia' },
+          { time: 7.4, label: '03 · IA editorial + revisión' },
+          { time: 11.6, label: '04 · Control humano' },
+        ],
+      },
       href: '/proyectos/ainkii/',
-      teaser: 'Desarrollo una plataforma educativa que conecta contenidos, tarjetas de práctica y seguimiento del aprendizaje para alumnos y academias. La propuesta incorpora IA para preparar materiales bajo revisión docente.',
-      description: 'Estoy desarrollando Ainkii para conectar lo que una academia enseña con lo que sus alumnos comprenden y practican: temarios estructurados, tarjetas vinculadas al contenido y seguimiento del aprendizaje.',
+      teaser: 'Diseño y construyo una plataforma educativa que conecta contenidos, tarjetas de práctica y seguimiento del aprendizaje para alumnos y academias, con IA editorial bajo revisión docente.',
+      description: 'Diseño y construyo Ainkii para conectar lo que una academia enseña con lo que sus alumnos comprenden y practican: temarios estructurados con requisitos, tarjetas vinculadas y seguimiento real del aprendizaje.',
       focus: 'Entender, practicar y reconocer el avance.',
-      tags: ['Aprendizaje conectado', 'IA editorial', 'Alumnos y academias'],
+      tags: ['Astro · FastAPI / Python', 'IA editorial', 'Revisión docente'],
+      stack: ['Astro', 'FastAPI', 'Python'],
+      proof: 'Presentación y demostración pública del flujo editorial asistido por IA con control humano.',
       audience: 'Alumnos que estudian con su academia y docentes que preparan y acompañan ese recorrido.',
       model: ['Temarios', 'Temas', 'Conocimientos', 'Tarjetas de aprendizaje'],
       capabilities: [
-        'Organizar temarios en temas y conocimientos conectados mediante relaciones y requisitos.',
-        'Practicar con tarjetas vinculadas a los conocimientos leídos y orientar el repaso según los resultados.',
-        'Consultar lecturas, práctica y precisión para acompañar el progreso de cada alumno.',
-        'Preparar borradores a partir de fuentes PDF y vídeo, con propuestas de IA que se revisan antes de aplicarse.',
+        'Organizar temarios en temas y conocimientos conectados mediante relaciones y prerrequisitos que guían el orden de estudio.',
+        'Desbloquear tarjetas de práctica al leer cada conocimiento y sus requisitos, priorizando el repaso según resultados y fechas.',
+        'Seguir la constancia con lecturas, tarjetas practicadas, precisión y mapa de actividad de 16 semanas, además de conversaciones contextuales.',
+        'Generar borradores desde PDF, vídeo y plantillas, auditar el curso para proponer mejoras y revisar cada cambio antes de aplicarlo.',
       ],
       principle: 'El profesor decide los cambios.',
-      sourceId: PROJECT_SOURCE_ID,
-    },
-    {
-      id: 'butipunt',
-      canonicalName: 'ButiPunt',
-      aliases: [],
-      category: 'Gestión de torneos presenciales',
-      status: 'Disponible',
-      availability: 'Aplicación pública, sin registro. El torneo se guarda en el navegador del dispositivo.',
-      website: 'https://butipunt.mteixido.dev/',
-      websiteLabel: 'Abrir ButiPunt',
-      logo: { src: '/media/projects/butipunt-logo.svg', width: 320, height: 100 },
-      href: '/proyectos/butipunt/',
-      teaser: 'He creado una aplicación web para organizar torneos presenciales de butifarra: inscripción de parejas, emparejamientos, resultados y clasificación, sin registro y con guardado local.',
-      description: 'He creado ButiPunt para llevar la organización de un torneo de butifarra de principio a fin. Reúne parejas, mesas, rondas y clasificación, mientras las partidas se juegan presencialmente.',
-      focus: 'El juego, en la mesa. El torneo, organizado.',
-      tags: ['Torneos de butifarra', 'Sin registro', 'Guardado local'],
-      audience: 'Personas que organizan torneos presenciales de butifarra por parejas.',
-      model: ['Parejas', 'Rondas', 'Resultados', 'Clasificación'],
-      capabilities: [
-        'Crear un torneo con nombre, número de rondas y los dos jugadores de cada pareja.',
-        'Sortear la primera ronda y consultar las parejas asignadas a cada mesa.',
-        'Anotar y confirmar resultados, corregir los de la ronda actual y consultar rondas anteriores.',
-        'Actualizar la clasificación y preparar las siguientes rondas según victorias y puntos.',
-      ],
-      principle: 'Las partidas se juegan en la mesa; la aplicación lleva la organización.',
       sourceId: PROJECT_SOURCE_ID,
     },
   ],
   contacts: {
     email: '0865marc@gmail.com',
     linkedin: 'https://linkedin.com/in/marc-teixid%C3%B3-rosauro',
+    cvPdf: '/cv-marc-teixido.pdf',
+    cvFilename: 'Marc-Teixido-CV.pdf',
   },
   knowledgePolicy: {
     unknownAnswer: 'Ese dato no consta en el perfil público de Marc.',
     rules: [
       'Responder únicamente con hechos presentes en esta fuente pública.',
-      'No inferir empresas, tecnologías, cifras, resultados, disponibilidad o certificaciones.',
+      'No inferir empresas, tecnologías, cifras, resultados o certificaciones no acreditadas.',
       'Usar Ainkii como nombre canónico y tratar Ainki únicamente como alias histórico.',
       'No presentar el inglés como nativo o bilingüe.',
-      'No elevar el posicionamiento a experto en IA, AI leader, CTO o consultor sénior de IA.',
+      'No elevar el posicionamiento a investigador en IA, CTO o consultor sénior de IA.',
+      'No exponer infraestructura privada ni detalles internos de operación de Taurus.',
     ],
   },
 }

@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import CommandPalette from '../components/CommandPalette.astro'
+import { professionalProfile } from '../data/portfolio'
+
+const { contacts } = professionalProfile
+---
+
+<BaseLayout
+  title="Colofón técnico — Marc Teixidó"
+  description="Cómo está construido mteixido.dev: sistema Datasheet Industrial en Astro estático, accesibilidad, capa /llms.txt y retrato 3D procedural en WebGL."
+  canonicalPath="/colophon/"
+>
+  <SiteHeader active="colophon" />
+  <main>
+    <header class="ds-paper">
+      <div class="ds-container">
+        <a class="control" href="/">Volver al portfolio <span aria-hidden="true">↖</span></a>
+        <p class="ds-meta mt-8">ESPECIFICACIÓN TÉCNICA · MTEIXIDO.DEV</p>
+        <h1 data-route-heading tabindex="-1" class="ds-display mt-3">Colofón</h1>
+        <p class="ds-lead mt-5 max-w-3xl">
+          Esta web está diseñada como una hoja técnica viva: rápida, accesible, sin dependencias innecesarias y con visuales ligeros generados de forma local sin comprometer el rendimiento.
+        </p>
+      </div>
+    </header>
+
+    <section aria-labelledby="colophon-arch-title" class="ds-paper-plain border-t border-[#c8c5ba]">
+      <div class="ds-container">
+        <p class="section-kicker">01 · Arquitectura y presupuesto</p>
+        <h2 id="colophon-arch-title" class="ds-section-title mt-3">Menos capas, más control</h2>
+
+        <div class="ds-grid-2">
+          <article data-reveal class="ds-spec-card">
+            <p class="ds-meta">STACK ESTÁTICO</p>
+            <h3 class="mt-2 text-2xl font-semibold">Astro 7 sin framework cliente</h3>
+            <p class="mt-3 font-light leading-relaxed text-[#363632]">
+              Todo el contenido principal se renderiza como HTML estático con mejoras progresivas en TypeScript nativo: selector de perspectiva en el Hero, mapa interactivo de recorrido, paleta de comandos sobre <code class="article-inline-code">&lt;dialog&gt;</code> y laboratorios de LLMs.
+            </p>
+          </article>
+
+          <article data-reveal class="ds-spec-card">
+            <p class="ds-meta">TIPOGRAFÍA Y DISEÑO</p>
+            <h3 class="mt-2 text-2xl font-semibold">Datasheet Industrial</h3>
+            <p class="mt-3 font-light leading-relaxed text-[#363632]">
+              Inspirado en la claridad funcional de la instrumentación técnica: papel mate <code class="article-inline-code">#F3F2EE</code>, grafito <code class="article-inline-code">#141414</code>, un único acento señal <code class="article-inline-code">#FF5A1F</code> y tipografía Kanit alojada localmente sin peticiones remotas.
+            </p>
+          </article>
+
+          <article data-reveal class="ds-spec-card">
+            <p class="ds-meta">ACCESIBILIDAD Y MOVIMIENTO</p>
+            <h3 class="mt-2 text-2xl font-semibold">Utilizable sin JS y con teclado</h3>
+            <p class="mt-3 font-light leading-relaxed text-[#363632]">
+              Controles de al menos 44 px, contraste verificado con Axe, foco visible de alto contraste, transiciones nativas con <code class="article-inline-code">@view-transition</code> y pausa automática bajo <code class="article-inline-code">prefers-reduced-motion</code>.
+            </p>
+          </article>
+
+          <article data-reveal class="ds-spec-card">
+            <p class="ds-meta">CAPA PARA AGENTES</p>
+            <h3 class="mt-2 text-2xl font-semibold">Contexto estructurado en /llms.txt</h3>
+            <p class="mt-3 font-light leading-relaxed text-[#363632]">
+              Generado en tiempo de compilación desde la misma fuente tipada del portfolio junto con mi política pública de precisión, para que asistentes y herramientas consulten hechos verificados sin inferir datos privados.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a class="button-dark" href="/llms.txt">Abrir /llms.txt ↗</a>
+              <a class="control" href={contacts.cvPdf} download={contacts.cvFilename}>Descargar CV (PDF) ↓</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="assets-ia" aria-labelledby="colophon-assets-title" class="ds-dark scroll-mt-6">
+      <div class="ds-container">
+        <p class="section-kicker">02 · Visuales ligeros y rendimiento</p>
+        <h2 id="colophon-assets-title" class="ds-section-title mt-3">Retrato 3D y recorridos motion</h2>
+        <p class="ds-lead mt-4 max-w-3xl">
+          El retrato 3D del Hero ejecuta un busto procedural en WebGL puro sin dependencias externas, y las demostraciones de ButiPunt y Ainkii se generan de forma determinista y local en WebM VP9 con pósters WebP y carga diferida en viewport.
+        </p>
+
+        <div class="ds-grid-2">
+          <article data-reveal class="ds-spec-card ds-spec-card--dark">
+            <p class="ds-inspector-kicker">AVATAR 3D · HERO</p>
+            <h3 class="mt-2 text-2xl font-semibold">Retrato 3D en WebGL</h3>
+            <ul class="mt-4 space-y-2.5 text-sm font-light leading-relaxed text-[#d4d3cb]">
+              <li>· Geometría procedural propia (~24K vértices, sin Three.js ni activos remotos).</li>
+              <li>· Seguimiento sutil del cursor liderado por la mirada y parpadeo natural, sin distracciones ni controles superfluos.</li>
+              <li>· Fallback SVG inline sin JS/WebGL y pose estática respetando <code class="article-inline-code">prefers-reduced-motion</code>.</li>
+            </ul>
+          </article>
+
+          <article data-reveal class="ds-spec-card ds-spec-card--dark">
+            <p class="ds-inspector-kicker">VÍDEO MOTION · PROYECTOS</p>
+            <h3 class="mt-2 text-2xl font-semibold">Demos WebM VP9 deterministas</h3>
+            <ul class="mt-4 space-y-2.5 text-sm font-light leading-relaxed text-[#d4d3cb]">
+              <li>· Generados en local fotograma a fotograma para ButiPunt y Ainkii (Playwright + FFmpeg VP9 modo pantalla, 1920×1080, 14 s) con póster estático WebP.</li>
+              <li>· Carga diferida mediante <code class="article-inline-code">preload="none"</code> e <code class="article-inline-code">IntersectionObserver</code>: cero impacto en el presupuesto inicial de la portada.</li>
+              <li>· En <code class="article-inline-code">/genai/</code> los 3 recorridos visuales (Transformers, LoRA/QLoRA y SFT/Reward Modeling) son HTML/CSS/SVG nativos paso a paso para mantener nitidez vectorial, control del ritmo y lectura cómoda en móvil.</li>
+              <li>· Control accesible de pausa/reproducción, salto por escenas y fallback estático automático sin JS o bajo <code class="article-inline-code">prefers-reduced-motion</code>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </main>
+  <CommandPalette />
+</BaseLayout>

@@ -1,23 +1,14 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+const finePointer = matchMedia('(pointer: fine)').matches
 
+// 1. Progressive choreographed scroll reveals (CSS transition + delay)
 const reveal = (element: HTMLElement) => {
   if (element.classList.contains('revealed')) return
-  element.classList.add('revealed')
-  if (reducedMotion) return
-
   const delay = Number(element.dataset.revealDelay ?? 0)
-  element.animate(
-    [
-      { transform: 'translateY(20px)' },
-      { transform: 'translateY(0)' },
-    ],
-    {
-      duration: 520,
-      delay: Number.isFinite(delay) ? delay : 0,
-      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      fill: 'backwards',
-    },
-  )
+  if (Number.isFinite(delay) && delay > 0) {
+    element.style.setProperty('--reveal-delay', `${delay}ms`)
+  }
+  element.classList.add('revealed')
 }
 
 const revealElements = [...document.querySelectorAll<HTMLElement>('[data-reveal]')]
@@ -32,4 +23,388 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   revealElements.forEach(element => observer.observe(element))
 } else {
   revealElements.forEach(reveal)
+}
+
+// 2. Scroll-progress hairline fallback for browsers without animation-timeline: scroll()
+const progressEl = document.querySelector<HTMLElement>('[data-scroll-progress]')
+if (progressEl && !reducedMotion && !CSS.supports('animation-timeline', 'scroll()')) {
+  let ticking = false
+  const syncProgress = () => {
+    ticking = false
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+    progressEl.style.setProperty('--scroll-progress', ratio.toFixed(4))
+  }
+  addEventListener('scroll', () => {
+    if (ticking) return
+    ticking = true
+    requestAnimationFrame(syncProgress)
+  }, { passive: true })
+  syncProgress()
+}
+
+// 3. Reactive drafting spotlight on paper/dark surfaces & dark cards (fine pointer only)
+if (finePointer && !reducedMotion) {
+  document.querySelectorAll<HTMLElement>('.ds-paper, .ds-dark').forEach(surface => {
+    let raf = 0
+    surface.addEventListener('pointermove', event => {
+      if (raf) return
+      const { clientX, clientY } = event
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        const rect = surface.getBoundingClientRect()
+        surface.style.setProperty('--spot-x', `${Math.round(clientX - rect.left)}px`)
+        surface.style.setProperty('--spot-y', `${Math.round(clientY - rect.top)}px`)
+        surface.style.setProperty('--spot-opacity', '1')
+      })
+    }, { passive: true })
+    surface.addEventListener('pointerleave', () => {
+      surface.style.setProperty('--spot-opacity', surface.classList.contains('ds-dark') ? '0.35' : '0')
+    }, { passive: true })
+  })
+
+  document.querySelectorAll<HTMLElement>('.motion-card, .ds-spec-card--dark').forEach(card => {
+    let raf = 0
+    card.addEventListener('pointermove', event => {
+      if (raf) return
+      const { clientX, clientY } = event
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        const rect = card.getBoundingClientRect()
+        card.style.setProperty('--card-x', `${Math.round(clientX - rect.left)}px`)
+        card.style.setProperty('--card-y', `${Math.round(clientY - rect.top)}px`)
+        card.style.setProperty('--card-spot-opacity', '1')
+      })
+    }, { passive: true })
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--card-spot-opacity', '0')
+    }, { passive: true })
+  })
+}
+
+// 4. Live Balaguer CET/CEST clock (updates every 60s, no screen-reader chatter)
+const clocks = [...document.querySelectorAll<HTMLElement>('[data-local-clock]')]
+if (clocks.length) {
+  const formatter = new Intl.DateTimeFormat('es-ES', {
+    timeZone: 'Europe/Madrid',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  const updateClock = () => {
+    const time = formatter.format(new Date())
+    clocks.forEach(el => { el.textContent = `${time} CET` })
+  }
+  updateClock()
+  setInterval(updateClock, 60_000)
+}
+
+// 5. Copy email with accessible toast
+const toast = document.querySelector<HTMLElement>('[data-toast]')
+let toastTimer: number | undefined
+const showToast = (message: string) => {
+  if (!toast) return
+  toast.textContent = message
+  toast.hidden = false
+  clearTimeout(toastTimer)
+  toastTimer = window.setTimeout(() => { toast.hidden = true }, 2400)
+}
+
+document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const value = button.dataset.copyEmail ?? ''
+    if (!value) return
+    try {
+      await navigator.clipboard.writeText(value)
+      showToast('Correo copiado al portapapeles.')
+    } catch {
+      location.href = `mailto:${value}`
+    }
+  })
+})
+
+// 6. Hero Audience Lens Switcher with physical sliding thumb (synced with ?view=30s|eng|prod)
+const lensRoot = document.querySelector<HTMLElement>('[data-lens-root]')
+if (lensRoot) {
+  const lensGroup = lensRoot.querySelector<HTMLElement>('.ds-lens')
+  const thumb = lensRoot.querySelector<HTMLElement>('[data-lens-thumb]')
+  const buttons = [...lensRoot.querySelectorAll<HTMLButtonElement>('[data-lens-btn]')]
+  const panels = [...lensRoot.querySelectorAll<HTMLElement>('[data-lens-panel]')]
+
+  const positionThumb = (activeButton: HTMLButtonElement | undefined) => {
+    if (!lensGroup || !thumb || !activeButton) return
+    thumb.style.width = `${activeButton.offsetWidth}px`
+    thumb.style.height = `${activeButton.offsetHeight}px`
+    thumb.style.transform = `translate3d(${activeButton.offsetLeft}px, ${activeButton.offsetTop}px, 0)`
+    lensGroup.classList.add('has-thumb')
+  }
+
+  const applyLens = (id: string, syncUrl: boolean) => {
+    if (!panels.some(panel => panel.dataset.lensPanel === id)) return
+    let activeBtn: HTMLButtonElement | undefined
+    buttons.forEach(btn => {
+      const active = btn.dataset.lensBtn === id
+      btn.setAttribute('aria-pressed', String(active))
+      if (active) activeBtn = btn
+    })
+    panels.forEach(panel => {
+      const active = panel.dataset.lensPanel === id
+      panel.dataset.active = String(active)
+      panel.inert = !active
+      if (active) panel.removeAttribute('aria-hidden')
+      else panel.setAttribute('aria-hidden', 'true')
+    })
+    positionThumb(activeBtn)
+    if (syncUrl) {
+      const url = new URL(location.href)
+      url.searchParams.set('view', id)
+      history.replaceState(null, '', url)
+    }
+  }
+
+  const initial = new URLSearchParams(location.search).get('view')
+  if (initial && panels.some(panel => panel.dataset.lensPanel === initial)) {
+    applyLens(initial, false)
+  } else {
+    positionThumb(buttons[0])
+  }
+
+  buttons.forEach(btn => btn.addEventListener('click', () => applyLens(btn.dataset.lensBtn!, true)))
+
+  if (lensGroup && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      positionThumb(buttons.find(btn => btn.getAttribute('aria-pressed') === 'true'))
+    }).observe(lensGroup)
+  }
+}
+
+// 7. Bridge Architecture Diagram Inspector
+const bridge = document.querySelector<HTMLElement>('[data-bridge]')
+if (bridge) {
+  const nodes = [...bridge.querySelectorAll<HTMLButtonElement>('[data-arch-node]')]
+  const panels = [...bridge.querySelectorAll<HTMLElement>('[data-arch-detail]')]
+  nodes.forEach(node => {
+    node.addEventListener('click', () => {
+      const target = node.dataset.archNode
+      nodes.forEach(n => n.setAttribute('aria-pressed', String(n === node)))
+      panels.forEach(p => {
+        const active = p.dataset.archDetail === target
+        p.dataset.active = String(active)
+        p.inert = !active
+        if (active) p.removeAttribute('aria-hidden')
+        else p.setAttribute('aria-hidden', 'true')
+      })
+    })
+  })
+}
+
+// 8. Subtle SVG fallback pointer tilt when WebGL is inactive
+document.querySelectorAll<HTMLElement>('[data-avatar-stage]').forEach(stage => {
+  const viewport = stage.querySelector<HTMLElement>('[data-avatar-viewport]')
+  const tiltPlane = stage.querySelector<HTMLElement>('[data-avatar-tilt]')
+
+  if (finePointer && !reducedMotion && viewport && tiltPlane) {
+    let raf = 0
+    viewport.addEventListener('pointermove', event => {
+      if (stage.dataset.avatarWebgl === 'true' || raf) return
+      const { clientX, clientY } = event
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        if (stage.dataset.avatarWebgl === 'true') return
+        const rect = viewport.getBoundingClientRect()
+        const nx = ((clientX - rect.left) / rect.width - 0.5) * 2
+        const ny = ((clientY - rect.top) / rect.height - 0.5) * 2
+        tiltPlane.style.setProperty('--tilt-x', `${(-ny * 4).toFixed(1)}deg`)
+        tiltPlane.style.setProperty('--tilt-y', `${(nx * 5).toFixed(1)}deg`)
+      })
+    }, { passive: true })
+
+    viewport.addEventListener('pointerleave', () => {
+      if (stage.dataset.avatarWebgl === 'true') return
+      tiltPlane.style.setProperty('--tilt-x', '0deg')
+      tiltPlane.style.setProperty('--tilt-y', '0deg')
+    }, { passive: true })
+  }
+})
+
+// 9. Project Motion Video Players (lazy viewport autoplay, play/pause, chapters & scrub)
+type MotionChapter = { time: number; label: string }
+
+const formatSeconds = (seconds: number) => {
+  const safe = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0
+  const mins = Math.floor(safe / 60)
+  const secs = safe % 60
+  return `${mins}:${String(secs).padStart(2, '0')}`
+}
+
+const motionPlayers = [...document.querySelectorAll<HTMLElement>('[data-motion-player]')]
+const motionObserver = !reducedMotion && 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const player = entry.target as HTMLElement
+        const video = player.querySelector<HTMLVideoElement>('video')
+        if (!video) return
+        if (entry.isIntersecting) {
+          if (player.dataset.userPaused === 'true') return
+          video.play().catch(() => {})
+        } else if (!video.paused) {
+          video.pause()
+        }
+      })
+    }, { rootMargin: '120px 0px', threshold: 0.15 })
+  : null
+
+motionPlayers.forEach(player => {
+  const video = player.querySelector<HTMLVideoElement>('video')
+  const toggleBtn = player.querySelector<HTMLButtonElement>('[data-motion-toggle]')
+  const scrubBtn = player.querySelector<HTMLButtonElement>('[data-motion-scrub]')
+  const fill = player.querySelector<HTMLElement>('[data-motion-fill]')
+  const chapterReadout = player.querySelector<HTMLElement>('[data-motion-chapter]')
+  const timeReadout = player.querySelector<HTMLElement>('[data-motion-time]')
+  const chapterBtns = [...player.querySelectorAll<HTMLButtonElement>('[data-motion-seek]')]
+  const pauseIcon = toggleBtn?.querySelector<HTMLElement>('[data-icon-pause]')
+  const playIcon = toggleBtn?.querySelector<HTMLElement>('[data-icon-play]')
+
+  let chapters: MotionChapter[] = []
+  try {
+    chapters = JSON.parse(player.dataset.motionChapters ?? '[]') as MotionChapter[]
+  } catch {
+    chapters = []
+  }
+
+  const syncControlState = (paused: boolean) => {
+    player.classList.toggle('is-paused', paused)
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(paused))
+      const label = paused ? toggleBtn.dataset.labelPlay : toggleBtn.dataset.labelPause
+      if (label) toggleBtn.setAttribute('aria-label', label)
+    }
+    if (pauseIcon) pauseIcon.hidden = paused
+    if (playIcon) playIcon.hidden = !paused
+  }
+
+  const syncTimeline = () => {
+    if (!video) return
+    const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 14
+    const current = Number.isFinite(video.currentTime) ? video.currentTime : 0
+    const pct = Math.min(100, Math.max(0, (current / duration) * 100))
+    if (fill) fill.style.width = `${pct.toFixed(2)}%`
+    if (timeReadout) timeReadout.textContent = `${formatSeconds(current)} / ${formatSeconds(duration)}`
+    if (chapters.length) {
+      let activeIndex = 0
+      chapters.forEach((chapter, index) => {
+        if (current + 0.08 >= chapter.time) activeIndex = index
+      })
+      if (chapterReadout) chapterReadout.textContent = chapters[activeIndex].label
+      chapterBtns.forEach((btn, index) => btn.setAttribute('aria-pressed', String(index === activeIndex)))
+    }
+  }
+
+  const seekAndPlay = (seconds: number) => {
+    if (!video) return
+    player.dataset.userPaused = 'false'
+    const applySeek = () => {
+      const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 14
+      video.currentTime = Math.min(Math.max(0, seconds), Math.max(0, duration - 0.1))
+      syncTimeline()
+      video.play().catch(() => syncControlState(true))
+    }
+    if (video.readyState >= 1) {
+      applySeek()
+    } else {
+      video.addEventListener('loadedmetadata', applySeek, { once: true })
+      video.load()
+    }
+  }
+
+  if (video) {
+    video.addEventListener('play', () => syncControlState(false))
+    video.addEventListener('pause', () => syncControlState(true))
+    video.addEventListener('timeupdate', syncTimeline)
+    video.addEventListener('loadedmetadata', syncTimeline)
+    video.addEventListener('seeked', syncTimeline)
+  }
+
+  if (reducedMotion) {
+    player.dataset.userPaused = 'true'
+    syncControlState(true)
+  } else if (motionObserver && video) {
+    syncControlState(true)
+    motionObserver.observe(player)
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    if (!video) {
+      syncControlState(!player.classList.contains('is-paused'))
+      return
+    }
+    if (video.paused) {
+      player.dataset.userPaused = 'false'
+      video.play().catch(() => syncControlState(true))
+    } else {
+      player.dataset.userPaused = 'true'
+      video.pause()
+    }
+  })
+
+  chapterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.dataset.motionSeek ?? 0)
+      if (Number.isFinite(target)) seekAndPlay(target)
+    })
+  })
+
+  scrubBtn?.addEventListener('click', event => {
+    if (!video) return
+    const rect = scrubBtn.getBoundingClientRect()
+    const ratio = rect.width > 0 ? Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)) : 0
+    const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 14
+    seekAndPlay(ratio * duration)
+  })
+})
+
+// 10. Native <dialog> Command Palette (Ctrl+K / Cmd+K)
+const dialog = document.querySelector<HTMLDialogElement>('[data-cmdk-dialog]')
+if (dialog) {
+  const input = dialog.querySelector<HTMLInputElement>('[data-cmdk-input]')
+  const items = [...dialog.querySelectorAll<HTMLElement>('[data-cmdk-item]')]
+  const empty = dialog.querySelector<HTMLElement>('[data-cmdk-empty]')
+  const filterItems = (query: string) => {
+    const q = query.trim().toLowerCase()
+    let shown = 0
+    items.forEach(item => {
+      const hay = `${item.textContent ?? ''} ${item.dataset.keywords ?? ''}`.toLowerCase()
+      const match = !q || hay.includes(q)
+      item.hidden = !match
+      if (match) shown += 1
+    })
+    if (empty) empty.hidden = shown > 0
+  }
+  const openPalette = () => {
+    if (dialog.open) return
+    dialog.showModal()
+    if (input) {
+      input.value = ''
+      input.focus()
+      filterItems('')
+    }
+  }
+  const closePalette = () => { if (dialog.open) dialog.close() }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-cmdk-open]').forEach(btn => {
+    btn.addEventListener('click', openPalette)
+  })
+  dialog.querySelector('[data-cmdk-close]')?.addEventListener('click', closePalette)
+  dialog.addEventListener('click', event => { if (event.target === dialog) closePalette() })
+  dialog.querySelectorAll<HTMLElement>('[data-cmdk-action="close"]').forEach(el => {
+    el.addEventListener('click', closePalette)
+  })
+  input?.addEventListener('input', () => filterItems(input.value))
+
+  addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault()
+      if (dialog.open) closePalette()
+      else openPalette()
+    }
+  })
 }

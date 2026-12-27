@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteHeader from '../../components/SiteHeader.astro'
+import SiteFooter from '../../components/SiteFooter.astro'
+import CommandPalette from '../../components/CommandPalette.astro'
 import AinkiiModel from '../../components/AinkiiModel.astro'
 import ProjectBrand from '../../components/ProjectBrand.astro'
+import ProjectShowcasePlayer from '../../components/ProjectShowcasePlayer.astro'
 import { professionalProfile } from '../../data/portfolio'
 
 const ainkii = professionalProfile.projects.find(project => project.id === 'ainkii')!
@@ -34,49 +38,73 @@ const ainkiiJsonLd = {
   imageAlt="Ainkii — proyecto educativo en desarrollo para organizar materiales de aprendizaje"
   jsonLd={ainkiiJsonLd}
 >
+  <SiteHeader active="projects" />
   <main>
-    <header class="px-5 pb-20 pt-8 sm:px-8 md:px-10 md:pb-28 md:pt-10">
-      <div class="mx-auto max-w-6xl">
+    <header class="ds-paper">
+      <div class="ds-container">
         <a class="control" href="/#projects">Volver a los proyectos <span aria-hidden="true">↖</span></a>
-        <div class="mt-16 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div>
-            <div class="flex flex-wrap gap-3 text-xs uppercase tracking-[.2em] opacity-60">
-              <span>Proyecto personal</span><span aria-hidden="true">·</span><span>{ainkii.status}</span>
+        <div class="mt-10 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div class="min-w-0">
+            <p class="ds-meta">PROYECTO PERSONAL · {ainkii.status}</p>
+            <h1 data-route-heading tabindex="-1" class="ds-display mt-3">Ainkii</h1>
+            <p class="mt-6 max-w-4xl text-xl font-light leading-relaxed sm:text-2xl">{ainkii.description}</p>
+            <p class="mt-4 max-w-2xl font-light leading-relaxed text-[#383834]">{ainkii.availability}</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a class="button-dark" href={ainkii.website} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">{ainkii.websiteLabel} <span aria-hidden="true">↗</span></a>
+              <a class="control" href="#recorrido-visual">Ver recorrido <span aria-hidden="true">↓</span></a>
+              <a class="control" href="#decisiones-producto">Decisiones de producto <span aria-hidden="true">↓</span></a>
             </div>
-            <h1 data-route-heading tabindex="-1" class="hero-heading mt-5 text-[clamp(4rem,14vw,10rem)] font-black uppercase leading-[.84]">Ainkii</h1>
-            <p class="mt-8 max-w-4xl text-2xl font-light leading-relaxed sm:text-3xl">{ainkii.description}</p>
-            <p class="mt-6 max-w-2xl font-light leading-relaxed opacity-75">{ainkii.availability}</p>
-            <a class="button-light mt-6" href={ainkii.website} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">{ainkii.websiteLabel} <span aria-hidden="true">↗</span></a>
           </div>
-          <aside class="min-w-0">
+          <aside class="ds-spec-card min-w-0">
             <ProjectBrand project={ainkii} />
-            <p class="mt-6 text-xs uppercase tracking-[.2em] opacity-60">Para quién</p>
-            <p class="mt-4 text-xl font-light leading-relaxed">{ainkii.audience}</p>
+            <p class="section-kicker mt-5">Para quién</p>
+            <p class="mt-2 text-base font-light leading-relaxed text-[#2f2f2b]">{ainkii.audience}</p>
+            <p class="section-kicker mt-5">Stack técnico</p>
+            <ul class="ds-chip-list mt-3">
+              {ainkii.stack.map(item => <li class="ds-chip">{item}</li>)}
+            </ul>
           </aside>
         </div>
       </div>
     </header>
 
-    <section aria-labelledby="ainkii-purpose-title" class="surface-light rounded-t-[40px] bg-white px-5 py-24 text-[#0C0C0C] sm:px-8 md:px-10 md:py-32">
-      <div class="mx-auto max-w-6xl">
-        <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+    <section id="recorrido-visual" aria-labelledby="ainkii-purpose-title" class="ds-dark scroll-mt-6">
+      <div class="ds-container">
+        <div class="mb-14">
+          <p class="section-kicker">01 · Recorrido visual del producto</p>
+          <div class="mt-3 grid gap-6 lg:grid-cols-[1fr_26rem] lg:items-end">
+            <h2 id="ainkii-demo-title" class="ds-section-title">De la lectura a la IA editorial</h2>
+            <p class="font-light leading-relaxed text-[#cfcdc5]">
+              Recorrido por el espacio del alumno (temario, tarjetas y constancia) y el flujo de IA editorial con revisión docente obligatoria.
+            </p>
+          </div>
+          <div class="mt-8">
+            <ProjectShowcasePlayer project={ainkii} />
+          </div>
+        </div>
+
+        <div class="grid gap-10 border-t border-[#2f2f2b] pt-14 lg:grid-cols-[.85fr_1.15fr] lg:items-start">
           <div>
-            <p class="section-kicker">Cómo se organiza</p>
-            <h2 id="ainkii-purpose-title" class="mt-5 text-[clamp(2.75rem,7vw,6rem)] font-black uppercase leading-[.92]">Un temario conectado</h2>
-            <p class="mt-7 text-xl font-light leading-relaxed text-black/70">La estructura parte del temario: cada tema reúne conocimientos relacionados y tarjetas para practicarlos. Los requisitos orientan el orden de lectura y conectan cada ejercicio con lo que se necesita comprender antes.</p>
+            <p class="section-kicker">02 · Cómo se organiza</p>
+            <h2 id="ainkii-purpose-title" class="ds-section-title mt-3">Un temario conectado</h2>
+            <p class="ds-lead mt-5">
+              La estructura parte del temario: cada tema reúne conocimientos relacionados y tarjetas para practicarlos. Los requisitos orientan el orden de lectura y conectan cada ejercicio con lo que se necesita comprender antes.
+            </p>
           </div>
           <AinkiiModel />
         </div>
 
-        <section aria-labelledby="ainkii-capabilities-title" class="mt-24">
-          <div class="grid gap-6 lg:grid-cols-[1fr_25rem] lg:items-end">
+        <section aria-labelledby="ainkii-capabilities-title" class="mt-20">
+          <div class="grid gap-6 lg:grid-cols-[1fr_24rem] lg:items-end">
             <div>
-              <p class="section-kicker">Propuesta del producto</p>
-              <h3 id="ainkii-capabilities-title" class="mt-4 text-4xl font-medium uppercase sm:text-6xl">De entender a practicar</h3>
+              <p class="section-kicker">03 · Propuesta del producto</p>
+              <h3 id="ainkii-capabilities-title" class="ds-section-title mt-3">De entender a practicar</h3>
             </div>
-            <p class="font-light leading-relaxed text-black/65">La landing presenta este recorrido y permite explorar una demostración con datos de ejemplo. El acceso a la aplicación interna todavía no está disponible públicamente.</p>
+            <p class="font-light leading-relaxed text-[#cfcdc5]">
+              La landing presenta este recorrido y permite explorar una demostración con datos de ejemplo. El acceso a la aplicación interna todavía no está disponible públicamente.
+            </p>
           </div>
-          <ol class="ainkii-capabilities mt-12">
+          <ol class="ainkii-capabilities mt-10">
             {ainkii.capabilities.map((capability, index) => (
               <li data-reveal>
                 <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -85,34 +113,72 @@ const ainkiiJsonLd = {
             ))}
           </ol>
         </section>
+      </div>
+    </section>
 
-        <div class="mt-16 grid gap-10 border-t border-black/15 pt-10 md:grid-cols-2">
-          <section aria-labelledby="ainkii-student-title">
+    <section id="decisiones-producto" aria-labelledby="ainkii-decisions-title" class="ds-paper-plain scroll-mt-6">
+      <div class="ds-container">
+        <p class="section-kicker">04 · Decisiones de producto</p>
+        <h2 id="ainkii-decisions-title" class="ds-section-title mt-3">IA con control editorial</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <article class="ds-spec-card">
+            <p class="ds-meta">01 · HUMAN-IN-THE-LOOP</p>
+            <h3 class="mt-2 text-xl font-semibold">Revisión docente obligatoria</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-[#363632]">
+              La IA genera borradores desde PDF, vídeo y plantillas y audita el curso completo para proponer mejoras, pero ningún cambio se aplica sin aprobación docente — clave para generar confianza en educación.
+            </p>
+          </article>
+          <article class="ds-spec-card">
+            <p class="ds-meta">02 · MODELO DE DOMINIO</p>
+            <h3 class="mt-2 text-xl font-semibold">Conocimiento conectado</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-[#363632]">
+              Estructurar temarios con requisitos previos y desbloquear tarjetas ligadas a cada concepto convierte el repaso en un diagnóstico útil y no en baterías aisladas de preguntas.
+            </p>
+          </article>
+          <article class="ds-spec-card">
+            <p class="ds-meta">03 · ARQUITECTURA</p>
+            <h3 class="mt-2 text-xl font-semibold">Astro + FastAPI desacoplados</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-[#363632]">
+              Separa una capa web ligera de un backend en Python orientado al procesamiento de fuentes, flujos con LLMs y evolución independiente del producto.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <article class="ds-spec-card" aria-labelledby="ainkii-student-title">
             <p class="section-kicker">Para el alumno</p>
-            <h3 id="ainkii-student-title" class="mt-4 text-3xl font-medium">Leer, practicar, volver a repasar</h3>
-            <p class="mt-5 text-lg font-light leading-relaxed text-black/70">El recorrido propuesto empieza por leer un conocimiento y sus requisitos. Después se practican las tarjetas relacionadas. Las lecturas, la práctica y la precisión ayudan a reconocer el avance y los temas que necesitan más atención.</p>
-          </section>
-          <section aria-labelledby="ainkii-academy-title">
+            <h3 id="ainkii-student-title" class="mt-3 text-2xl font-semibold">Leer, practicar, volver a repasar</h3>
+            <p class="mt-4 font-light leading-relaxed text-[#363632]">
+              El recorrido empieza al leer y marcar un conocimiento junto con sus requisitos previos, desbloqueando las tarjetas relacionadas. Las nuevas aparecen primero y después los resultados, valoraciones y fechas orientan el repaso, respaldado por estadísticas de lecturas, precisión y un mapa de actividad de 16 semanas.
+            </p>
+          </article>
+          <article class="ds-spec-card" aria-labelledby="ainkii-academy-title">
             <p class="section-kicker">Para la academia</p>
-            <h3 id="ainkii-academy-title" class="mt-4 text-3xl font-medium">Preparar y acompañar</h3>
-            <p class="mt-5 text-lg font-light leading-relaxed text-black/70">La propuesta reúne edición de contenidos, relaciones entre conocimientos, gestión de accesos y seguimiento por alumno y tema. La IA editorial prepara borradores y sugiere mejoras; un docente revisa cada propuesta antes de incorporarla al curso.</p>
-          </section>
+            <h3 id="ainkii-academy-title" class="mt-3 text-2xl font-semibold">Preparar y acompañar</h3>
+            <p class="mt-4 font-light leading-relaxed text-[#363632]">
+              Reúne edición del mapa de contenidos, gestión de accesos, analítica por alumno y tema, y anuncios o conversaciones públicas y privadas referenciadas al temario. La IA editorial prepara borradores desde PDF y vídeo y audita el curso bajo el flujo Propuesta → Tu revisión → Aplicación.
+            </p>
+          </article>
+        </div>
+
+        <div class="ds-closing-band">
+          <div class="min-w-0 max-w-xl">
+            <p class="section-kicker">05 · Estado actual</p>
+            <h2 id="ainkii-status-title" class="ds-closing-title mt-2">Landing pública</h2>
+            <p class="mt-2.5 text-base font-light leading-relaxed text-[#363632]">
+              Ainkii está desplegado parcialmente: se puede visitar la presentación del producto y su demostración de ejemplo. La aplicación interna sigue en desarrollo y aún no tiene acceso público.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-2.5 lg:justify-end">
+            <a class="button-dark" href={`mailto:${professionalProfile.contacts.email}`}>Conversar sobre Ainkii <span aria-hidden="true">↗</span></a>
+            <a class="control" href="/proyectos/butipunt/">Ver ButiPunt <span aria-hidden="true">↗</span></a>
+            <a class="control" href="/#about">Mi trayectoria</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="ainkii-status-title" class="px-5 py-24 sm:px-8 md:px-10 md:py-32">
-      <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_25rem] lg:items-end">
-        <div>
-          <p class="section-kicker">Estado</p>
-          <h2 id="ainkii-status-title" class="hero-heading mt-5 text-[clamp(3rem,9vw,7rem)] font-black uppercase leading-none">Landing pública</h2>
-          <p class="mt-7 max-w-3xl text-xl font-light leading-relaxed opacity-80">Ainkii está desplegado parcialmente: se puede visitar la presentación del producto y su demostración de ejemplo. La aplicación interna sigue en desarrollo y aún no tiene acceso público.</p>
-        </div>
-        <div class="ainkii-route-actions flex min-w-0 flex-col gap-3">
-          <a class="button-light" href={`mailto:${professionalProfile.contacts.email}`}>Conversar sobre Ainkii <span aria-hidden="true">↗</span></a>
-          <a class="control" href="/#about">Conocer mi trayectoria</a>
-        </div>
-      </div>
-    </section>
+    <SiteFooter />
   </main>
+  <CommandPalette />
 </BaseLayout>

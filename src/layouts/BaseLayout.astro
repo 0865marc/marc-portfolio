@@ -40,11 +40,12 @@ const serializeJsonLd = (value: JsonLd) => JSON.stringify(value).replaceAll('<',
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0C0C0C" />
+    <meta name="theme-color" content="#F3F2EE" />
     <meta name="author" content="Marc Teixidó Rosauro" />
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Perfil público estructurado para LLMs" />
     {canonical && <link rel="canonical" href={canonical} />}
 
     <meta property="og:locale" content="es_ES" />
@@ -68,5 +69,10 @@ const serializeJsonLd = (value: JsonLd) => JSON.stringify(value).replaceAll('<',
     {jsonLdEntries.map(entry => <script is:inline type="application/ld+json" set:html={serializeJsonLd(entry)} />)}
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
-  <body><slot /><script src="../scripts/navigation.ts"></script><script src="../scripts/enhancements.ts"></script></body>
+  <body>
+    <slot />
+    <div class="ds-toast" data-toast role="status" aria-live="polite" hidden></div>
+    <script src="../scripts/navigation.ts"></script>
+    <script src="../scripts/enhancements.ts"></script>
+  </body>
 </html>

@@ -1,0 +1,76 @@
+---
+import type { Project } from '../data/portfolio'
+
+interface Props {
+  project: Project
+}
+
+const { project } = Astro.props
+const { motion } = project
+const playerId = `showcase-motion-${project.id}`
+const chaptersJson = JSON.stringify(motion.chapters)
+---
+
+<div class="motion-showcase" id={playerId} data-motion-player data-motion-chapters={chaptersJson}>
+  <div class="motion-video-frame motion-video-frame--showcase">
+    <video
+      class="motion-video"
+      poster={motion.poster}
+      width="1920"
+      height="1080"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-label={motion.summary}
+    >
+      <source src={motion.video} type="video/webm" />
+    </video>
+  </div>
+
+  <div class="motion-controls motion-controls--showcase">
+    <button
+      type="button"
+      class="motion-play-btn"
+      data-motion-toggle={playerId}
+      aria-pressed="false"
+      aria-label={`Pausar demostración de ${project.canonicalName}`}
+      data-label-pause={`Pausar demostración de ${project.canonicalName}`}
+      data-label-play={`Reproducir demostración de ${project.canonicalName}`}
+    >
+      <span data-icon-pause aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><rect x="2.2" y="1.8" width="3.2" height="10.4" rx="0.9"/><rect x="8.6" y="1.8" width="3.2" height="10.4" rx="0.9"/></svg>
+      </span>
+      <span data-icon-play hidden aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><path d="M3.4 1.9L12 7L3.4 12.1V1.9Z"/></svg>
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="motion-track motion-track--interactive"
+      data-motion-scrub={playerId}
+      aria-label={`Avanzar o retroceder en el recorrido de ${project.canonicalName}`}
+    >
+      <span class="motion-fill" data-motion-fill></span>
+    </button>
+
+    <div class="motion-meta-group">
+      <span class="motion-chapter-readout" data-motion-chapter>{motion.chapters[0]?.label}</span>
+      <span class="motion-time-readout" data-motion-time>0:00 / 0:{String(motion.durationSeconds).padStart(2, '0')}</span>
+    </div>
+  </div>
+
+  <div class="motion-chapters" role="group" aria-label={`Escenas de ${project.canonicalName}`}>
+    {motion.chapters.map((chapter, index) => (
+      <button
+        type="button"
+        class="motion-chapter-btn"
+        data-motion-seek={chapter.time}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+      >
+        {chapter.label}
+      </button>
+    ))}
+  </div>
+</div>

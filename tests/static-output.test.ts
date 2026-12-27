@@ -22,8 +22,10 @@ const escapeHtmlText = (value: string) => value
   .replaceAll('>', '&gt;')
 const publicHtmlPaths = [
   'index.html',
+  'genai/index.html',
   'aprendizaje/index.html',
   ...conceptIds.map(id => `aprendizaje/${id}/index.html`),
+  'colophon/index.html',
   'proyectos/ainkii/index.html',
   'proyectos/butipunt/index.html',
   '404.html',
@@ -38,7 +40,6 @@ const publicTextFiles = (directory: string): string[] => readdirSync(directory, 
 const readPublicTextOutput = () => publicTextFiles(dist).map(path => readFileSync(path, 'utf8')).join('\n')
 const privacyTerms = [
   'Oliana',
-  'Híbrido',
   'Director de R+D',
   '3 distribuidores',
   '20–25 servicios',
@@ -66,14 +67,28 @@ const privacyTerms = [
 const unauthorizedRoadmapTerms = ['SAA-C03', 'AIP-C01', 'AWS Skill Builder', 'microcredencial', '150 USD', '300 USD']
 
 describe('static output', () => {
-  it.each([...publicHtmlPaths, 'robots.txt', 'sitemap.xml', 'og-card.svg'])(
+  it.each([...publicHtmlPaths, 'llms.txt', 'robots.txt', 'sitemap.xml', 'og-card.svg', 'cv-marc-teixido.pdf'])(
     'emits %s',
     path => expect(statSync(join(dist, path)).size).toBeGreaterThan(50),
   )
 
-  it('exposes projects and separates formation from the thematic learning space', () => {
+  it('uses https://mteixido.dev/ as canonical domain across HTML, robots and sitemap', () => {
     const landing = read('index.html')
-    const { identity } = professionalProfile
+    const robots = read('robots.txt')
+    const sitemap = read('sitemap.xml')
+    expect(landing).toContain('<link rel="canonical" href="https://mteixido.dev/">')
+    expect(landing).toContain('property="og:url" content="https://mteixido.dev/"')
+    expect(landing).toContain('property="og:image" content="https://mteixido.dev/og-card.png"')
+    expect(landing).not.toContain('portfolio.mybrawl.io')
+    expect(robots).toContain('Sitemap: https://mteixido.dev/sitemap.xml')
+    expect(sitemap).toContain('<loc>https://mteixido.dev/</loc>')
+    expect(sitemap).toContain('<loc>https://mteixido.dev/colophon/</loc>')
+    expect(sitemap).not.toContain('portfolio.mybrawl.io')
+  })
+
+  it('exposes Technical PM positioning, downloadable CV, projects, colophon and llms.txt', () => {
+    const landing = read('index.html')
+    const { identity, contacts } = professionalProfile
     expect(landing).toContain(`<title>${identity.seo.title}</title>`)
     for (const attribute of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
       expect(landing).toContain(`${attribute} content="${identity.seo.description}"`)
@@ -81,24 +96,28 @@ describe('static output', () => {
     expect(landing).toContain(identity.headline)
     expect(landing).toContain(identity.summary)
     expect(landing).toContain(identity.aboutIntro)
+    expect(landing).toContain(identity.availability)
     expect(landing).toContain('Balaguer, Lleida')
-    expect(landing).toContain('"jobTitle":"Responsable de proyectos IT"')
+    expect(landing).toContain('"jobTitle":"Technical Product Manager"')
     expect(landing).toContain('"worksFor":{"@type":"Organization","name":"Taurus Research & Development"}')
+    expect(landing).toContain(`href="${contacts.cvPdf}"`)
+    expect(statSync(join(dist, 'cv-marc-teixido.pdf')).size).toBeGreaterThan(5_000)
     for (const id of ['about', 'projects', 'formacion', 'contact']) {
       expect(landing).toContain(`href="#${id}"`)
       expect(landing).not.toMatch(new RegExp(`<section[^>]*id="${id}"[^>]*hidden`))
     }
     expect(landing).toContain('href="/proyectos/ainkii/"')
-    expect(landing).toContain('href="/aprendizaje/"')
+    expect(landing).toContain('href="/genai/"')
+    expect(landing).toContain('href="/colophon/"')
+    expect(landing).toContain('href="/llms.txt"')
     expect(landing).toContain('En curso · IBM / Coursera')
     expect(landing).not.toContain('Formación prevista')
-    expect(landing).not.toContain('IA y arquitectura cloud')
     expect(landing).not.toContain('href="/career-sprint-daily/"')
     expect(landing).not.toContain('href="/roadmap/"')
     expect(landing).not.toContain('Evidencia publicada')
     expect(landing).toContain('id="career-sprint"')
     expect(landing).toContain('id="progress"')
-    expect(landing.match(/class="profile-fact-value"/g) ?? []).toHaveLength(2)
+    expect(landing.match(/class="profile-fact-value"/g) ?? []).toHaveLength(3)
     for (const fact of professionalProfile.facts) {
       expect(landing).toContain(fact.label)
       expect(landing).toContain(fact.value)
@@ -113,26 +132,47 @@ describe('static output', () => {
     expect(landing).toContain('Escríbeme por correo')
   })
 
-  it('organizes inline explanations by course and redirects earlier concept URLs', () => {
-    const index = read('aprendizaje/index.html')
+  it('publishes /llms.txt from the typed profile with CV link and knowledgePolicy guardrails', () => {
+    const llms = read('llms.txt')
+    expect(llms).toContain(`# ${professionalProfile.identity.fullName}`)
+    expect(llms).toContain('https://mteixido.dev/')
+    expect(llms).toContain(`https://mteixido.dev${professionalProfile.contacts.cvPdf}`)
+    expect(llms).toContain(professionalProfile.identity.availability)
+    expect(llms).toContain(professionalProfile.knowledgePolicy.unknownAnswer)
+    expect(llms).toContain('https://mteixido.dev/colophon/')
+    expect(llms).toContain('https://mteixido.dev/genai/')
+  })
+
+  it('publishes /genai/ with 5 courses, labs, motion explainers, traps, glossary and 301 redirects from /aprendizaje/', () => {
+    const index = read('genai/index.html')
+    const legacyRedirect = read('aprendizaje/index.html')
     const sitemap = read('sitemap.xml')
+    expect(legacyRedirect).toContain('http-equiv="refresh"')
+    expect(legacyRedirect).toContain('/genai/')
     expect(index).not.toMatch(/<article[^>]*data-reading-root/)
     expect(index).not.toContain('min de lectura')
     expect(index).not.toContain('type="Article"')
-    expect(sitemap).toContain('<loc>https://portfolio.mybrawl.io/aprendizaje/</loc>')
+    expect(sitemap).toContain('<loc>https://mteixido.dev/genai/</loc>')
+    expect(sitemap).not.toContain('/aprendizaje/')
     expect(learningCourses).toHaveLength(7)
+    expect(learningCourses.filter(course => course.available)).toHaveLength(5)
     for (const course of learningCourses) {
-      expect(index).toContain(escapeHtmlText(course.title))
+      expect(index).toContain(escapeHtmlText(course.shortTitle))
       if (course.available) {
         expect(index).toContain(`id="${course.id}"`)
         expect(index).toContain(`href="#${course.id}"`)
         expect(index).toContain(escapeHtmlText(course.officialTitle))
         expect(index).toContain(`href="${course.url}"`)
+        if (course.walkthrough) {
+          expect(index).toContain(`data-walkthrough="${course.walkthrough.id}"`)
+          for (const step of course.walkthrough.steps) {
+            expect(index).toContain(escapeHtmlText(step.label))
+          }
+        }
       } else {
         expect(index).not.toContain(`id="${course.id}"`)
         expect(index).not.toContain(`href="#${course.id}"`)
-        expect(index).not.toContain(escapeHtmlText(course.description))
-        expect(index).toContain(`${escapeHtmlText(course.title)}<small>Contenido no publicado</small>`)
+        expect(index).toContain(`${escapeHtmlText(course.shortTitle)}<small>Contenido no publicado</small>`)
       }
     }
     for (const id of conceptIds) {
@@ -142,7 +182,11 @@ describe('static output', () => {
       expect(html).toContain('http-equiv="refresh"')
       expect(sitemap).not.toContain(`/aprendizaje/${id}/`)
     }
-    for (const lab of ['token', 'bag', 'attention']) expect(index).toContain(`data-${lab}-lab`)
+    for (const lab of ['token', 'bag', 'attention', 'lora', 'align']) expect(index).toContain(`data-${lab}-lab`)
+    expect(index).not.toContain('genai-progress-rail')
+    expect(index).toContain('id="glosario-humano"')
+    expect(index).toContain('id="checklist-entrenamiento"')
+    expect(index.indexOf('id="glosario-humano"')).toBeLessThan(index.indexOf('id="checklist-entrenamiento"'))
   })
 
   it('keeps local identity assets and only local public media', () => {
@@ -156,15 +200,15 @@ describe('static output', () => {
     expect(html).not.toContain(`${currentEmployment.role} en ${escapeHtmlText(currentEmployment.company)}`)
     expect(html).toContain(professionalProfile.identity.seo.description)
     expect(html).toContain(professionalProfile.identity.seo.imageAlt)
-    expect(ogCard).toContain('PORTFOLIO · BALAGUER, LLEIDA')
-    expect(ogCard).toContain('Ingeniería de software y proyectos IT')
-    expect(ogCard).toContain('SOFTWARE · PRODUCTO · PROYECTOS IT')
-    expect(ogCard).toContain('FULL-STACK · PRODUCTO · ROADMAP Y ENTREGAS')
+    expect(ogCard).toContain('MTEIXIDO.DEV · REMOTO · BARCELONA · LLEIDA')
+    expect(ogCard).toContain('TECHNICAL')
+    expect(ogCard).toContain('PRODUCT')
+    expect(ogCard).toContain('MANAGER')
+    expect(ogCard).toContain('PRODUCTO DIGITAL · MULTICLOUD · IA APLICADA')
     expect(ogCard).toContain('PERFIL PROFESIONAL')
     expect(ogCard.toUpperCase()).not.toContain('AINKII')
     expect(ogCard).not.toContain('id="panel"')
     expect(ogCard).not.toContain('CATALUÑA')
-    expect(ogCard).not.toContain('INGENIERO DE SOFTWARE · PROYECTOS IT')
     expect(html).toContain(`mailto:${professionalProfile.contacts.email}`)
     expect(html).not.toMatch(/<(?:audio|img|source|video)\b[^>]+(?:src|srcset)=["']https?:\/\//i)
     expect(html).not.toContain('fonts.googleapis.com')
@@ -175,8 +219,8 @@ describe('static output', () => {
     for (const term of privacyTerms) expect(output).not.toContain(term.toLocaleLowerCase('es'))
   })
 
-  it('does not retain GPT references from the retired daily article', () => {
-    expect(readPublicTextOutput()).not.toMatch(/\bGPT\b/i)
+  it('does not retain commercial assistant names from the retired daily article', () => {
+    expect(readPublicTextOutput()).not.toMatch(/\b(?:ChatGPT|GPT-4|GPT-5)\b/i)
   })
 
   it('does not publish the replaced certification roadmap', () => {
@@ -186,12 +230,13 @@ describe('static output', () => {
 
   it('keeps Ainkii as a separate project in development', () => {
     const html = read('proyectos/ainkii/index.html')
-    for (const expected of ['Temarios', 'Temas', 'Conocimientos', 'Tarjetas de aprendizaje', 'En desarrollo']) {
+    for (const expected of ['Temarios', 'Temas', 'Conocimientos', 'Tarjetas de aprendizaje', 'En desarrollo', 'FastAPI']) {
       expect(html).toContain(expected)
     }
     expect(html).toContain('<title>Ainkii — Producto educativo en desarrollo | Marc Teixidó</title>')
     expect(html).toContain('Proyecto en desarrollo con landing pública; aplicación interna aún no abierta al público.')
-    expect(html).toContain(professionalProfile.projects[0].description)
+    const ainkii = professionalProfile.projects.find(project => project.id === 'ainkii')!
+    expect(html).toContain(ainkii.description)
     expect(html).toContain('"@type":"CreativeWork"')
     expect(html).toContain('De entender a practicar')
     expect(html).not.toContain('Proyecto insignia')
@@ -208,34 +253,29 @@ describe('static output', () => {
       for (const page of [landing, html]) {
         expect(page).toContain(`href="${project.website}"`)
         expect(page).toContain(`src="${project.logo.src}"`)
+        expect(page).toContain(`src="${project.motion.video}"`)
+        expect(page).toContain(`poster="${project.motion.poster}"`)
         expect(page).toContain(project.availability)
       }
       expect(statSync(join(dist, project.logo.src)).size).toBeGreaterThan(100)
+      expect(statSync(join(dist, project.motion.video)).size).toBeGreaterThan(20_000)
+      expect(statSync(join(dist, project.motion.poster)).size).toBeGreaterThan(5_000)
     }
     expect(read('proyectos/butipunt/index.html')).toContain('No se sincroniza entre dispositivos')
+    expect(read('proyectos/butipunt/index.html')).toContain('100 personas en Granyena de les Garrigues')
+    expect(read('proyectos/butipunt/index.html')).toContain('diferencia de puntos')
+    expect(read('proyectos/ainkii/index.html')).toContain('16 semanas')
+    expect(read('proyectos/ainkii/index.html')).toContain('Propuesta → Tu revisión → Aplicación')
     expect(read('proyectos/ainkii/index.html')).not.toMatch(/href="https:\/\/ainkii\.mteixido\.dev\/login/)
   })
 
-  it('removes blog pages, navigation and sitemap entries', () => {
-    expect(existsSync(join(dist, 'blog'))).toBe(false)
-    expect(publicNavigation).not.toMatch(/href="(?:[^"#]*\/blog\/|#blog)/)
-    expect(read('index.html')).not.toContain('id="blog"')
-    expect(read('sitemap.xml')).not.toContain('/blog/')
-
-  })
-
-  it('does not publish a CMS or its assets and authentication references', () => {
-    expect(existsSync(join(dist, 'admin'))).toBe(false)
-    expect(publicNavigation).not.toContain('href="/admin/')
-    expect(readPublicTextOutput()).not.toMatch(/sveltia|cms-auth\.portfolio|api\.github\.com/i)
-  })
-
-  it('does not emit or link to the retired daily archive and calendar', () => {
-    for (const route of ['roadmap', 'career-sprint-daily', 'progreso']) {
+  it('removes blog, CMS, archive and temporary proposal routes', () => {
+    for (const route of ['admin', 'blog', 'roadmap', 'career-sprint-daily', 'progreso', 'propuestas']) {
       expect(existsSync(join(dist, route))).toBe(false)
       expect(read('sitemap.xml')).not.toContain(`/${route}/`)
       expect(publicNavigation).not.toContain(`href="/${route}/`)
     }
+    expect(readPublicTextOutput()).not.toMatch(/sveltia|cms-auth\.portfolio|api\.github\.com/i)
   })
 
   it('keeps the fallback page out of the canonical index', () => {

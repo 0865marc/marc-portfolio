@@ -10,7 +10,7 @@ const { project } = Astro.props
 
 <div
   style={`view-transition-name: project-${project.id}-brand`}
-  class="flex h-28 w-full max-w-[15rem] items-center justify-center rounded-[28px] bg-white p-5"
+  class="flex h-24 w-full max-w-[15rem] items-center justify-center rounded-[18px] border border-[#c8c5ba] bg-white p-4"
 >
   <img
     src={project.logo.src}
@@ -19,6 +19,6 @@ const { project } = Astro.props
     height={project.logo.height}
     loading="lazy"
     decoding="async"
-    class="h-auto w-full max-w-[12.5rem]"
+    class="h-auto w-full max-w-[12rem]"
   />
 </div>

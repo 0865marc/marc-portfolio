@@ -1,42 +1,83 @@
 ---
+import AvatarStage from './AvatarStage.astro'
 import { professionalProfile } from '../data/portfolio'
 
-const { identity } = professionalProfile
+const { identity, contacts } = professionalProfile
+
+const lenses = [
+  {
+    id: '30s',
+    label: 'Resumen 30s',
+    sub: identity.headline,
+    body: identity.summary,
+  },
+  {
+    id: 'prod',
+    label: 'Producto y Negocio',
+    sub: 'Roadmap de producto IoT multiplataforma guiado por negocio y métricas de uso',
+    body: 'Priorizo la evolución sobre web, app móvil, cloud y firmware a partir de métricas de uso, observabilidad y prioridades de dirección, negocio y distribuidores internacionales, acotando cada reto técnico hasta producción.',
+  },
+  {
+    id: 'eng',
+    label: 'Cloud e IA aplicada',
+    sub: 'Criterio de ingeniería en Python, infraestructura multicloud y construcción ágil con IA',
+    body: 'Base previa como único desarrollador interno (Python/Django, MQTT y modelos predictivos con impacto comercial), gestión directa de infraestructura multicloud y ciberseguridad, más uso intensivo de LLMs y agentes para lanzar productos reales.',
+  },
+] as const
 ---
 
-<section aria-labelledby="hero-title" class="px-5 py-8 sm:px-8 md:px-10 md:py-10">
-  <div class="mx-auto w-full max-w-6xl">
-    <nav data-intro style="--intro-delay: 40ms" aria-label="Navegación principal" class="landing-nav">
-      <p class="landing-nav-mark">{identity.displayName} · Portfolio</p>
-      <ul class="landing-nav-list">
-        <li><a class="landing-nav-link" href="#about">Perfil</a></li>
-        <li><a class="landing-nav-link" href="#projects">Proyectos</a></li>
-        <li><a class="landing-nav-link" href="#formacion">Formación</a></li>
-        <li><a class="landing-nav-link" href="#contact">Contacto</a></li>
-      </ul>
-    </nav>
-
-
-    <div class="grid items-end gap-8 pb-10 pt-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_12rem]">
-      <div class="min-w-0">
-        <h1 id="hero-title" data-route-heading tabindex="-1" data-intro style="--intro-delay: 140ms" class="hero-heading break-words text-[clamp(3.5rem,9vw,5.5rem)] font-black uppercase leading-[.98]">
+<section aria-labelledby="hero-title" class="ds-paper">
+  <div class="ds-container">
+    <div class="ds-hero-grid">
+      <div class="min-w-0" data-lens-root>
+        <p data-intro style="--intro-delay: 40ms" class="ds-meta">
+          {identity.availability} · {identity.location} · <span data-local-clock>CET</span>
+        </p>
+        <h1
+          id="hero-title"
+          data-route-heading
+          tabindex="-1"
+          data-intro
+          style="--intro-delay: 110ms"
+          class="ds-display mt-3 break-words"
+        >
           {identity.displayName}
         </h1>
-        <p data-intro style="--intro-delay: 210ms" class="mt-6 max-w-3xl text-xl font-medium leading-snug sm:text-2xl">{identity.headline}</p>
-        <p data-intro style="--intro-delay: 280ms" class="mt-4 max-w-2xl text-lg font-light leading-relaxed sm:text-xl">{identity.summary}</p>
-        <div data-intro style="--intro-delay: 340ms" class="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
-          <a class="button-light" href="#projects">Ver proyectos <span aria-hidden="true">↓</span></a>
-          <a class="control" href="#contact">Contactar <span aria-hidden="true">↓</span></a>
+
+        <div data-intro style="--intro-delay: 160ms" class="ds-lens" role="group" aria-label="Elegir enfoque de lectura">
+          <span class="ds-lens-thumb" data-lens-thumb aria-hidden="true"></span>
+          {lenses.map((lens, index) => (
+            <button type="button" data-lens-btn={lens.id} aria-pressed={index === 0 ? 'true' : 'false'}>
+              {lens.label}
+            </button>
+          ))}
+        </div>
+
+        <div data-intro style="--intro-delay: 210ms" class="ds-lens-copy" aria-live="polite">
+          {lenses.map((lens, index) => (
+            <div
+              data-lens-panel={lens.id}
+              data-active={index === 0 ? 'true' : 'false'}
+              aria-hidden={index !== 0 ? 'true' : undefined}
+              inert={index !== 0 ? true : undefined}
+            >
+              <p class="ds-lens-sub">{lens.sub}</p>
+              <p class="ds-lens-body">{lens.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div data-intro style="--intro-delay: 260ms" class="mt-8 flex flex-wrap gap-3">
+          <a class="button-dark" href="#projects">Ver proyectos <span aria-hidden="true">↓</span></a>
+          <a class="button-signal" href={contacts.cvPdf} download={contacts.cvFilename}>Descargar CV (PDF) <span aria-hidden="true">↓</span></a>
+          <button type="button" class="control" data-copy-email={contacts.email}>Copiar correo</button>
+          <a class="control" href={contacts.linkedin} target="_blank" rel="me noopener noreferrer" title="Se abre en una nueva pestaña">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
-      <aside data-intro style="--intro-delay: 360ms" aria-label="Datos del perfil" class="border-l border-[#D7E2EA]/25 pl-6 lg:mb-2">
-        <dl class="grid gap-6">
-          <div>
-            <dt class="text-xs uppercase tracking-[.22em] opacity-60">Ubicación</dt>
-            <dd class="mt-2 text-lg font-light leading-relaxed">{identity.location}</dd>
-          </div>
-        </dl>
+      <aside data-intro style="--intro-delay: 280ms" aria-label="Retrato 3D y enfoque profesional" class="min-w-0">
+        <AvatarStage />
+        <p class="ds-meta mt-3">ENFOQUE · {identity.focus}</p>
       </aside>
     </div>
   </div>

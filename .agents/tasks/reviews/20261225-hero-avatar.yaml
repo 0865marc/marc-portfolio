@@ -1,0 +1,21 @@
+schema_version: 1
+task_id: "20261225-hero-avatar"
+review_status: pending
+summary: "Integrate a clean framed procedural WebGL 3D portrait into AvatarStage with subtle gaze-led cursor tracking and natural blinking."
+knowledge_delta:
+  added_nodes:
+    - path: "src/scripts/avatar/index.ts"
+      fact: "Procedural WebGL 3D portrait integrated into AvatarStage with subtle gaze-led cursor tracking, natural blinking, inline SVG fallback, and static reduced-motion pose, without click gestures or mode chrome."
+      evidence: "src/components/AvatarStage.astro; src/scripts/avatar/motion.ts; src/scripts/avatar/render.ts; tests/unit/avatar.test.ts; tests/e2e/site.spec.ts"
+  changed_nodes:
+    - path: "src/components/AvatarStage.astro"
+      fact: "Clean framed 3D portrait viewport without technical header/footer overlays, rotation readouts, click gesture buttons, or view/wireframe toggles."
+      evidence: "src/components/AvatarStage.astro; src/components/HeroSection.astro; src/pages/colophon.astro"
+  deprecated_nodes: []
+  adr_needed: false
+  adr_reason: ""
+  design_changed: true
+  design_notes: "Updated DESIGN.md to describe the clean framed AvatarStage portrait and current Hero lens labels."
+  stale_knowledge: []
+reviewed_by: ""
+reviewed_at: null
