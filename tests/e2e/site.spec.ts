@@ -28,8 +28,18 @@ const collectUnexpectedRemote = async (page: Page) => {
   return requests
 }
 
-const materialAxeViolations = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations
-  .filter(value => ['moderate', 'serious', 'critical'].includes(value.impact ?? ''))
+const materialAxeViolations = async (page: Page) => {
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.all(
+      document.getAnimations()
+        .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
+        .map(animation => animation.finished.catch(() => {})),
+    )
+  })
+  return (await new AxeBuilder({ page }).analyze()).violations
+    .filter(value => ['moderate', 'serious', 'critical'].includes(value.impact ?? ''))
+}
 
 const selectLearningCourse = async (page: Page, id: string) => {
   const nav = page.getByRole('navigation', { name: 'Cursos de la especialización' })
