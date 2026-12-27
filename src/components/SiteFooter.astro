@@ -1,0 +1,36 @@
+---
+import { professionalProfile } from '../data/portfolio'
+
+const { identity, contacts } = professionalProfile
+const currentYear = new Date().getFullYear()
+---
+
+<footer id="contact" aria-labelledby="contact-title" class="ds-footer scroll-mt-6">
+  <div class="ds-footer-container">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
+      <div class="min-w-0 max-w-xl">
+        <p class="section-kicker">Contacto directo</p>
+        <h2 id="contact-title" data-route-heading tabindex="-1" class="ds-footer-title mt-2">¿Hablamos?</h2>
+        <p class="mt-2.5 text-[0.98rem] font-light leading-relaxed text-[#cfcdc5]">
+          Abierto a conversar sobre producto digital, entornos multicloud e IA aplicada en remoto, híbrido en Barcelona o en Lleida.
+        </p>
+      </div>
+      <address class="flex min-w-0 flex-wrap items-center gap-2.5 not-italic lg:justify-end">
+        <a class="button-light" href={`mailto:${contacts.email}`}>Escríbeme por correo <span aria-hidden="true">↗</span></a>
+        <button type="button" class="control" data-copy-email={contacts.email}>Copiar correo</button>
+        <a class="control" href={contacts.cvPdf} download={contacts.cvFilename}>CV (PDF) <span aria-hidden="true">↓</span></a>
+        <a class="control" href={contacts.linkedin} target="_blank" rel="me noopener noreferrer" title="Se abre en una nueva pestaña">LinkedIn <span aria-hidden="true">↗</span></a>
+      </address>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#2a2a26] pt-5 font-mono text-xs uppercase tracking-[.12em] text-[#b4b2a8]">
+      <p>{identity.fullName} · {currentYear} · {identity.availability}</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2">
+        <a class="underline underline-offset-4" href={contacts.cvPdf} download={contacts.cvFilename}>CV (PDF)</a>
+        <a class="underline underline-offset-4" href="/colophon/">Colofón técnico</a>
+        <a class="underline underline-offset-4" href="/llms.txt">llms.txt</a>
+        <span>Ctrl+K</span>
+      </div>
+    </div>
+  </div>
+</footer>

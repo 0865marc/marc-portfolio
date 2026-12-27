@@ -1,0 +1,97 @@
+---
+import type { Project } from '../data/portfolio'
+
+interface Props {
+  project: Project
+}
+
+const { project } = Astro.props
+const { motion } = project
+const playerId = `motion-${project.id}`
+const chaptersJson = JSON.stringify(motion.chapters)
+---
+
+<article data-project-card data-reveal class="motion-card" aria-labelledby={`${project.id}-title`}>
+  <div class="motion-player" id={playerId} data-motion-player data-motion-chapters={chaptersJson}>
+    <div class="motion-video-frame">
+      <video
+        class="motion-video"
+        poster={motion.poster}
+        width="1920"
+        height="1080"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={motion.summary}
+      >
+        <source src={motion.video} type="video/webm" />
+      </video>
+    </div>
+
+    <div class="motion-controls">
+      <button
+        type="button"
+        class="motion-play-btn"
+        data-motion-toggle={playerId}
+        aria-pressed="false"
+        aria-label={`Pausar demostración de ${project.canonicalName}`}
+        data-label-pause={`Pausar demostración de ${project.canonicalName}`}
+        data-label-play={`Reproducir demostración de ${project.canonicalName}`}
+      >
+        <span data-icon-pause aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><rect x="2.2" y="1.8" width="3.2" height="10.4" rx="0.9"/><rect x="8.6" y="1.8" width="3.2" height="10.4" rx="0.9"/></svg>
+        </span>
+        <span data-icon-play hidden aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><path d="M3.4 1.9L12 7L3.4 12.1V1.9Z"/></svg>
+        </span>
+      </button>
+      <div class="motion-track" aria-hidden="true"><span class="motion-fill" data-motion-fill></span></div>
+      <span class="motion-chapter-readout" data-motion-chapter>{motion.chapters[0]?.label}</span>
+    </div>
+  </div>
+
+  <div class="motion-card-body">
+    <div class="motion-card-head">
+      <div class="motion-card-brand" style={`view-transition-name: project-${project.id}-brand`}>
+        <img
+          src={project.logo.src}
+          alt={`Logo de ${project.canonicalName}`}
+          width={project.logo.width}
+          height={project.logo.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="motion-card-status">
+        <span>{project.category}</span>
+        <strong>{project.status}</strong>
+      </div>
+    </div>
+
+    <h3 id={`${project.id}-title`}>{project.canonicalName}</h3>
+    <p class="motion-card-focus">{project.focus}</p>
+    <p class="motion-card-teaser">{project.teaser}</p>
+
+    <ul class="motion-card-model" aria-label={`Enfoque de ${project.canonicalName}`}>
+      {project.tags.map(tag => <li>{tag}</li>)}
+    </ul>
+
+    <p class="motion-card-availability">{project.availability}</p>
+
+    <div class="motion-card-actions">
+      <a class="button-light" href={project.href}>
+        Conocer {project.canonicalName} <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        class="control"
+        href={project.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Se abre en una nueva pestaña"
+      >
+        {project.websiteLabel} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,181 +1,160 @@
 ---
 version: alpha
-name: Marc Portfolio
-description: Dark editorial portfolio with oversized Kanit typography, cool blue-grey contrast, white reading surfaces, and restrained motion.
+name: Marc Portfolio — Datasheet Industrial
+description: Technical datasheet portfolio inspired by Braun and Teenage Engineering with matte warm e-ink paper, deep graphite dark bands, hairline grids, Kanit display typography, monospace metadata, and a single signal-orange accent.
 colors:
-  canvas: "#0C0C0C"
-  foreground: "#D7E2EA"
-  surface: "#FFFFFF"
-  surface-text: "#0C0C0C"
-  hero-gradient-start: "#646973"
-  hero-gradient-end: "#BBCCD7"
-  image-gradient-start: "#1A1724"
-  image-gradient-end: "#334554"
+  paper: "#F3F2EE"
+  paper-subtle: "#E9E7E0"
+  paper-card: "#FAF9F5"
+  paper-border: "#C8C5BA"
+  ink: "#141414"
+  ink-muted: "#4F4E48"
+  dark: "#141414"
+  dark-card: "#1C1C1A"
+  dark-border: "#2F2F2B"
+  dark-ink: "#F3F2EE"
+  dark-muted: "#C2C0B7"
+  signal: "#FF5A1F"
+  signal-paper: "#9A3412"
+  signal-dark: "#FF8559"
 typography:
-  display-xl:
+  display:
     fontFamily: "Kanit, sans-serif"
-    fontSize: "10rem"
+    fontSize: "5.4rem"
     fontWeight: 900
-    lineHeight: 1
+    lineHeight: 0.94
     letterSpacing: "-0.025em"
-  hero:
+  section-title:
     fontFamily: "Kanit, sans-serif"
-    fontSize: "5.5rem"
+    fontSize: "3.25rem"
     fontWeight: 900
-    lineHeight: 0.98
-    letterSpacing: "-0.025em"
+    lineHeight: 1.04
+    letterSpacing: "-0.02em"
   heading:
     fontFamily: "Kanit, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 500
-    lineHeight: 1.1
+    fontSize: "1.75rem"
+    fontWeight: 600
+    lineHeight: 1.15
     letterSpacing: "0em"
   body-lg:
     fontFamily: "Kanit, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 300
-    lineHeight: 1.625
+    lineHeight: 1.62
     letterSpacing: "0em"
   body:
     fontFamily: "Kanit, sans-serif"
     fontSize: "1rem"
     fontWeight: 300
-    lineHeight: 1.625
+    lineHeight: 1.65
     letterSpacing: "0em"
-  label:
-    fontFamily: "Kanit, sans-serif"
+  meta:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
     fontSize: "0.75rem"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "0.14em"
 rounded:
-  card-sm: "28px"
-  card-md: "40px"
-  card-lg: "60px"
+  control: "8px"
+  card-sm: "14px"
+  card-md: "20px"
   pill: "9999px"
 spacing:
   gutter-mobile: "20px"
   gutter-small: "32px"
   gutter-medium: "40px"
-  section-mobile: "80px"
-  section-desktop: "128px"
+  section-mobile: "48px"
+  section-desktop: "72px"
   control-min: "44px"
   content-wide: "1152px"
   reading: "768px"
 components:
   button-dark:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.foreground}"
-    typography: "{typography.label}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.meta}"
     rounded: "{rounded.pill}"
     padding: "{spacing.gutter-mobile}"
     height: "{spacing.control-min}"
   button-light:
-    backgroundColor: "{colors.foreground}"
-    textColor: "{colors.canvas}"
-    typography: "{typography.label}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.meta}"
     rounded: "{rounded.pill}"
     padding: "{spacing.gutter-mobile}"
     height: "{spacing.control-min}"
-  card-light:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.surface-text}"
+  button-signal:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.ink}"
+    typography: "{typography.meta}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.gutter-mobile}"
+    height: "{spacing.control-min}"
+  card-paper:
+    backgroundColor: "{colors.paper-card}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.card-md}"
     padding: "{spacing.gutter-mobile}"
   card-dark:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.card-lg}"
-    padding: "{spacing.gutter-medium}"
-  article-surface:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.surface-text}"
+    backgroundColor: "{colors.dark-card}"
+    textColor: "{colors.dark-ink}"
     rounded: "{rounded.card-md}"
-    padding: "{spacing.gutter-medium}"
-    width: "{spacing.reading}"
+    padding: "{spacing.gutter-mobile}"
 ---
 
 ## Overview
 
-Marc Portfolio is a Spanish-language professional portfolio with an editorial, technical tone. Its identity comes from a near-black canvas, cool blue-grey type, oversized condensed-feeling Kanit headings, white inverse sections, generous rounded surfaces, and motion that supports hierarchy without blocking reading.
-
-This file formalizes values already present in `src/index.css`, `src/layouts/BaseLayout.astro`, and current component utility classes. It is a design constraint for future work, not a request to redesign the application.
+Marc Portfolio (`mteixido.dev`) is a Spanish-language professional portfolio built with a **Datasheet Industrial** aesthetic inspired by Dieter Rams/Braun functionalism and Teenage Engineering spec sheets. It connects Marc's electronics/IoT foundation, full-stack software engineering, IT project leadership, personal products, and interactive LLM learning labs with tactile restraint and zero decorative bloat.
 
 ## Colors
 
-- **Canvas — `#0C0C0C`:** page background, dark cards, dark buttons, and primary text on white.
-- **Foreground — `#D7E2EA`:** default text, focus ring, project borders, selection background, and light actions on dark.
-- **Surface — `#FFFFFF`:** services, landing blog, article, and other reading surfaces.
-- **Hero gradient — `#646973` to `#BBCCD7`:** oversized hero/section display text only. Keep readable fallback text semantics; the gradient is not a standalone information signal.
-- **Image fallback gradient — `#1A1724` to `#334554`:** media frame fallback behind project images.
-
-The principal text pairs have strong contrast: foreground on canvas is approximately 14.86:1; canvas on white is approximately 19.56:1. Existing opacity variants are contextual secondary text and borders. Re-check contrast whenever opacity, background, or font weight changes.
+- **Paper — `#F3F2EE`:** primary matte e-ink page background paired with a subtle 28 px technical grid on hero and formation sections.
+- **Paper Subtle / Card / Border — `#E9E7E0` / `#FAF9F5` / `#C8C5BA`:** specimen frames, segmented controls, and crisp 1 px hairline seams.
+- **Ink / Muted — `#141414` / `#4F4E48`:** primary typography and technical metadata on paper surfaces (~16.8:1 and ~7.2:1 contrast).
+- **Dark Band / Card / Border — `#141414` / `#1C1C1A` / `#2F2F2B`:** high-contrast graphite bands for project motion showcases, interactive LLM labs, and the contact footer (`#F3F2EE` text).
+- **Signal Accent — `#FF5A1F`:** reserved exclusively for active indicators, section top rules, progress bars, and primary signal buttons. Small text uses WCAG AA–verified variants (`#9A3412` on paper, `#FF8559` on dark graphite).
 
 ## Typography
 
-Kanit is the only product family and is loaded at weights 300–900. Use system `sans-serif` as fallback.
-
-- `display-xl` describes the 160 px desktop ceiling used by oversized uppercase section headings; components scale fluidly down with `clamp()` rather than forcing that size on narrow screens.
-- `hero` describes the current 5.5 rem desktop ceiling with tight `0.98` line height.
-- `heading` is for article and card hierarchy, not for decorative labels.
-- `body` and `body-lg` use light weight and relaxed line height. Article prose may use the existing `1.8` line height within the reading column.
-- `label` is uppercase metadata/navigation with deliberate tracking. Do not use it for long sentences.
-
-Keep headings concise and allow Spanish text, tags, URLs, and project names to wrap. Do not shrink copy until it becomes unreadable merely to preserve a desktop line break.
+Local `@fontsource/kanit` (weights 300, 400, 500, 900) handles uppercase editorial headlines and readable body prose; native system monospace renders technical datasheet metadata (`REV`, `BALAGUER · CET`, `CTRL+K`). Runtime has zero remote-font dependencies.
 
 ## Layout & Spacing
 
-Design mobile-first from the 20 px gutter. Existing breakpoints increase gutters to 32 px and 40 px. Primary content is generally capped at 1152 px; the hero shell may reach 1440 px; long-form article content stays near 768 px.
-
-Use vertical section padding near 80 px on mobile and up to 128 px on larger screens. Preserve `min-width: 0`, wrapping, and clipped/hidden horizontal overflow in nested grid/flex layouts. The landing order and route headings are part of information architecture, not movable decoration.
-
-At narrow widths, controls and cards use a single readable column. Multi-column blog/project layouts progressively enhance at medium/large breakpoints. Never depend on hover or scroll transforms for access to content.
+Mobile-first from 20 px gutters scaling to 32 px and 40 px within a 1152 px container. Sections alternate deliberately between matte paper (`#F3F2EE`) and deep graphite (`#141414`) with a 3 px `#FF5A1F` signal boundary. Nested grids preserve `min-width: 0`, wrapping, and zero horizontal overflow from 320 px upward.
 
 ## Elevation & Depth
 
-The system is mostly flat. Depth comes from contrast, borders, overlapping rounded section tops, sticky project cards on desktop, and restrained card hover translation/shadow. Avoid glassmorphism, heavy drop shadows, or unrelated neon glow.
-
-Hover elevation is optional enhancement. Reduced-motion mode and mobile project cards must remain fully usable without transforms.
+Flat, structural precision. Depth comes from paper-to-graphite contrast, hairline borders, specimen bezels, and subtle tactile button translation (`1px`). Avoid neon glow, heavy blur glassmorphism, or decorative drop shadows.
 
 ## Shapes
 
-- Use 28 px rounded cards at the compact/mobile baseline.
-- Use 40 px for standard large surfaces and section/card continuity.
-- Use 60 px only on large project cards or large section transitions.
-- Use fully rounded pills for compact actions, tags, and filters.
-- Preserve at least 44 px control height even when the visual label is small.
-
-Rounded geometry should group content; do not apply large radii to every text block or decorative element.
+- `8px–14px` for technical buttons, keyboard keys, and inner viewports.
+- `20px` for datasheet modules, specimen frames, and project motion cards.
+- `9999px` pills for primary actions, status chips, and model tags.
+- Every interactive control enforces a 44 px minimum target height.
 
 ## Components
 
-- **Navigation:** native links, Spanish labels, compact uppercase tracking, visible focus, and 44 px minimum target height.
-- **Primary buttons:** `button-dark` on light surfaces and `button-light` on dark surfaces. Existing hover opacity/color shifts may be retained, but the resting state must carry meaning.
-- **Blog cards:** white, dark text, 28–40 px radius, wrapping tags, semantic heading level supplied by context, and one full-card native link.
-- **Project cards:** dark, foreground border/text, 40–60 px radius, responsive image grid, and optional desktop sticky scaling. Content must remain static on mobile/reduced motion.
-- **Article surface:** white reading panel on the dark route canvas, constrained reading width, clear `h1`/`h2` hierarchy, and generous prose line height.
-- **Filters:** labelled native search input, fieldset/legend for tags, `aria-pressed` state, polite result count, disabled clear action, and explicit no-match/no-content states.
+- **Site Header & `Ctrl+K` Palette:** persistent monospace navigation bar with a native `<dialog>` command palette (`CommandPalette.astro`) providing instant route jumping, project access, `/colophon/`, `/llms.txt`, and clipboard email copy.
+- **Hero Lens Switcher & `AvatarStage`:** 3-way segmented perspective selector (`Resumen 30s`, `Producto y Negocio`, `Cloud e IA aplicada`, synced with `?view=`) paired with a clean framed procedural WebGL 3D portrait featuring subtle gaze-led cursor tracking, natural blinking, an inline SVG fallback, and a static `prefers-reduced-motion` pose.
+- **Interactive Bridge Inspector:** 4-node schematic linking electronics/IoT, full-stack/data, IoT product roadmap, and personal AI/software products to a live monospace readout panel.
+- **Project Motion Cards & Showcases (`ProjectMotionCard`, `ProjectShowcasePlayer`):** dark graphite spec cards and detail-page showcases with locally generated WebM VP9 product motion demos, crisp WebP posters, viewport-lazy playback (`preload="none"`), accessible Pause/Play and chapter-jump controls, project logos, and links to case studies and live apps.
+- **Interactive GenAI Notebook & Labs (`/genai/`):** high-contrast dark graphite interactive playgrounds (Courses 1–5), interactive HTML/CSS/SVG step-by-step walkthroughs (`GenaiWalkthrough`), searchable human glossary, and a 9-rule silent LLM training checklist paired with light reading copy and single sticky syllabus navigation (with 301 redirects from `/aprendizaje/`).
 
 ### Accessibility
 
-Use semantic regions and headings, Spanish accessible names, logical source order, and native controls. Preserve the current 3 px foreground focus ring with 5 px offset in global CSS or an equally visible context-aware equivalent. Route changes must move focus to the route heading without trapping it. Keep reduced-motion overrides, meaningful image alternatives, decorative empty `alt`, safe image-failure behaviour, and no horizontal overflow at narrow widths.
-
-Color, position, motion, or hover must never be the only state indicator. New loading, empty, error, validation, and success states must be explicit whenever a feature can enter those states.
+Use semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`), Spanish accessible labels, logical heading hierarchy, `aria-pressed` states, and `aria-live="polite"` status feedback. Preserve 3 px high-contrast `:focus-visible` outlines (`#141414` on paper, `#F3F2EE` on dark), native `<dialog>` focus trapping, `prefers-reduced-motion` animation pauses, no-JS readability of primary content, and zero horizontal overflow at 320 px.
 
 ## Do's and Don'ts
 
 ### Do
 
-- Reuse the exact canvas, foreground, white surface, Kanit family, and existing rounded scale.
-- Keep visible copy in Spanish unless the content itself requires another language.
-- Start with narrow layouts, wrapping, touch targets, focus, and reduced motion.
-- Use oversized typography for hierarchy while keeping body copy constrained and readable.
-- Verify contrast again when introducing alpha/opacity or placing text over media.
-- Update this file through the independently reviewed knowledge-delta process when the actual design system changes.
+- Keep `#FF5A1F` scarce and functional (active dots, playheads, section dividers, signal CTAs); use `#9A3412` on paper and `#FF8559` on dark for small text.
+- Preserve local fonts, local media, static HTML output, and strict asset budgets.
+- Provide static poster fallbacks and pause controls for any 3D avatar or project motion video.
 
 ### Don't
 
-- Introduce an unrelated accent palette, glow-heavy cyber aesthetic, serif family, or generic dashboard styling.
-- Copy desktop spacing to mobile or force horizontal card/filter rows.
-- Hide content behind animation, hover, remote imagery, or precise pointer input.
-- Add a new radius, color, or typography role when an existing token expresses the same purpose.
+- Reintroduce unrelated neon accents, generic dark SaaS bento templates, scroll-jacking, or remote font/media URLs.
+- Hide core biographical or project content behind JavaScript or hover-only interactions.
+- Publish confidential employer internals, invented metrics, or unsupported titles.

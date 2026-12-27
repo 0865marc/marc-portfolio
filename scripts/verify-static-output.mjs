@@ -6,19 +6,27 @@ const required = [
   'index.html',
   'proyectos/ainkii/index.html',
   'proyectos/butipunt/index.html',
+  'genai/index.html',
   'aprendizaje/index.html',
+  'colophon/index.html',
+  'llms.txt',
   '404.html',
   'robots.txt',
   'sitemap.xml',
   'og-card.svg',
   'og-card.png',
+  'cv-marc-teixido.pdf',
+  'media/projects/butipunt-demo.webm',
+  'media/projects/butipunt-poster.webp',
+  'media/projects/ainkii-demo.webm',
+  'media/projects/ainkii-poster.webp',
 ]
 
 for (const path of required) {
   const file = join(dist, path)
   if (!existsSync(file) || !readFileSync(file).length) throw new Error(`missing ${path}`)
 }
-const retiredRoutes = ['admin', 'blog', 'roadmap', 'career-sprint-daily', 'progreso']
+const retiredRoutes = ['admin', 'blog', 'roadmap', 'career-sprint-daily', 'progreso', 'propuestas']
 for (const route of retiredRoutes) {
   if (existsSync(join(dist, route))) throw new Error(`removed route emitted: ${route}`)
 }
@@ -34,8 +42,8 @@ if (landing.includes('fonts.googleapis.com') || landing.includes('fonts.gstatic.
 if (landing.includes('/admin/')) throw new Error('removed CMS linked from landing')
 
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
-for (const path of ['/aprendizaje/', '/proyectos/ainkii/', '/proyectos/butipunt/']) {
-  if (!sitemap.includes(`<loc>https://portfolio.mybrawl.io${path}</loc>`)) throw new Error(`sitemap is missing ${path}`)
+for (const path of ['/', '/genai/', '/colophon/', '/proyectos/ainkii/', '/proyectos/butipunt/']) {
+  if (!sitemap.includes(`<loc>https://mteixido.dev${path}</loc>`)) throw new Error(`sitemap is missing ${path}`)
 }
 for (const route of retiredRoutes) {
   if (sitemap.includes(`/${route}/`)) throw new Error(`removed route in sitemap: ${route}`)

@@ -1,22 +1,107 @@
 ---
 import { professionalProfile } from '../data/portfolio'
 
-const { identity, facts, experience, languages } = professionalProfile
+const { identity, facts, capabilities, experience, education, languages, contacts } = professionalProfile
+
+const defaultBridgeNodeId = 'pm'
+
+const bridgeNodes = [
+  {
+    id: 'hw',
+    step: '01 · BASE',
+    title: 'Electrónica e IoT',
+    kicker: `${education.institution} · ${education.startYear}–${education.endYear}`,
+    heading: 'Entender el sistema desde el dispositivo hasta las comunicaciones',
+    text: 'Grado en Ingeniería Electrónica Industrial y Automática, con optativas centradas en programación, comunicaciones e IoT para conectar hardware con software.',
+    tags: ['C++ · Python', 'Comunicaciones', 'IoT'],
+  },
+  {
+    id: 'be',
+    step: '02 · SOFTWARE',
+    title: 'Python, Datos e IoT',
+    kicker: `${experience[1].company} · ${experience[1].period}`,
+    heading: 'Único desarrollador interno: CRM/ERP, MQTT y modelos predictivos',
+    text: 'Junto a dirección, lideré la migración en Python/Django, diseñé la ingesta MQTT y creé modelos predictivos de consumo para anticipar reposiciones en granjas — clave en ventas a grandes integradoras.',
+    tags: ['Python · Django', 'Celery · RabbitMQ', 'MQTT'],
+  },
+  {
+    id: 'pm',
+    step: '03 · PRODUCTO',
+    title: 'Technical Product Manager',
+    kicker: `${experience[0].company} · ${experience[0].period}`,
+    heading: 'Roadmap IoT multiplataforma, métricas y gestión multicloud',
+    text: 'Propongo y priorizo mejoras sobre web, app móvil, cloud y firmware desde métricas de uso y feedback de negocio, gestiono la infraestructura multicloud y lideré su modernización con Terraform y seguridad.',
+    tags: ['Roadmap IoT', 'Observabilidad', 'Multicloud'],
+  },
+  {
+    id: 'ai',
+    step: '04 · IA APLICADA',
+    title: 'Productos propios y LLMs',
+    kicker: 'ButiPunt · Ainkii · /genai/',
+    heading: 'Prototipado rápido con IA y validación con usuarios reales',
+    text: 'Construyo productos propios con flujos modernos de IA y agentes: ButiPunt (usado en directo en un torneo de 100 personas) y Ainkii (Astro + FastAPI), junto a formación en LLMs.',
+    tags: ['Astro · FastAPI', 'Agentes IA', 'LLMs (IBM)'],
+  },
+] as const
 ---
 
-<section id="about" aria-labelledby="about-title" class="scroll-mt-6 px-5 py-16 sm:px-8 md:px-10 md:py-24">
-  <div class="mx-auto max-w-6xl">
-    <div data-section-intro class="grid items-end gap-8">
+<section id="about" aria-labelledby="about-title" class="ds-paper-plain scroll-mt-6 border-t border-[#c8c5ba]">
+  <div class="ds-container">
+    <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="min-w-0">
-        <p class="section-kicker">Sobre mí</p>
-        <h2 id="about-title" data-route-heading tabindex="-1" class="mt-4 text-4xl font-black uppercase leading-tight sm:text-5xl">Experiencia</h2>
+        <p class="section-kicker">01 · Sobre mí</p>
+        <h2 id="about-title" data-route-heading tabindex="-1" class="ds-section-title mt-3">Experiencia</h2>
       </div>
-      <p data-section-intro-copy class="min-w-0 max-w-3xl text-xl font-light leading-relaxed opacity-80">{identity.aboutIntro}</p>
+      <p class="ds-meta">CLICA UNA ETAPA · 01 → 04</p>
     </div>
 
-    <dl class="profile-facts mx-auto mt-14 max-w-4xl">
+    <!-- Interactive 4-stage Bridge Architecture Inspector -->
+    <div class="ds-bridge" data-bridge data-reveal>
+      <div class="ds-bridge-nodes-slot">
+        <div class="ds-bridge-track" aria-hidden="true">
+          <span>SIGNAL BUS</span>
+          <span class="ds-bridge-line"></span>
+          <span>01 → 04</span>
+        </div>
+        <div class="ds-bridge-nodes" role="group" aria-label="Mapa interactivo de recorrido técnico">
+          {bridgeNodes.map(node => (
+            <button
+              type="button"
+              class="ds-node-btn"
+              data-arch-node={node.id}
+              aria-pressed={node.id === defaultBridgeNodeId ? 'true' : 'false'}
+            >
+              <span>{node.step}</span>
+              <strong>{node.title}</strong>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ds-inspector" aria-live="polite">
+        {bridgeNodes.map(node => (
+          <div
+            data-arch-detail={node.id}
+            data-active={node.id === defaultBridgeNodeId ? 'true' : 'false'}
+            aria-hidden={node.id !== defaultBridgeNodeId ? 'true' : undefined}
+            inert={node.id !== defaultBridgeNodeId ? true : undefined}
+          >
+            <p class="ds-inspector-kicker">{node.kicker}</p>
+            <h3>{node.heading}</h3>
+            <p>{node.text}</p>
+            <ul class="ds-inspector-tags" aria-label={`Claves de ${node.title}`}>
+              {node.tags.map(tag => <li class="ds-inspector-tag">{tag}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <p class="ds-bridge-note">{identity.aboutIntro}</p>
+    </div>
+
+    <dl class="profile-facts mt-12">
       {facts.map((fact, index) => (
-        <div data-reveal data-reveal-delay={String(index * 80)}>
+        <div data-reveal data-reveal-delay={String(index * 70)}>
           <dt>{fact.label}</dt>
           <dd class="profile-fact-value">{fact.value}</dd>
           <dd class="profile-fact-context">{fact.context}</dd>
@@ -24,19 +109,23 @@ const { identity, facts, experience, languages } = professionalProfile
       ))}
     </dl>
 
-    <div class="mt-16 grid gap-8 lg:grid-cols-[1.25fr_.75fr]">
+    <div class="mt-14 grid gap-10 lg:grid-cols-[1.3fr_.7fr]">
       <section aria-labelledby="experience-title">
-        <p class="section-kicker">Experiencia</p>
-        <h3 id="experience-title" class="mt-4 text-3xl font-medium uppercase sm:text-4xl">Trayectoria profesional</h3>
-        <ol class="mt-8 divide-y divide-[#D7E2EA]/20 border-y border-[#D7E2EA]/20">
-          {experience.map(entry => (
-            <li class="grid gap-4 py-6 sm:grid-cols-[9rem_minmax(0,1fr)]">
-              <p class="text-xs uppercase tracking-[.16em] opacity-60">{entry.period}</p>
+        <p class="section-kicker">02 · Registro profesional</p>
+        <h3 id="experience-title" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Trayectoria profesional</h3>
+        <ol class="ds-ledger">
+          {experience.map((entry, idx) => (
+            <li data-reveal data-reveal-delay={String(idx * 90)}>
+              <div>
+                <p class="ds-meta">REV 0{experience.length - idx}</p>
+                <p class="mt-1 font-mono text-sm font-semibold">{entry.period}</p>
+                <p class="mt-1 text-sm text-[#4f4e48]">{entry.location}</p>
+              </div>
               <div class="min-w-0">
-                <p class="text-sm uppercase tracking-[.16em] opacity-60">{entry.company}</p>
-                <h4 class="mt-2 text-xl font-medium uppercase leading-tight">{entry.role}</h4>
-                <ul class="mt-3 space-y-3 font-light leading-relaxed opacity-80">
-                  {entry.summary.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/).map(contribution => <li>{contribution}</li>)}
+                <p class="ds-meta">{entry.company}</p>
+                <h4 class="mt-1 text-xl font-semibold uppercase leading-tight">{entry.role}</h4>
+                <ul class="mt-3 space-y-2.5 font-light leading-relaxed text-[#2c2c28]">
+                  {entry.summary.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/).map(contribution => <li>· {contribution}</li>)}
                 </ul>
               </div>
             </li>
@@ -44,17 +133,34 @@ const { identity, facts, experience, languages } = professionalProfile
         </ol>
       </section>
 
-      <div class="grid content-start gap-8">
-        <section class="rounded-[28px] border border-[#D7E2EA]/20 p-6">
+      <div class="grid content-start gap-6">
+        <section aria-labelledby="capabilities-title" class="ds-spec-card">
+          <p id="capabilities-title" class="section-kicker">Capacidades y stack</p>
+          <ul class="ds-chip-list mt-4">
+            {capabilities.map(item => <li class="ds-chip">{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="ds-spec-card">
           <p class="section-kicker">Idiomas</p>
-          <dl class="mt-4 space-y-4">
+          <dl class="mt-4 space-y-3">
             {languages.map(language => (
               <div>
                 <dt class="font-medium">{language.language} · {language.level}</dt>
-                <dd class="mt-1 text-sm font-light opacity-70">{language.context}</dd>
+                {language.context && <dd class="mt-1 text-sm font-light text-[#454540]">{language.context}</dd>}
               </div>
             ))}
           </dl>
+        </section>
+
+        <section class="ds-spec-card ds-spec-card--dark">
+          <p class="ds-inspector-kicker">CV y perfil verificable</p>
+          <p class="mt-3 text-sm font-light leading-relaxed text-[#d4d3cb]">
+            Resumen en una página listo para procesos de selección y versión estructurada para agentes en <a class="underline underline-offset-4" href="/llms.txt">/llms.txt</a>, sin datos privados de terceros.
+          </p>
+          <div class="mt-4">
+            <a class="button-light w-full" href={contacts.cvPdf} download={contacts.cvFilename}>Descargar CV (PDF) <span aria-hidden="true">↓</span></a>
+          </div>
         </section>
       </div>
     </div>

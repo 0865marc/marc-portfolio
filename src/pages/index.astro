@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import AboutSection from '../components/AboutSection.astro'
-import FormationSection from '../components/FormationSection.astro'
+import SiteHeader from '../components/SiteHeader.astro'
 import HeroSection from '../components/HeroSection.astro'
+import AboutSection from '../components/AboutSection.astro'
 import ProjectsSection from '../components/ProjectsSection.astro'
+import FormationSection from '../components/FormationSection.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import CommandPalette from '../components/CommandPalette.astro'
 import { professionalProfile } from '../data/portfolio'
 
 const { identity, education, contacts } = professionalProfile
@@ -41,11 +44,13 @@ const websiteJsonLd = {
   imageAlt={identity.seo.imageAlt}
   jsonLd={[personJsonLd, websiteJsonLd]}
 >
+  <SiteHeader active="home" />
   <main>
     <HeroSection />
     <AboutSection />
-    <ProjectsSection>
-      <FormationSection slot="formation" />
-    </ProjectsSection>
+    <ProjectsSection />
+    <FormationSection />
+    <SiteFooter />
   </main>
+  <CommandPalette />
 </BaseLayout>

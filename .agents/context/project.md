@@ -3,10 +3,10 @@
 ## Identity
 
 - Project: `marc-portfolio`.
-- Product: Marc's Spanish-language professional portfolio and technical blog.
-- Public production target: `portfolio.mybrawl.io`.
+- Product: Marc's Spanish-language professional portfolio, project showcases, interactive LLM learning space, and technical colophon.
+- Public production target: `https://mteixido.dev`.
 - Repository branch: `main`; resolve the checkout root dynamically with Git.
-- Runtime: Astro static output with small framework-free TypeScript enhancements; there is no application backend in this repository.
+- Runtime: Astro 7 static directory output with lightweight framework-free TypeScript enhancements; there is no application backend in this repository.
 
 ## Authority order
 
@@ -18,15 +18,15 @@
 ## Stack
 
 - Astro 7 static directory output and TypeScript.
-- Tailwind CSS 3 utility classes plus global rules in [`src/index.css`](../../src/index.css).
+- Tailwind CSS 3 utility classes plus global **Datasheet Industrial** tokens and components in [`src/index.css`](../../src/index.css) and [`src/learning.css`](../../src/learning.css).
 - Astro components render all primary content without a client framework runtime.
-- Small scripts under [`src/scripts/`](../../src/scripts/) progressively enhance navigation, filtering, reveal motion, and image fallbacks.
-- Kanit is loaded from local `@fontsource/kanit` imports in [`src/layouts/BaseLayout.astro`](../../src/layouts/BaseLayout.astro); runtime has no remote-font dependency.
-- Static typed content under [`src/data/`](../../src/data/).
+- Small scripts under [`src/scripts/`](../../src/scripts/) progressively enhance navigation, audience lens switching, architecture bridge inspection, avatar/motion controls, the native `<dialog>` `Ctrl+K` command palette, clipboard email copy, and interactive LLM labs.
+- Kanit is loaded locally from `@fontsource/kanit` in [`src/layouts/BaseLayout.astro`](../../src/layouts/BaseLayout.astro) paired with system monospace; runtime has no remote-font dependency.
+- Static typed content under [`src/data/`](../../src/data/) feeds both HTML pages and `/llms.txt`.
 
 ## Product language and audience
 
-Visible product copy is Spanish. The portfolio presents Marc as an engineer of software and responsable de proyectos IT, with the public current experience authorized as `Taurus Research & Development`. Keep technical statements grounded in the reviewed source content; do not add unsupported private infrastructure or Hermes details.
+Visible product copy is Spanish. The portfolio presents Marc as a Technical Product Manager with engineering background in Python, multicloud infrastructure and applied AI, with the public current experience authorized as `Taurus Research & Development`. Keep technical statements grounded in [`src/data/portfolio.ts`](../../src/data/portfolio.ts); do not add unsupported private infrastructure or Hermes details.
 
 ## Safe working baseline
 

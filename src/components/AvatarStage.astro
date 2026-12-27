@@ -1,0 +1,135 @@
+---
+// Procedural WebGL 3D portrait for Datasheet Industrial.
+// Progressively enhances an inline SVG portrait fallback with subtle
+// gaze-led cursor tracking, natural blinking, and a static reduced-motion pose.
+---
+
+<figure class="avatar-stage" data-avatar-stage="memoji">
+  <div class="avatar-viewport" data-avatar-viewport>
+    <div class="avatar-tilt-plane" data-avatar-tilt>
+      <svg
+        data-avatar-fallback
+        role="img"
+        aria-label="Retrato de Marc Teixidó"
+        viewBox="0 0 400 400"
+        class="avatar-art"
+      >
+        <defs>
+          <linearGradient id="av-shirt" x2=".8" y2="1">
+            <stop stop-color="#f0f9ff" /><stop offset="1" stop-color="#b3cde7" />
+          </linearGradient>
+          <linearGradient id="av-neck" x2="0" y2="1">
+            <stop stop-color="#864632" /><stop offset="1" stop-color="#efb696" />
+          </linearGradient>
+          <radialGradient id="av-skin" cx=".35" cy=".33" r=".7">
+            <stop stop-color="#ffdbc0" /><stop offset=".62" stop-color="#f4b996" /><stop offset="1" stop-color="#bb7960" />
+          </radialGradient>
+          <linearGradient id="av-fade" x2="0" y2="1">
+            <stop stop-color="#281c19" /><stop offset=".59" stop-color="#473028" />
+            <stop offset="1" stop-color="#ce9273" />
+          </linearGradient>
+          <radialGradient id="av-lock" cx=".34" cy=".4" r=".68">
+            <stop stop-color="#886451" /><stop offset=".54" stop-color="#58382d" /><stop offset="1" stop-color="#2e201b" />
+          </radialGradient>
+          <linearGradient id="av-beard" x2=".25" y2="1">
+            <stop stop-color="#35231e" /><stop offset=".64" stop-color="#574036" /><stop offset="1" stop-color="#2f201e" />
+          </linearGradient>
+          <linearGradient id="av-iris" x2="0" y2="1">
+            <stop stop-color="#281818" /><stop offset="1" stop-color="#995b36" />
+          </linearGradient>
+          <radialGradient id="av-nose" cx=".45" cy=".32" r=".65">
+            <stop stop-color="#ffe4c7" /><stop offset=".58" stop-color="#edac88" /><stop offset="1" stop-color="#ae614a" />
+          </radialGradient>
+        </defs>
+        <path fill="url(#av-shirt)" d="M43 408Q47 350 70 336Q94 318 155 297L166 275H234L245 297Q306 318 330 336Q353 350 357 408" />
+        <path fill="url(#av-neck)" d="M161 254H239V300Q220 331 200 347Q180 331 161 300Z" />
+        <path fill="#8da9c9" d="M158 284L200 348L242 284L269 343L237 325L210 347V400H188V347L163 325L131 343Z" />
+        <path fill="url(#av-shirt)" d="M191 349L209 344V400H190Z" />
+        <circle cx="200" cy="368" r="5" fill="#fafcff" stroke="#a9bed5" />
+        <g transform="rotate(-7 200 185)">
+          <path fill="#da9272" d="M125 168C91 148 105 232 130 220M275 168C309 148 295 232 270 220" />
+          <path fill="#ad5d4c" d="M121 177Q106 171 122 205M279 177Q294 171 278 205" />
+          <path fill="url(#av-skin)" d="M121 151C122 80 153 64 200 64S278 80 279 151C284 231 246 291 200 291S116 231 121 151" />
+          <path fill="url(#av-fade)" d="M121 174C102 79 135 55 194 51C266 46 294 85 279 174C277 111 255 93 237 96L157 99Q123 103 121 174" />
+          <g fill="url(#av-lock)">
+            <path d="M115 124Q101 87 144 72Q148 89 129 103Z" />
+            <path d="M143 101Q106 76 150 44Q137 63 160 91Z" />
+            <path d="M158 101C126 96 138 44 194 37C176 60 188 102 158 101" />
+            <path d="M174 101C148 99 154 42 220 36C203 71 200 100 174 101" />
+            <path d="M285 124Q299 77 238 67L235 93Q271 92 285 124" />
+            <path d="M220 95Q226 69 264 51Q271 98 220 95" />
+            <path d="M201 99Q199 63 247 43Q247 92 201 99" />
+            <path d="M190 101C174 101 168 52 231 40C224 69 206 103 190 101" />
+          </g>
+          {[-1, 1].map((side) => (
+            <g transform={`translate(200 0) scale(${side} 1)`}>
+              <path fill="url(#av-beard)" d="M15 147Q45 135 60 156Q61 159 58 157Q42 148 17 157Q11 158 15 147" />
+              <path fill="none" stroke="#bd7e63" stroke-width="1.6" d="M15 175C21 154 54 154 57 175" />
+              <path fill="#fff4e8" d="M16 182C18 162 47 159 54 178C53 193 21 198 16 182" />
+              <circle cx="35" cy="179" r="11" fill="url(#av-iris)" stroke="#36201a" />
+              <circle cx="35" cy="179" r="7" fill="#141012" />
+              <circle cx={35 - side * 4} cy="175" r="2.9" fill="#fff" />
+              <circle cx={35 + side * 4} cy="182" r="1.15" fill="#f3edeb" />
+              <path fill="#42271f" d="M16 183C13 162 48 155 55 178Q55 181 53 179C46 161 20 163 16 183" />
+            </g>
+          ))}
+          <path fill="url(#av-nose)" d="M192 194Q200 203 208 194Q229 217 201 218Q172 217 192 194" />
+          <path fill="#743727" d="M185 213Q190 211 193 215M215 213Q210 211 207 215" />
+          <path fill="url(#av-beard)" d="M122 177C132 250 155 225 167 255C174 274 202 275 190 260Q185 255 194 255H206Q215 255 210 260C198 275 226 274 233 255C245 225 268 250 278 177C277 242 245 294 200 294S123 242 122 177" />
+          <path fill="url(#av-beard)" d="M162 236Q161 219 195 221Q201 221 197 230Q170 229 165 236Q162 239 162 236M238 236Q239 219 205 221Q199 221 203 230Q230 229 235 236Q238 239 238 236" />
+          <path fill="#e3937d" d="M170 234Q196 238 230 232Q206 257 170 234" />
+          <path fill="#77352d" d="M169 234Q200 241 231 231Q200 246 169 234" />
+        </g>
+        {[-1, 1].map((side) => (
+          <path transform={`translate(200 0) scale(${side} 1)`} fill="url(#av-shirt)" d="M41 273Q75 289 65 336Q62 339 43 320Q39 317 32 323L0 347Q37 312 41 273" />
+        ))}
+      </svg>
+    </div>
+    <canvas
+      data-avatar-ready="false"
+      role="img"
+      aria-label="Retrato 3D de Marc Teixidó"
+      class="avatar-canvas"
+      hidden
+    ></canvas>
+  </div>
+</figure>
+
+<script>
+  import { mountAvatar } from '../scripts/avatar'
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-avatar-ready]')
+  if (canvas) {
+    // Let native fragment navigation settle before compiling shaders. Visitors
+    // returning to a project may never scroll back up to the portrait.
+    const viewport = canvas.parentElement!
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          near.disconnect()
+          mountAvatar(canvas)
+        }
+      },
+      { rootMargin: location.hash ? '100px' : '350px' },
+    )
+    if (location.hash) {
+      let timer: number
+      const afterScroll = () => {
+        clearTimeout(timer)
+        timer = window.setTimeout(() => {
+          removeEventListener('scroll', afterScroll)
+          near.observe(viewport)
+        }, 450)
+      }
+      addEventListener(
+        'pageshow',
+        () => {
+          addEventListener('scroll', afterScroll, { passive: true })
+          afterScroll()
+        },
+        { once: true },
+      )
+    } else {
+      near.observe(viewport)
+    }
+  }
+</script>

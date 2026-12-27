@@ -31,10 +31,10 @@ for (const width of [375, 360, 390]) {
       }).observe({ type: 'layout-shift', buffered: true })
       Object.defineProperty(window, '__fontShifts', { value: shifts })
     })
-    const geometry = () => page.locator('section[aria-labelledby="hero-title"] a.button-light, section[aria-labelledby="hero-title"] a.control').evaluateAll(links =>
-      links.map(link => {
-        const rect = link.getBoundingClientRect()
-        return { href: link.getAttribute('href'), x: rect.x, y: rect.y, width: rect.width, height: rect.height }
+    const geometry = () => page.locator('section[aria-labelledby="hero-title"] a.button-dark, section[aria-labelledby="hero-title"] a.button-signal, section[aria-labelledby="hero-title"] button.control, section[aria-labelledby="hero-title"] a.control').evaluateAll(controls =>
+      controls.map(control => {
+        const rect = control.getBoundingClientRect()
+        return { href: control.getAttribute('href'), x: rect.x, y: rect.y, width: rect.width, height: rect.height }
       }))
     try {
       await page.goto('/', { waitUntil: 'domcontentloaded' })
@@ -43,7 +43,8 @@ for (const width of [375, 360, 390]) {
       await page.waitForFunction(() =>
         performance.getEntriesByName('first-contentful-paint').length > 0 &&
         document.fonts.status === 'loading' &&
-        document.getAnimations().every(animation => animation.playState === 'finished'))
+        document.getAnimations().every(animation =>
+          animation.effect?.getComputedTiming().iterations === Infinity || animation.playState === 'finished'))
       await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
       expect(await page.evaluate(() => document.fonts.check('500 13px Kanit'))).toBe(false)
       const fallback = await geometry()
@@ -57,10 +58,10 @@ for (const width of [375, 360, 390]) {
       const cls = shifts.reduce((total, shift) => total + shift.value, 0)
       console.log(JSON.stringify({ width, cls, fallback, loaded }))
       expect(await page.evaluate(() => document.fonts.check('500 13px Kanit'))).toBe(true)
-      expect(fallback.map(link => link.href)).toEqual(['#projects', '#contact'])
+      expect(fallback.map(link => link.href)).toEqual(['#projects', '/cv-marc-teixido.pdf', null, 'https://linkedin.com/in/marc-teixid%C3%B3-rosauro'])
       expect(loaded.every(link => link.height >= 44 && link.x >= 20 && link.x + link.width <= width - 20)).toBe(true)
       expect.soft(cls, JSON.stringify({ requests: [...requests], shifts })).toBeLessThanOrEqual(0.1)
-      // Font metrics may change widths, but must not change the CTA row arrangement.
+      // Font metrics may change widths, but must not shift primary CTA row arrangement.
       expect(Math.abs((loaded[1].y - loaded[0].y) - (fallback[1].y - fallback[0].y))).toBeLessThanOrEqual(1)
     } finally {
       releaseFonts()

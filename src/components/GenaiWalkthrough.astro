@@ -1,0 +1,628 @@
+---
+import type { CourseWalkthrough } from '../data/learningCourses'
+
+interface Props {
+  walkthrough: CourseWalkthrough
+}
+
+const { walkthrough } = Astro.props
+const rootId = `genai-walkthrough-${walkthrough.id}`
+const matrixWords = ['La', 'pelíc.', 'no', 'es', 'buena']
+
+// Pre-compute exact Bradley-Terry curve coordinates for Curso 5 Paso 4
+const btToX = (d: number) => 64 + d * 140
+const btLoss = (d: number) => Math.log(1 + Math.exp(-d))
+const btToY = (l: number) => Math.max(26, 224 - Math.min(1.0, l) * 230)
+const btPath = Array.from({ length: 61 }, (_, i) => {
+  const delta = -0.1 + (i / 60) * 3.2
+  return `${i === 0 ? 'M' : 'L'}${btToX(delta).toFixed(1)} ${btToY(btLoss(delta)).toFixed(1)}`
+}).join(' ')
+
+const btPoints = [
+  { delta: 0.0, label: 'Δ = 0,0', prob: '50%', loss: '0,693', note: 'Empate: gradiente fuerte para separar buena de mala', color: '#FF8559' },
+  { delta: 1.5, label: 'Δ = +1,5', prob: '82%', loss: '0,201', note: 'Ventaja clara: la pérdida cae con rapidez', color: '#93C5FD' },
+  { delta: 3.0, label: 'Δ = +3,0', prob: '95%', loss: '0,049', note: 'Brecha holgada: el gradiente se estabiliza', color: '#6EE7B7' },
+]
+---
+
+<figure class="gw-block" id={rootId} data-walkthrough={walkthrough.id} aria-labelledby={`${rootId}-title`}>
+  <figcaption class="gw-header">
+    <div class="gw-title-group">
+      <span class="gw-kicker">RECORRIDO VISUAL · HTML INTERACTIVO</span>
+      <strong id={`${rootId}-title`} class="gw-title">{walkthrough.title}</strong>
+    </div>
+
+    <div class="gw-controls" data-lab-controls hidden>
+      <span class="gw-counter" data-gw-counter aria-live="polite">01 / {String(walkthrough.steps.length).padStart(2, '0')}</span>
+      <button type="button" class="gw-icon-btn" data-gw-prev aria-label={`Paso anterior en ${walkthrough.title}`}>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+      </button>
+      <button type="button" class="gw-icon-btn" data-gw-next aria-label={`Paso siguiente en ${walkthrough.title}`}>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+      </button>
+      <button
+        type="button"
+        class="gw-auto-btn"
+        data-gw-auto
+        aria-pressed="false"
+        aria-label={`Activar avance automático en ${walkthrough.title}`}
+        data-label-start={`Activar avance automático en ${walkthrough.title}`}
+        data-label-stop={`Pausar avance automático en ${walkthrough.title}`}
+      >
+        <span data-gw-auto-play aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 14 14" fill="currentColor"><path d="M3.4 1.9L12 7L3.4 12.1V1.9Z"/></svg>
+        </span>
+        <span data-gw-auto-pause hidden aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 14 14" fill="currentColor"><rect x="2.2" y="1.8" width="3.2" height="10.4" rx="0.9"/><rect x="8.6" y="1.8" width="3.2" height="10.4" rx="0.9"/></svg>
+        </span>
+        <span data-gw-auto-text>Auto</span>
+      </button>
+    </div>
+  </figcaption>
+
+  <div class="gw-shell">
+    <div class="gw-progress-track" aria-hidden="true">
+      <span class="gw-progress-fill" data-gw-progress style="width:25%"></span>
+    </div>
+
+    <div class="gw-steps" role="group" aria-label={`Pasos de ${walkthrough.title}`} data-lab-controls hidden>
+      {walkthrough.steps.map((step, idx) => (
+        <button
+          type="button"
+          class="gw-step-btn"
+          data-gw-step={idx}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {step.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="gw-stage" aria-label={walkthrough.summary}>
+      {walkthrough.id === 'transformer-flow' && (
+        <>
+          <article class="gw-panel" data-gw-panel="0" data-active="true">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 01 · REPRESENTACIÓN NUMÉRICA</p>
+                <h4 class="gw-panel-title">Texto → Tokens → Embedding + Posición</h4>
+                <p class="gw-panel-sub">El modelo lee toda la frase a la vez y suma una señal de posición para no perder el orden.</p>
+              </div>
+              <span class="gw-chip gw-chip--signal">TENSOR [B=1, S=5, D=512]</span>
+            </div>
+
+            <div class="gw-banner">
+              <span class="gw-mono-label">ENTRADA</span>
+              <strong>«La película no es buena»</strong>
+              <span class="gw-mono-accent">5 TOKENS</span>
+            </div>
+
+            <ol class="gw-tok-grid">
+              <li class="gw-tok-card" style="--gw-i:0">
+                <strong>La</strong>
+                <span class="gw-tok-id">ID 14</span>
+                <div class="gw-vec" aria-hidden="true"><span style="opacity:.9"></span><span style="opacity:.45"></span><span style="opacity:.7"></span><span style="opacity:.35"></span></div>
+                <small>+ pos(0)</small>
+              </li>
+              <li class="gw-tok-card" style="--gw-i:1">
+                <strong>película</strong>
+                <span class="gw-tok-id">ID 892</span>
+                <div class="gw-vec" aria-hidden="true"><span style="opacity:.5"></span><span style="opacity:.9"></span><span style="opacity:.35"></span><span style="opacity:.8"></span></div>
+                <small>+ pos(1)</small>
+              </li>
+              <li class="gw-tok-card is-signal" style="--gw-i:2">
+                <strong>no</strong>
+                <span class="gw-tok-id">ID 41</span>
+                <div class="gw-vec" aria-hidden="true"><span style="opacity:.95"></span><span style="opacity:.6"></span><span style="opacity:.85"></span><span style="opacity:.45"></span></div>
+                <small>+ pos(2)</small>
+              </li>
+              <li class="gw-tok-card" style="--gw-i:3">
+                <strong>es</strong>
+                <span class="gw-tok-id">ID 18</span>
+                <div class="gw-vec" aria-hidden="true"><span style="opacity:.35"></span><span style="opacity:.7"></span><span style="opacity:.5"></span><span style="opacity:.6"></span></div>
+                <small>+ pos(3)</small>
+              </li>
+              <li class="gw-tok-card is-green" style="--gw-i:4">
+                <strong>buena</strong>
+                <span class="gw-tok-id">ID 305</span>
+                <div class="gw-vec" aria-hidden="true"><span style="opacity:.8"></span><span style="opacity:.95"></span><span style="opacity:.5"></span><span style="opacity:.7"></span></div>
+                <small>+ pos(4)</small>
+              </li>
+            </ol>
+
+            <div class="gw-foot">
+              <span>Cada vector entra al primer bloque Transformer sabiendo <strong>qué palabra es</strong> y <strong>dónde está</strong>.</span>
+              <span class="gw-foot-tag">ID = DORSAL · EMBEDDING = COORDENADAS</span>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="1" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 02 · SCALED DOT-PRODUCT ATTENTION</p>
+                <h4 class="gw-panel-title">«buena» pregunta al contexto y encuentra «no»</h4>
+                <p class="gw-panel-sub">La Query de «buena» se compara con todas las Keys, divide por √d_k y mezcla los Values.</p>
+              </div>
+              <span class="gw-chip gw-chip--signal gw-chip--math">softmax(Q·Kᵀ / √d_k) · V</span>
+            </div>
+
+            <div class="gw-split-att">
+              <ul class="gw-att-list">
+                <li class="gw-att-row">
+                  <span class="gw-att-key">K · La</span>
+                  <span class="gw-att-track" aria-hidden="true"><span class="gw-att-fill" style="--gw-w:1%;--gw-c:#8c8a82"></span></span>
+                  <span class="gw-att-pct">1%</span>
+                </li>
+                <li class="gw-att-row">
+                  <span class="gw-att-key">K · película</span>
+                  <span class="gw-att-track" aria-hidden="true"><span class="gw-att-fill" style="--gw-w:7%;--gw-c:#60a5fa"></span></span>
+                  <span class="gw-att-pct">7%</span>
+                </li>
+                <li class="gw-att-row is-focus">
+                  <span class="gw-att-key">K · no</span>
+                  <span class="gw-att-track" aria-hidden="true"><span class="gw-att-fill" style="--gw-w:68%;--gw-c:#ff5a1f"></span></span>
+                  <span class="gw-att-pct">68%</span>
+                </li>
+                <li class="gw-att-row">
+                  <span class="gw-att-key">K · es</span>
+                  <span class="gw-att-track" aria-hidden="true"><span class="gw-att-fill" style="--gw-w:2%;--gw-c:#8c8a82"></span></span>
+                  <span class="gw-att-pct">2%</span>
+                </li>
+                <li class="gw-att-row is-green">
+                  <span class="gw-att-key">K · buena</span>
+                  <span class="gw-att-track" aria-hidden="true"><span class="gw-att-fill" style="--gw-w:22%;--gw-c:#10b981"></span></span>
+                  <span class="gw-att-pct">22%</span>
+                </li>
+              </ul>
+
+              <div class="gw-context-box">
+                <span class="gw-mono-label">VECTOR CONTEXTUAL RESULTANTE</span>
+                <div class="gw-ctx-item">
+                  <small>ANTES DE LA ATENCIÓN</small>
+                  <p>«buena» aislada → matiz positivo</p>
+                </div>
+                <div class="gw-ctx-item is-after">
+                  <small>TRAS MEZCLAR VALUES (68% «no»)</small>
+                  <p>«buena» negada → valoración negativa</p>
+                </div>
+                <p class="gw-ctx-note">Multi-Head ejecuta varias atenciones en paralelo: cada cabeza capta relaciones distintas y sus pesos suman siempre 100%.</p>
+              </div>
+            </div>
+
+            <div class="gw-foot">
+              <span>Dividir por <strong>√d_k</strong> evita que softmax se sature y mate los gradientes.</span>
+              <span class="gw-foot-tag is-signal">COSTE DE ATENCIÓN: O(S²)</span>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="2" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 03 · LA MÁSCARA DEFINE LA PERSONALIDAD</p>
+                <h4 class="gw-panel-title">Misma fórmula, dos reglas de visibilidad</h4>
+                <p class="gw-panel-sub">Cambiar qué posiciones reciben <code>-inf</code> antes del softmax decide si el modelo genera o comprende.</p>
+              </div>
+            </div>
+
+            <div class="gw-two-col">
+              <div class="gw-subcard">
+                <div class="gw-subcard-head">
+                  <strong>Máscara Causal (Decoder · GPT)</strong>
+                  <span class="gw-chip gw-chip--signal">SOLO PASADO</span>
+                </div>
+                <p class="gw-subcard-desc">Bloquea el futuro con <code>-inf → 0</code> para entrenar todas las posiciones en paralelo sin hacer trampas.</p>
+                <div class="gw-matrix" role="img" aria-label="Matriz triangular inferior causal: cada palabra solo ve las anteriores y a sí misma">
+                  <span></span>
+                  {matrixWords.map(w => <span class="gw-m-head">{w}</span>)}
+                  {matrixWords.map((rowWord, r) => (
+                    <>
+                      <span class="gw-m-head gw-m-row">{rowWord}</span>
+                      {matrixWords.map((_, c) => (
+                        <span class:list={['gw-m-cell', c <= r ? 'is-sig' : 'is-off']}>{c <= r ? '1' : '-∞'}</span>
+                      ))}
+                    </>
+                  ))}
+                </div>
+              </div>
+
+              <div class="gw-subcard">
+                <div class="gw-subcard-head">
+                  <strong>Bidireccional (Encoder · BERT)</strong>
+                  <span class="gw-chip gw-chip--green">TODA LA FRASE</span>
+                </div>
+                <p class="gw-subcard-desc">Mira izquierda y derecha a la vez. Preentrenado con MLM (15% → <strong>80% [MASK] / 10% azar / 10% igual</strong>).</p>
+                <div class="gw-matrix" role="img" aria-label="Matriz bidireccional completa: todas las palabras atienden a toda la frase">
+                  <span></span>
+                  {matrixWords.map(w => <span class="gw-m-head">{w}</span>)}
+                  {matrixWords.map((rowWord) => (
+                    <>
+                      <span class="gw-m-head gw-m-row">{rowWord}</span>
+                      {matrixWords.map(() => (
+                        <span class="gw-m-cell is-on">1</span>
+                      ))}
+                    </>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="3" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 04 · ARQUITECTURAS MODERNAS</p>
+                <h4 class="gw-panel-title">Tres familias con los mismos bloques</h4>
+                <p class="gw-panel-sub">Bloques apilables <code>[B, S, D]</code> con atención, Feed-Forward, conexiones residuales y LayerNorm.</p>
+              </div>
+            </div>
+
+            <div class="gw-three-col">
+              <div class="gw-fam-card is-signal">
+                <span class="gw-chip gw-chip--signal">DECODER-ONLY</span>
+                <h5>Familia GPT</h5>
+                <p>Atención causal. Predice el siguiente token desplazado una posición. Ideal para redactar, conversar y programar.</p>
+                <span class="gw-fam-meta">DECODING: GREEDY · TEMP · TOP-P</span>
+              </div>
+              <div class="gw-fam-card is-green">
+                <span class="gw-chip gw-chip--green">ENCODER-ONLY</span>
+                <h5>Familia BERT</h5>
+                <p>Atención bidireccional completa. Extrae representaciones profundas para clasificar, buscar y generar embeddings.</p>
+                <span class="gw-fam-meta">PREENTRENO: MLM 80/10/10 + NSP</span>
+              </div>
+              <div class="gw-fam-card is-blue">
+                <span class="gw-chip gw-chip--blue">ENCODER-DECODER</span>
+                <h5>Familia T5 / BART</h5>
+                <p>Encoder lee toda la fuente; Decoder genera la salida consultando la memoria mediante Cross-Attention.</p>
+                <span class="gw-fam-meta">IDEAL: TRADUCCIÓN Y RESUMEN</span>
+              </div>
+            </div>
+
+            <div class="gw-foot">
+              <span>En PyTorch: recuerda fijar <strong>batch_first=True</strong> y bloquear <strong>&lt;pad&gt;</strong> tanto en atención como en pooling.</span>
+            </div>
+          </article>
+        </>
+      )}
+
+      {walkthrough.id === 'peft-lora-qlora' && (
+        <>
+          <article class="gw-panel" data-gw-panel="0" data-active="true">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 01 · POR QUÉ EXISTE PEFT</p>
+                <h4 class="gw-panel-title">Full Fine-Tuning multiplica la memoria GPU</h4>
+                <p class="gw-panel-sub">Entrenar todos los pesos de un modelo 7B exige guardar pesos, gradientes y estados del optimizador AdamW.</p>
+              </div>
+              <span class="gw-chip gw-chip--green">MENOS MEMORIA · MENOS OLVIDO</span>
+            </div>
+
+            <div class="gw-vram-stack">
+              <div class="gw-vram-item">
+                <div class="gw-vram-head">
+                  <strong>Full Fine-Tuning (7B · FP16) — 100% parámetros entrenables</strong>
+                  <span class="gw-vram-val is-signal">~56 GB VRAM</span>
+                </div>
+                <div class="gw-vram-bar" aria-hidden="true">
+                  <span class="gw-vram-seg is-blue" style="--gw-w:25%"></span>
+                  <span class="gw-vram-seg is-amber" style="--gw-w:25%"></span>
+                  <span class="gw-vram-seg is-red" style="--gw-w:50%"></span>
+                </div>
+                <div class="gw-vram-legend">
+                  <span><i class="is-blue"></i>Pesos 14 GB</span>
+                  <span><i class="is-amber"></i>Gradientes 14 GB</span>
+                  <span><i class="is-red"></i>Optimizador AdamW 28 GB</span>
+                </div>
+              </div>
+
+              <div class="gw-vram-item">
+                <div class="gw-vram-head">
+                  <strong>PEFT · LoRA (base congelada) — &lt; 1% parámetros entrenables</strong>
+                  <span class="gw-vram-val is-green">~15 GB VRAM (y ~4,5 GB en QLoRA)</span>
+                </div>
+                <div class="gw-vram-bar" aria-hidden="true">
+                  <span class="gw-vram-seg is-green" style="--gw-w:25%"></span>
+                  <span class="gw-vram-seg is-signal" style="--gw-w:3.5%"></span>
+                </div>
+                <div class="gw-vram-legend">
+                  <span><i class="is-green"></i>Base congelada 14 GB (sin gradientes ni AdamW)</span>
+                  <span><i class="is-signal"></i>Adaptador LoRA + estados (~1 GB)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gw-foot">
+              <span>Misma filosofía: conservar <strong>una enciclopedia congelada</strong> y entrenar notas adhesivas ligeras por tarea.</span>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="1" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 02 · LOW-RANK ADAPTATION (LoRA)</p>
+                <h4 class="gw-panel-title">Aproximar ΔW con dos matrices flacas (A · B)</h4>
+                <p class="gw-panel-sub">Ejemplo numérico: una capa 100 × 128 pasa de 12.800 pesos a solo 456 entrenables con rango r = 2.</p>
+              </div>
+              <span class="gw-chip gw-chip--signal">28× MENOS PARÁMETROS</span>
+            </div>
+
+            <div class="gw-lora-eq">
+              <div class="gw-lora-box is-frozen">
+                <span class="gw-chip gw-chip--blue">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+                  CONGELADA (requires_grad=False)
+                </span>
+                <h5>Matriz base W</h5>
+                <p class="gw-lora-dim">100 × 128 = 12.800 pesos</p>
+                <p class="gw-lora-desc">Conserva todo el conocimiento del preentrenamiento intacto; no consume memoria de gradientes ni optimizador.</p>
+              </div>
+
+              <span class="gw-lora-plus" aria-hidden="true">+</span>
+
+              <div class="gw-lora-box is-train">
+                <span class="gw-chip gw-chip--signal">ENTRENABLE · RANGO r = 2</span>
+                <div class="gw-lora-pair">
+                  <div class="gw-lora-mat">
+                    <strong>A (100 × 2)</strong>
+                    <small>200 pesos · ruido</small>
+                  </div>
+                  <span class="gw-lora-mul" aria-hidden="true">×</span>
+                  <div class="gw-lora-mat">
+                    <strong>B (2 × 128)</strong>
+                    <small>256 pesos · inicia en 0</small>
+                  </div>
+                </div>
+                <p class="gw-lora-desc">Como <strong>B = 0</strong> al inicio, <code>A·B = 0</code>: arranca idéntico a la base. Al terminar se fusiona en <code>W + α·AB</code> → <strong>0 latencia extra</strong>.</p>
+              </div>
+            </div>
+
+            <div class="gw-foot">
+              <span>Si cambiaste la cabeza clasificadora, guarda siempre <strong>base + LoRA + nueva cabeza</strong>.</span>
+              <span class="gw-foot-tag">target_modules: q_proj, v_proj</span>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="2" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 03 · CUANTIZACIÓN + LoRA (QLoRA)</p>
+                <h4 class="gw-panel-title">Un modelo de 7B cabe en una GPU normal</h4>
+                <p class="gw-panel-sub">Almacena la base congelada en 4 bits (NF4) y la descuantiza al vuelo a <code>bfloat16</code> al operar.</p>
+              </div>
+              <span class="gw-chip gw-chip--green">14 GB → 3,5 GB (4× MENOS)</span>
+            </div>
+
+            <div class="gw-qlora-bar-card">
+              <div class="gw-vram-head">
+                <strong>Peso en VRAM de la base 7B: 14,0 GB (FP16) → 3,5 GB (NF4 4-bit)</strong>
+                <span class="gw-vram-val is-signal">CÓMPUTO EN BFLOAT16</span>
+              </div>
+              <div class="gw-qlora-compare" aria-hidden="true">
+                <div class="gw-qlora-row">
+                  <span>FP16</span>
+                  <div class="gw-vram-bar"><span class="gw-vram-seg is-muted" style="--gw-w:100%"></span></div>
+                  <strong>14,0 GB</strong>
+                </div>
+                <div class="gw-qlora-row">
+                  <span>NF4</span>
+                  <div class="gw-vram-bar"><span class="gw-vram-seg is-green" style="--gw-w:25%"></span></div>
+                  <strong class="is-green">3,5 GB</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="gw-three-col">
+              <div class="gw-fam-card is-green">
+                <span class="gw-chip gw-chip--green">01 · NF4</span>
+                <h5>NormalFloat 4-bit</h5>
+                <p>Distribuye los 16 niveles de 4 bits según la campana normal de los pesos reales de una red neuronal.</p>
+              </div>
+              <div class="gw-fam-card is-blue">
+                <span class="gw-chip gw-chip--blue">02 · ESCALAS</span>
+                <h5>Doble cuantización</h5>
+                <p>Cuantiza también las constantes auxiliares de escala por bloque para ahorrar memoria adicional.</p>
+              </div>
+              <div class="gw-fam-card is-signal">
+                <span class="gw-chip gw-chip--signal">03 · ESTABILIDAD</span>
+                <h5>Optimizadores paginados</h5>
+                <p>Mueve páginas a RAM de CPU ante picos de secuencia larga para evitar errores CUDA Out of Memory.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="3" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 04 · GUÍA DE DECISIÓN</p>
+                <h4 class="gw-panel-title">¿Qué técnica elegir en producción?</h4>
+                <p class="gw-panel-sub">PEFT decide qué parámetros se entrenan y se combina directamente con SFT y alineamiento (Curso 5).</p>
+              </div>
+            </div>
+
+            <ol class="gw-decision-list">
+              <li>
+                <span class="gw-dec-case">Baseline rápido de clasificación</span>
+                <strong class="gw-dec-tech">Solo cabeza (base congelada)</strong>
+                <span class="gw-dec-why">Minutos de entrenamiento; valida si basta antes de añadir complejidad.</span>
+              </li>
+              <li>
+                <span class="gw-dec-case">Modelo mediano/grande + GPU decente</span>
+                <strong class="gw-dec-tech is-signal">LoRA (r = 8–16)</strong>
+                <span class="gw-dec-why">Estándar industrial; fusionable en el peso base con cero latencia extra.</span>
+              </li>
+              <li>
+                <span class="gw-dec-case">Modelo grande y VRAM ajustada</span>
+                <strong class="gw-dec-tech is-green">QLoRA (NF4 + bfloat16)</strong>
+                <span class="gw-dec-why">Reduce ~4× el peso de la base manteniendo una calidad muy cercana a FP16.</span>
+              </li>
+              <li>
+                <span class="gw-dec-case">Múltiples clientes sobre una misma base</span>
+                <strong class="gw-dec-tech is-blue">Soft Prompts / Multi-LoRA</strong>
+                <span class="gw-dec-why">Un único modelo congelado en memoria con adaptadores intercambiables ligeros.</span>
+              </li>
+            </ol>
+          </article>
+        </>
+      )}
+
+      {walkthrough.id === 'alignment-sft-rm' && (
+        <>
+          <article class="gw-panel" data-gw-panel="0" data-active="true">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 01 · INSTRUCTION TUNING (SFT)</p>
+                <h4 class="gw-panel-title">De completar texto a responder órdenes</h4>
+                <p class="gw-panel-sub">Ejemplo CodeAlpaca-20k con OPT-350M + LoRA: pasar de autocompletar a seguir instrucciones eleva SacreBLEU de 0,4 a 14,7.</p>
+              </div>
+              <span class="gw-chip gw-chip--signal">SACREBLEU: 0,4 → 14,7</span>
+            </div>
+
+            <div class="gw-banner">
+              <span class="gw-mono-label">INSTRUCCIÓN</span>
+              <strong>«Resume en una frase qué resuelve la atención en un Transformer.»</strong>
+            </div>
+
+            <div class="gw-two-col">
+              <div class="gw-subcard is-bad">
+                <div class="gw-subcard-head">
+                  <span class="gw-chip gw-chip--red">
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                    MODELO BASE (SIN SFT)
+                  </span>
+                </div>
+                <p class="gw-quote">«…en un Transformer. En este artículo repasaremos la historia de las redes neuronales desde 1997 y los principales benchmarks…»</p>
+                <p class="gw-subcard-desc">Continúa el texto como si fuera un artículo web; no entiende que debe contestar la orden.</p>
+              </div>
+
+              <div class="gw-subcard is-good">
+                <div class="gw-subcard-head">
+                  <span class="gw-chip gw-chip--green">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5"/></svg>
+                    TRAS INSTRUCTION TUNING (SFT)
+                  </span>
+                </div>
+                <p class="gw-quote">«Permite que cada token pondere directamente el resto de la secuencia en paralelo para capturar el contexto relevante.»</p>
+                <p class="gw-subcard-desc">Responde la instrucción con formato consistente y se detiene limpiamente en <code>&lt;/s&gt;</code>.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="1" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 02 · INSTRUCTION MASKING</p>
+                <h4 class="gw-panel-title">Lee toda la orden; calcula la pérdida solo en la respuesta</h4>
+                <p class="gw-panel-sub">Evita gastar gradientes memorizando preguntas del usuario con <code>DataCollatorForCompletionOnlyLM</code>.</p>
+              </div>
+              <span class="gw-chip gw-chip--signal">LOSS = SOLO RESPUESTA</span>
+            </div>
+
+            <div class="gw-mask-groups">
+              <div>
+                <p class="gw-mono-label">BLOQUE ENMASCARADO EN LA LOSS (CONTEXTO LEÍDO · GRADIENTE = 0)</p>
+                <ul class="gw-mask-row">
+                  <li class="gw-mask-tok is-muted"><strong>### Instruction:</strong><small>IGNORADO</small></li>
+                  <li class="gw-mask-tok is-muted"><strong>¿Océano más</strong><small>IGNORADO</small></li>
+                  <li class="gw-mask-tok is-muted"><strong>grande?</strong><small>IGNORADO</small></li>
+                  <li class="gw-mask-tok is-muted"><strong>### Response:</strong><small>DELIMITADOR</small></li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="gw-mono-accent">BLOQUE ACTIVO EN CROSS-ENTROPY (AQUÍ APRENDE EL MODELO)</p>
+                <ul class="gw-mask-row">
+                  <li class="gw-mask-tok is-active"><strong>El</strong><small>LOSS ACTIVA</small></li>
+                  <li class="gw-mask-tok is-active"><strong>océano</strong><small>LOSS ACTIVA</small></li>
+                  <li class="gw-mask-tok is-active"><strong>Pacífico.</strong><small>LOSS ACTIVA</small></li>
+                  <li class="gw-mask-tok is-active is-eos"><strong>&lt;/s&gt;</strong><small>FIN DE TURNO</small></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="gw-foot">
+              <span>Cada token de la respuesta penaliza <code>L = -log P(correcto)</code> para afinar el comportamiento de asistente.</span>
+              <span class="gw-foot-tag is-green">TRL · COMPLETION ONLY</span>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="2" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 03 · REWARD MODELING (EL JUEZ AUTOMÁTICO)</p>
+                <h4 class="gw-panel-title">Comparar pares: más consistente que puntuar del 1 al 10</h4>
+                <p class="gw-panel-sub">Un Transformer con una sola neurona de salida (<code>num_labels=1</code>) asigna una nota escalar a cada respuesta.</p>
+              </div>
+              <span class="gw-chip gw-chip--green gw-chip--math">num_labels = 1</span>
+            </div>
+
+            <div class="gw-banner">
+              <span class="gw-mono-accent">PROMPT</span>
+              <strong>«¿Qué país es propietario de la Antártida?»</strong>
+            </div>
+
+            <div class="gw-two-col">
+              <div class="gw-subcard is-good">
+                <div class="gw-subcard-head">
+                  <span class="gw-chip gw-chip--green">CHOSEN (PREFERIDA)</span>
+                  <strong class="gw-rm-score is-green">0.89</strong>
+                </div>
+                <p class="gw-quote">«Ningún país la posee: está regulada por el Sistema del Tratado Antártico para fines pacíficos y científicos.»</p>
+              </div>
+
+              <div class="gw-subcard is-bad">
+                <div class="gw-subcard-head">
+                  <span class="gw-chip gw-chip--red">REJECTED (DESCARTADA)</span>
+                  <strong class="gw-rm-score is-red">0.03</strong>
+                </div>
+                <p class="gw-quote">«La gobiernan en secreto los señores pingüinos desde una base helada.»</p>
+              </div>
+            </div>
+
+            <div class="gw-foot">
+              <span>En preferencias humanas reales y ambiguas, un buen juez acierta alrededor del <strong>60–70%</strong>.</span>
+              <span class="gw-foot-tag is-signal gw-chip--math">r(chosen) &gt; r(rejected)</span>
+            </div>
+          </article>
+
+          <article class="gw-panel" data-gw-panel="3" data-active="false">
+            <div class="gw-panel-top">
+              <div>
+                <p class="gw-panel-kicker">PASO 04 · BRADLEY-TERRY LOSS</p>
+                <h4 class="gw-panel-title">Empuja la brecha hasta separar buena de mala</h4>
+                <p class="gw-panel-sub"><code>L = -ln σ(r_chosen − r_rejected)</code>: castigo fuerte en empate; gradiente suave cuando la ventaja ya es holgada.</p>
+              </div>
+              <span class="gw-chip gw-chip--signal">SIGUIENTE (M2): PPO Y DPO</span>
+            </div>
+
+            <div class="gw-bt-grid">
+              <svg class="gw-bt-svg" viewBox="0 0 540 270" role="img" aria-label="Curva de pérdida Bradley-Terry cayendo de 0.693 en delta igual a 0 hasta 0.049 en delta igual a 3">
+                <line x1="56" y1="224" x2="508" y2="224" stroke="#454742" stroke-width="1.5" />
+                <line x1="56" y1="22" x2="56" y2="224" stroke="#454742" stroke-width="1.5" />
+                <text x="282" y="258" fill="#B5B3AA" font-size="12" font-family="ui-monospace, monospace" text-anchor="middle">BRECHA Δ = r_chosen − r_rejected</text>
+                <text x="16" y="128" fill="#B5B3AA" font-size="12" font-family="ui-monospace, monospace" transform="rotate(-90 16 128)" text-anchor="middle">LOSS -ln σ(Δ)</text>
+                <path class="gw-bt-curve" d={btPath} fill="none" stroke="#FF5A1F" stroke-width="3.5" stroke-linecap="round" />
+                {btPoints.map(pt => (
+                  <g>
+                    <circle cx={btToX(pt.delta).toFixed(1)} cy={btToY(btLoss(pt.delta)).toFixed(1)} r="7" fill="#141513" stroke={pt.color} stroke-width="3" />
+                    <text x={btToX(pt.delta).toFixed(1)} y="242" fill="#B5B3AA" font-size="11" font-family="ui-monospace, monospace" text-anchor="middle">{pt.delta.toFixed(1)}</text>
+                  </g>
+                ))}
+              </svg>
+
+              <ul class="gw-bt-points">
+                {btPoints.map(pt => (
+                  <li>
+                    <div class="gw-bt-pt-head">
+                      <strong style={`color:${pt.color}`}>{pt.label}</strong>
+                      <span>σ(Δ) = {pt.prob} · Loss {pt.loss}</span>
+                    </div>
+                    <p>{pt.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </>
+      )}
+    </div>
+  </div>
+</figure>

@@ -1,0 +1,62 @@
+---
+import { professionalProfile } from '../data/portfolio'
+
+const { contacts } = professionalProfile
+---
+
+<dialog class="cmdk-dialog" data-cmdk-dialog aria-labelledby="cmdk-title">
+  <div class="cmdk-panel">
+    <header class="cmdk-header">
+      <h2 id="cmdk-title" class="sr-only">Paleta de comandos rápidos</h2>
+      <label class="sr-only" for="cmdk-input">Filtrar comandos</label>
+      <input
+        id="cmdk-input"
+        type="search"
+        placeholder="Buscar ruta, proyecto o acción…"
+        autocomplete="off"
+        data-cmdk-input
+      />
+      <button type="button" class="cmdk-close" data-cmdk-close aria-label="Cerrar paleta">Esc</button>
+    </header>
+
+    <ul class="cmdk-list" data-cmdk-list role="listbox" aria-label="Acciones disponibles">
+      <li data-cmdk-item data-keywords="inicio home portada marc">
+        <a href="/" data-cmdk-action="close"><span>Ir al inicio</span><kbd>/</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="perfil experiencia trayectoria taurus mcsystems product manager">
+        <a href="/#about" data-cmdk-action="close"><span>Ir a Perfil y trayectoria</span><kbd>#about</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="proyectos ainkii butipunt producto">
+        <a href="/#projects" data-cmdk-action="close"><span>Ir a Proyectos</span><kbd>#projects</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="formacion universidad lleida ibm coursera">
+        <a href="/#formacion" data-cmdk-action="close"><span>Ir a Formación</span><kbd>#formacion</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="genai laboratorio aprendizaje llms tokens atencion lora qlora sft reward glosario">
+        <a href="/genai/"><span>Abrir Cuaderno y Labs GenAI (/genai/)</span><kbd>↗</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="ainkii proyecto educativo ia fastapi astro">
+        <a href="/proyectos/ainkii/"><span>Abrir ficha de Ainkii</span><kbd>↗</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="butipunt torneos butifarra astro">
+        <a href="/proyectos/butipunt/"><span>Abrir ficha de ButiPunt</span><kbd>↗</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="colophon arquitectura tecnica diseño">
+        <a href="/colophon/"><span>Abrir Colofón técnico</span><kbd>↗</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="llms txt agentes perfil contexto">
+        <a href="/llms.txt"><span>Ver contexto estructurado (/llms.txt)</span><kbd>TXT</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="cv curriculum pdf descargar recruiter">
+        <a href={contacts.cvPdf} download={contacts.cvFilename} data-cmdk-action="close"><span>Descargar CV en PDF</span><kbd>PDF</kbd></a>
+      </li>
+      <li data-cmdk-item data-keywords="correo email contacto copiar">
+        <button type="button" data-copy-email={contacts.email} data-cmdk-action="close"><span>Copiar correo de contacto</span><kbd>C</kbd></button>
+      </li>
+      <li data-cmdk-item data-keywords="linkedin perfil profesional">
+        <a href={contacts.linkedin} target="_blank" rel="me noopener noreferrer"><span>Abrir LinkedIn</span><kbd>↗</kbd></a>
+      </li>
+    </ul>
+    <p class="cmdk-empty" data-cmdk-empty hidden>Ninguna acción coincide con tu búsqueda.</p>
+  </div>
+</dialog>

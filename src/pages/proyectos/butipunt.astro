@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteHeader from '../../components/SiteHeader.astro'
+import SiteFooter from '../../components/SiteFooter.astro'
+import CommandPalette from '../../components/CommandPalette.astro'
 import ProjectBrand from '../../components/ProjectBrand.astro'
+import ProjectShowcasePlayer from '../../components/ProjectShowcasePlayer.astro'
 import { professionalProfile } from '../../data/portfolio'
 
 const butipunt = professionalProfile.projects.find(project => project.id === 'butipunt')!
@@ -29,75 +33,127 @@ const jsonLd = {
   imageAlt="ButiPunt — organización de torneos presenciales de butifarra"
   jsonLd={jsonLd}
 >
+  <SiteHeader active="projects" />
   <main>
-    <header class="px-5 pb-20 pt-8 sm:px-8 md:px-10 md:pb-28 md:pt-10">
-      <div class="mx-auto max-w-6xl">
+    <header class="ds-paper">
+      <div class="ds-container">
         <a class="control" href="/#projects">Volver a los proyectos <span aria-hidden="true">↖</span></a>
-        <div class="mt-16 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div class="mt-10 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div class="min-w-0">
-            <div class="flex flex-wrap gap-3 text-xs uppercase tracking-[.2em] opacity-60">
-              <span>Proyecto personal</span><span aria-hidden="true">·</span><span>{butipunt.status}</span>
+            <p class="ds-meta">PROYECTO PERSONAL · {butipunt.status}</p>
+            <h1 data-route-heading tabindex="-1" class="ds-display mt-3">ButiPunt</h1>
+            <p class="mt-6 max-w-4xl text-xl font-light leading-relaxed sm:text-2xl">{butipunt.description}</p>
+            <p class="mt-4 max-w-2xl font-light leading-relaxed text-[#383834]">{butipunt.availability}</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a class="button-dark" href={butipunt.website} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">{butipunt.websiteLabel} <span aria-hidden="true">↗</span></a>
+              <a class="control" href="#recorrido-visual">Ver recorrido <span aria-hidden="true">↓</span></a>
+              <a class="control" href="#decisiones-producto">Decisiones de producto <span aria-hidden="true">↓</span></a>
             </div>
-            <h1 data-route-heading tabindex="-1" class="hero-heading mt-5 text-[clamp(3rem,11vw,8rem)] font-black uppercase leading-[.95]">ButiPunt</h1>
-            <p class="mt-8 max-w-4xl text-2xl font-light leading-relaxed sm:text-3xl">{butipunt.description}</p>
-            <p class="mt-6 max-w-2xl font-light leading-relaxed opacity-75">{butipunt.availability}</p>
-            <a class="button-light mt-6" href={butipunt.website} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">{butipunt.websiteLabel} <span aria-hidden="true">↗</span></a>
           </div>
-          <aside class="min-w-0">
+          <aside class="ds-spec-card min-w-0">
             <ProjectBrand project={butipunt} />
-            <p class="mt-6 text-xs uppercase tracking-[.2em] opacity-60">Para quién</p>
-            <p class="mt-4 text-xl font-light leading-relaxed">{butipunt.audience}</p>
+            <p class="section-kicker mt-5">Para quién</p>
+            <p class="mt-2 text-base font-light leading-relaxed text-[#2f2f2b]">{butipunt.audience}</p>
+            <p class="section-kicker mt-5">Stack técnico</p>
+            <ul class="ds-chip-list mt-3">
+              {butipunt.stack.map(item => <li class="ds-chip">{item}</li>)}
+            </ul>
           </aside>
         </div>
       </div>
     </header>
 
-    <section aria-labelledby="butipunt-purpose-title" class="surface-light rounded-t-[40px] bg-white px-5 py-24 text-[#0C0C0C] sm:px-8 md:px-10 md:py-32">
-      <div class="mx-auto max-w-6xl">
+    <section id="recorrido-visual" aria-labelledby="butipunt-purpose-title" class="ds-dark scroll-mt-6">
+      <div class="ds-container">
         <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
           <div>
-            <p class="section-kicker">Del primer reparto al último punto</p>
-            <h2 id="butipunt-purpose-title" class="mt-5 text-[clamp(2.5rem,7vw,5rem)] font-black uppercase leading-none">Cada ronda, en su sitio</h2>
+            <p class="section-kicker">01 · Recorrido visual y funcionamiento</p>
+            <h2 id="butipunt-purpose-title" class="ds-section-title mt-3">Cada ronda, en su sitio</h2>
           </div>
-          <p class="text-xl font-light leading-relaxed text-black/70">Organizar un torneo implica saber quién juega, en qué mesa y cómo queda la clasificación. ButiPunt reúne ese seguimiento en un mismo lugar para que las partidas puedan seguir en la mesa.</p>
+          <p class="ds-lead">
+            Organizar un torneo implica saber quién juega, en qué mesa y cómo queda la clasificación. ButiPunt reúne ese seguimiento en un mismo lugar para que las partidas puedan seguir en la mesa.
+          </p>
         </div>
+
+        <div class="mt-10">
+          <ProjectShowcasePlayer project={butipunt} />
+        </div>
+
         <ol class="mt-12 grid gap-6 sm:grid-cols-2">
           {butipunt.capabilities.map((capability, index) => (
-            <li class="min-w-0 border-t border-black/20 pt-6">
-              <span aria-hidden="true" class="text-sm tracking-[.14em] text-black/60">{String(index + 1).padStart(2, '0')}</span>
-              <h3 class="mt-3 text-3xl font-medium">{butipunt.model[index]}</h3>
-              <p class="mt-4 text-lg font-light leading-relaxed text-black/70">{capability}</p>
+            <li class="ds-spec-card ds-spec-card--dark min-w-0">
+              <span aria-hidden="true" class="ds-inspector-kicker">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="mt-2 text-2xl font-semibold">{butipunt.model[index]}</h3>
+              <p class="mt-3 font-light leading-relaxed text-[#d4d3cb]">{capability}</p>
             </li>
           ))}
         </ol>
-        <div class="mt-16 grid gap-10 border-t border-black/20 pt-10 md:grid-cols-2">
-          <section aria-labelledby="butipunt-pairings-title">
+      </div>
+    </section>
+
+    <section id="decisiones-producto" aria-labelledby="butipunt-decisions-title" class="ds-paper-plain scroll-mt-6">
+      <div class="ds-container">
+        <p class="section-kicker">02 · Decisiones de producto</p>
+        <h2 id="butipunt-decisions-title" class="ds-section-title mt-3">Diseño para cero fallos en directo</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <article class="ds-spec-card">
+            <p class="ds-meta">01 · CERO FRICCIÓN</p>
+            <h3 class="mt-2 text-xl font-semibold">100% en navegador, sin backend</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-[#363632]">
+              Eliminar registro y servidor quita cualquier barrera al organizar y garantiza que el torneo no dependa de la cobertura del local ni de caídas de red durante un evento presencial.
+            </p>
+          </article>
+          <article class="ds-spec-card">
+            <p class="ds-meta">02 · CONTEXTO DE USO</p>
+            <h3 class="mt-2 text-xl font-semibold">Pensado para la sala</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-[#363632]">
+              Vista de parejas y mesas a pantalla completa para proyectar en el local, reduciendo cuellos de botella en la mesa de organización entre rondas.
+            </p>
+          </article>
+          <article class="ds-spec-card">
+            <p class="ds-meta">03 · RESILIENCIA OPERATIVA</p>
+            <h3 class="mt-2 text-xl font-semibold">Corrección segura en vivo</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-[#363632]">
+              Permite consultar rondas previas y corregir un resultado mal anotado de la ronda en curso sin reiniciar ni desajustar la clasificación.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <article class="ds-spec-card" aria-labelledby="butipunt-pairings-title">
             <p class="section-kicker">Criterios de organización</p>
-            <h3 id="butipunt-pairings-title" class="mt-4 text-3xl font-medium">Emparejamientos claros</h3>
-            <p class="mt-5 text-lg font-light leading-relaxed text-black/70">La primera ronda se sortea. Las siguientes emparejan posiciones consecutivas de la clasificación: 1–2, 3–4… El orden depende de las victorias, los puntos anotados y, si persiste el empate, el orden de inscripción. Los rivales pueden repetirse.</p>
-          </section>
-          <section aria-labelledby="butipunt-table-title">
+            <h3 id="butipunt-pairings-title" class="mt-3 text-2xl font-semibold">Emparejamientos claros</h3>
+            <p class="mt-4 font-light leading-relaxed text-[#363632]">
+              La primera ronda se sortea. Las siguientes emparejan posiciones consecutivas de la clasificación: 1–2, 3–4… El orden se calcula por victorias, diferencia de puntos, puntos totales a favor y, si persiste el empate, el orden de inscripción — admitiendo también empates en partida. Los rivales pueden repetirse y los emparejamientos se pueden ajustar antes de empezar la ronda.
+            </p>
+          </article>
+          <article class="ds-spec-card" aria-labelledby="butipunt-table-title">
             <p class="section-kicker">Durante el torneo</p>
-            <h3 id="butipunt-table-title" class="mt-4 text-3xl font-medium">Pensado para la mesa</h3>
-            <p class="mt-5 text-lg font-light leading-relaxed text-black/70">Las parejas y las mesas se pueden mostrar a pantalla completa. También se pueden consultar rondas anteriores y corregir resultados de la ronda actual. Para empezar hacen falta al menos dos parejas y un número par de ellas.</p>
-          </section>
+            <h3 id="butipunt-table-title" class="mt-3 text-2xl font-semibold">Pensado para la mesa</h3>
+            <p class="mt-4 font-light leading-relaxed text-[#363632]">
+              Las parejas y las mesas se pueden proyectar a pantalla completa para toda la sala. También permite consultar rondas anteriores, corregir resultados de la ronda actual y retomar el torneo guardado automáticamente al volver al navegador. Para empezar hacen falta al menos dos parejas y un número par de ellas.
+            </p>
+          </article>
+        </div>
+
+        <div class="ds-closing-band">
+          <div class="min-w-0 max-w-xl">
+            <p class="section-kicker">03 · Validado en uso real</p>
+            <h2 id="butipunt-storage-title" class="ds-closing-title mt-2">Entrar y organizar</h2>
+            <p class="mt-2.5 text-base font-light leading-relaxed text-[#363632]">
+              {butipunt.proof} No hace falta registrarse: el torneo queda guardado en el navegador del dispositivo para poder retomarlo. No se sincroniza entre dispositivos: borrar los datos del navegador o utilizar una sesión privada puede hacer que se pierda.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-2.5 lg:justify-end">
+            <a class="button-dark" href={butipunt.website} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">{butipunt.websiteLabel} <span aria-hidden="true">↗</span></a>
+            <a class="control" href="/proyectos/ainkii/">Ver Ainkii <span aria-hidden="true">↗</span></a>
+            <a class="control" href="/#projects">Volver a proyectos</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="butipunt-storage-title" class="px-5 py-24 sm:px-8 md:px-10 md:py-32">
-      <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_25rem] lg:items-end">
-        <div class="min-w-0">
-          <p class="section-kicker">Disponible en el navegador</p>
-          <h2 id="butipunt-storage-title" class="hero-heading mt-5 text-[clamp(2.75rem,8vw,6rem)] font-black uppercase leading-none">Entrar y organizar</h2>
-          <p class="mt-7 max-w-3xl text-xl font-light leading-relaxed opacity-80">No hace falta registrarse. El torneo queda guardado en el navegador del dispositivo para poder retomarlo. No se sincroniza entre dispositivos: borrar los datos del navegador o utilizar una sesión privada puede hacer que se pierda.</p>
-        </div>
-        <div class="flex min-w-0 flex-col gap-3">
-          <a class="button-light" href={butipunt.website} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">{butipunt.websiteLabel} <span aria-hidden="true">↗</span></a>
-          <a class="control" href="/proyectos/ainkii/">Conocer también Ainkii <span aria-hidden="true">↗</span></a>
-          <a class="control" href="/#projects">Volver a los proyectos</a>
-        </div>
-      </div>
-    </section>
+    <SiteFooter />
   </main>
+  <CommandPalette />
 </BaseLayout>

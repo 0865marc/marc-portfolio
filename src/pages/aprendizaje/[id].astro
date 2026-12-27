@@ -3,7 +3,6 @@ import { learningCourses, conceptCourseHref } from '../../data/learningCourses'
 export function getStaticPaths() {
   return learningCourses.filter(course => course.available).flatMap(course => course.concepts.map(id => ({ params: { id } })))
 }
-// Preserve earlier concept URLs while making the course page the only reading surface.
-const destination = conceptCourseHref(Astro.params.id!)
-return Astro.redirect(destination, 301)
+// Preserve earlier concept URLs while redirecting to the canonical /genai/ syllabus.
+return Astro.redirect(conceptCourseHref(Astro.params.id!), 301)
 ---

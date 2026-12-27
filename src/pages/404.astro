@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 ---
 
 <BaseLayout title="Página no encontrada — Marc Teixidó" description="Esta página no existe o ha cambiado de dirección. Puedes volver al portfolio." canonicalPath={null} robots="noindex,follow">
-  <main class="flex min-h-[100svh] items-center px-5 py-16 sm:px-8">
-    <div class="surface-light mx-auto w-full max-w-4xl overflow-hidden rounded-[40px] bg-white p-8 text-[#0C0C0C] sm:p-14">
-      <div class="grid gap-10 md:grid-cols-[11rem_minmax(0,1fr)]">
-        <p class="text-[clamp(4rem,10vw,6rem)] font-black leading-none text-black/45" aria-hidden="true">404</p>
+  <main class="ds-paper flex min-h-[100svh] items-center px-5 py-16 sm:px-8">
+    <div class="ds-dark mx-auto w-full max-w-4xl overflow-hidden rounded-[24px] p-8 sm:p-14">
+      <div class="grid gap-8 md:grid-cols-[11rem_minmax(0,1fr)]">
+        <p class="font-mono text-[clamp(3.75rem,10vw,5.5rem)] font-bold leading-none text-[#ff8559]" aria-hidden="true">404</p>
         <div class="min-w-0">
           <p class="section-kicker">Página no disponible</p>
-          <h1 data-route-heading tabindex="-1" class="mt-5 break-words text-[clamp(2.25rem,6.5vw,5rem)] font-black uppercase leading-none tracking-[-.025em]">No encuentro esa página</h1>
-          <p class="mt-8 max-w-2xl text-xl font-light leading-relaxed text-black/70">Esta página no existe o ha cambiado de dirección. Puedes volver al portfolio.</p>
-          <div class="mt-9 flex flex-wrap gap-3">
-            <a class="button-dark" href="/">Volver al portfolio <span aria-hidden="true">↗</span></a>
+          <h1 data-route-heading tabindex="-1" class="ds-section-title mt-4 break-words">No encuentro esa página</h1>
+          <p class="ds-lead mt-6 max-w-2xl">Esta página no existe o ha cambiado de dirección. Puedes volver al portfolio.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="button-light" href="/">Volver al portfolio <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
