@@ -27,7 +27,7 @@ const bridgeNodes = [
   {
     id: 'pm',
     step: '03 · PRODUCTO',
-    title: 'Technical Product Manager',
+    title: experience[0].role,
     kicker: `${experience[0].company} · ${experience[0].period}`,
     heading: 'Roadmap IoT multiplataforma, métricas y gestión multicloud',
     text: 'Propongo y priorizo mejoras sobre web, app móvil, cloud y firmware desde métricas de uso y feedback de negocio, gestiono la infraestructura multicloud y lideré su modernización con Terraform y seguridad.',
@@ -44,14 +44,21 @@ const bridgeNodes = [
   },
 ] as const
 
-const experienceHighlights: Record<string, { stage: string; decision: string }> = {
+const experienceHighlights: Record<string, { skills: readonly string[]; decision: string }> = {
   'current-it-projects': {
-    stage: 'AUTOMATIZAR · PRODUCTO IOT',
+    skills: [
+      'Roadmap IoT',
+      'Observabilidad',
+      'Multicloud · Terraform',
+      'TypeScript (Angular / NestJS)',
+      'Ciberseguridad',
+      'Automatización IA',
+    ],
     decision:
-      'Decisión de negocio: priorizar la evolución de web, app, cloud y firmware desde métricas de uso y aplicar automatizaciones con IA en documentación, contenido y monitorización operativa.',
+      'Decisión de negocio: priorizar la evolución de web, app, cloud y firmware desde métricas de uso y aplicar flujos con IA para automatizar y mejorar procesos.',
   },
   mcsystems: {
-    stage: 'PREDECIR · IMPACTO COMERCIAL',
+    skills: ['Python · Django', 'Celery · RabbitMQ', 'Ingesta MQTT', 'Modelos predictivos', 'CRM / ERP'],
     decision:
       'Decisión de negocio: convertir lecturas MQTT de consumo en modelos predictivos para anticipar reposiciones en granjas, generando un argumento comercial directo frente a grandes integradoras.',
   },
@@ -135,7 +142,11 @@ const experienceHighlights: Record<string, { stage: string; decision: string }> 
                   <p class="ds-meta">REV 0{experience.length - idx}</p>
                   <p class="mt-1 font-mono text-sm font-semibold">{entry.period}</p>
                   <p class="mt-1 text-sm text-[#4f4e48]">{entry.location}</p>
-                  {highlight && <p class="ds-ledger-stage mt-3">{highlight.stage}</p>}
+                  {highlight && (
+                    <ul class="ds-ledger-skills mt-3" aria-label={`Skills clave en ${entry.company}`}>
+                      {highlight.skills.map(skill => <li>{skill}</li>)}
+                    </ul>
+                  )}
                 </div>
                 <div class="min-w-0">
                   <p class="ds-meta">{entry.company}</p>

@@ -52,24 +52,26 @@ const chaptersJson = JSON.stringify(motion.chapters)
   </div>
 
   <div class="motion-card-body">
-    <div class="motion-card-head">
-      <div class="motion-card-brand" style={`view-transition-name: project-${project.id}-brand`}>
-        <img
-          src={project.logo.src}
-          alt={`Logo de ${project.canonicalName}`}
-          width={project.logo.width}
-          height={project.logo.height}
-          loading="lazy"
-          decoding="async"
-        />
+    <a class="motion-card-header-link" href={project.href}>
+      <div class="motion-card-head">
+        <div class="motion-card-brand" style={`view-transition-name: project-${project.id}-brand`}>
+          <img
+            src={project.logo.src}
+            alt={`Logo de ${project.canonicalName}`}
+            width={project.logo.width}
+            height={project.logo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="motion-card-status">
+          <span>{project.id === 'butipunt' ? 'Producto web' : project.category}</span>
+          <strong>{project.id === 'butipunt' ? '● En producción · Disponible' : `○ ${project.status}`}</strong>
+        </div>
       </div>
-      <div class="motion-card-status">
-        <span>{project.category}</span>
-        <strong>{project.status}</strong>
-      </div>
-    </div>
 
-    <h3 id={`${project.id}-title`}>{project.canonicalName}</h3>
+      <h3 id={`${project.id}-title`}>{project.canonicalName}</h3>
+    </a>
     <p class="motion-card-focus">{project.focus}</p>
     <p class="motion-card-teaser">{project.teaser}</p>
 

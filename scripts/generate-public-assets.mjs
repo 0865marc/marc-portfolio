@@ -49,6 +49,7 @@ const splitSentences = text => text.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/)
 
 const buildCvHtml = profile => {
   const { identity, experience, education, languages, projects, contacts } = profile
+  const telHref = contacts.phone.replace(/\s+/g, '')
   const butipunt = projects.find(project => project.id === 'butipunt')
   const ainkii = projects.find(project => project.id === 'ainkii')
   const skillRows = [
@@ -58,7 +59,7 @@ const buildCvHtml = profile => {
     ],
     [
       'Tecnología y cloud',
-      'Infraestructura multicloud · IaC (Terraform) · Ciberseguridad · Python (FastAPI, Django) · TypeScript (revisión técnica) · Astro · Celery / RabbitMQ · IoT y MQTT',
+      'Infraestructura multicloud · IaC (Terraform) · Ciberseguridad · Python (FastAPI, Django) · TypeScript (Angular, NestJS) · Astro · Celery / RabbitMQ · IoT y MQTT',
     ],
     [
       'IA aplicada',
@@ -329,6 +330,7 @@ const buildCvHtml = profile => {
       <p class="headline">${escapeHtml(identity.headline)}</p>
       <div class="meta-row">
         <span>${escapeHtml(identity.location)}</span>
+        <a href="tel:${escapeHtml(telHref)}">${escapeHtml(contacts.phone)}</a>
         <a href="mailto:${escapeHtml(contacts.email)}">${escapeHtml(contacts.email)}</a>
         <a href="${escapeHtml(contacts.linkedin)}">linkedin.com/in/marc-teixido-rosauro</a>
         <a href="https://mteixido.dev/">mteixido.dev</a>

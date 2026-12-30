@@ -78,7 +78,8 @@ test('landing makes projects, formation and contact discoverable', onProjects('c
     await expect(page.getByText(professionalProfile.identity.headline, { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Resumen 30s', exact: true }).click()
   }
-  await expect(page.locator('.ds-evidence-card')).toHaveCount(3)
+  await expect(page.locator('.ds-evidence-card')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Cómo se generó este 3D', exact: true })).toHaveAttribute('href', '/ia/#experimentos')
   for (const id of ['about', 'projects', 'formacion', 'contact']) await expect(page.locator(`#${id}`)).toBeVisible()
   await expect(page.getByRole('link', { name: 'Ver cuaderno GenAI', exact: true })).toHaveAttribute('href', '/genai/')
   for (const project of professionalProfile.projects) {
