@@ -475,6 +475,10 @@ test('project navigation completes native transitions and respects reduced motio
   }
 
   await page.goto('/#projects')
+  // The pageshow handler scrolls to the fragment on the next frame.
+  // Wait for that scroll before Playwright positions the pointer.
+  const projectsHeading = page.getByRole('heading', { name: 'Proyectos de software', exact: true })
+  if (javaScriptEnabled !== false) await expect(projectsHeading).toBeFocused()
   for (const project of professionalProfile.projects) {
     await page.getByRole('link', { name: `Conocer ${project.canonicalName}`, exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`${project.href}$`))
@@ -485,10 +489,10 @@ test('project navigation completes native transitions and respects reduced motio
     }
     await page.getByRole('link', { name: 'Volver a los proyectos', exact: true }).first().click()
     await expect(page).toHaveURL(/\/#projects$/)
-    await expect(page.getByRole('heading', { name: 'Proyectos de software', exact: true })).toBeInViewport()
+    await expect(projectsHeading).toBeInViewport()
     if (javaScriptEnabled !== false) {
       await expect(page.locator('html')).toHaveAttribute('data-transition-result', info.project.name === 'chromium-reduced-motion' ? 'none' : 'finished')
-      await expect(page.getByRole('heading', { name: 'Proyectos de software', exact: true })).toBeFocused()
+      await expect(projectsHeading).toBeFocused()
     }
   }
 })

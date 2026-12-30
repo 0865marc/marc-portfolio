@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - *checkout
       - *node
@@ -63,7 +63,7 @@ jobs:
         name: Render the site for Playwright
         run: ASTRO_TELEMETRY_DISABLED=1 npx astro build
       - name: Run Chromium regression tests
-        run: npm run test:e2e -- --project='chromium*' --fully-parallel --workers=2 --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+        run: npm run test:e2e -- --project='chromium*' --fully-parallel --workers=1 --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   cross-browser:
     name: Firefox and WebKit
@@ -73,6 +73,7 @@ jobs:
     # engines and their system libraries, so no apt install is needed.
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --user pwuser
     steps:
       - *checkout
       - *node

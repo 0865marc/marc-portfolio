@@ -33,14 +33,26 @@ lists as described in [the CI contract](../../ops/ci-candidates.md#parallel-veri
 One mobile transition check failed twice in eight repetitions with four
 workers and passed ten of ten with two. Reproduce with
 `npx playwright test --project=chromium-mobile-320 --grep='project navigation completes' --repeat-each=10 --fully-parallel --workers=2`.
-This sample does not establish that the intermittent failure is gone.
+The [first hosted run](https://github.com/0865marc/marc-portfolio/actions/runs/52778601216)
+still saw a desktop transition fail with two workers. With one worker a
+local stress test also caught a click that never left the initial fragment.
+Wait for the existing fragment focus handler before clicking. Keep the
+transition, visibility and focus assertions. After this change,
+`CI=true npx playwright test --grep='project navigation completes' --repeat-each=3 --fully-parallel --workers=1`
+passed all 12 cases locally. This sample cannot rule out intermittent failures.
+Firefox and WebKit both passed locally as the image's browser user. Use
+that account to match the owner of the runner-mounted home directory.
 
 ## Verdict and follow-up
 
-Use six Chromium shards with two workers each, plus a pinned Firefox/WebKit
+Use eight Chromium shards with one worker each, plus a pinned Firefox/WebKit
 image. Follow [T3 Code's independent jobs and final check](https://github.com/pingdotgg/t3code/blob/02d23d4eb8e54ce45567d7b1c6b4cd598523bf2c/.github/workflows/ci.yml).
 Require success from every dependency, including smoke. Recheck elapsed
-time, summed runner time and failures on the next three PRs. At this volume
-standard public runners have zero compute charges. [Depot runners](https://depot.dev/docs/github-actions/overview)
-require an organization. [Blacksmith pricing](https://www.blacksmith.sh/pricing)
-does not establish any speedup on this suite. Keep hosted runners for now.
+time, summed runner time and failures on the next three PRs.
+
+[Blacksmith](https://docs.blacksmith.sh/introduction/quickstart) and
+[Depot](https://depot.dev/docs/github-actions/overview) require an organization
+for GitHub Actions runners. This repository belongs to an individual.
+Depot CI supports personal repositories but would involve switching services.
+Keep [standard GitHub runners](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+at zero compute cost for this public repository.
