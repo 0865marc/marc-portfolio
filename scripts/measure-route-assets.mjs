@@ -66,5 +66,5 @@ if (result.firstPartyJsGzip > 25 * 1024) process.exitCode = 1
 if (result.firstPartyCssGzip > 45 * 1024) process.exitCode = 1
 if (result.largestHtmlGzip > 40 * 1024) process.exitCode = 1
 if (result.firstPartyBinaryBytes > 750 * 1024) process.exitCode = 1
-if (result.firstPartyMediaBytes > 5 * 1024 * 1024) process.exitCode = 1
+if (result.firstPartyMediaBytes > 8 * 1024 * 1024) process.exitCode = 1
 if (remoteMediaReferences.length || remoteCssReferences.length) process.exitCode = 1

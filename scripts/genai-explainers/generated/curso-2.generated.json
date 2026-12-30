@@ -1,0 +1,170 @@
+{
+  "id": "curso-2",
+  "expCode": "EXP-02",
+  "courseId": "curso-2",
+  "courseNumber": "02",
+  "courseLabel": "Curso 02 · Embeddings, RNN y métricas",
+  "sourceHref": "/genai/#curso-2",
+  "kicker": "DIAPOSITIVAS NARRADAS · CURSO 02 · SIGNIFICADO Y EVALUACIÓN",
+  "title": "De letras a significado, memoria secuencial y evaluación",
+  "summary": "Diapositivas narradas generadas desde los apuntes del Curso 2 en /genai/: Embeddings frente a One-Hot, EmbeddingBag, Word2Vec y GloVe, bucle PyTorch, RNN/LSTM/Seq2Seq y límites de Perplexity, BLEU y ROUGE.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como experimento de IA basado en mis apuntes reales de /genai/#curso-2; no es mi voz personal.",
+  "voice": {
+    "provider": "ElevenLabs",
+    "modelId": "eleven_multilingual_v2",
+    "voiceId": "yv3vt90rgveHul7WsJb3",
+    "voiceLabel": "Ricky · Español (ElevenLabs)"
+  },
+  "audio": "/media/ia/genai-curso-2-explainer.mp3",
+  "audioBitrateKbps": 40,
+  "audioBytes": 568128,
+  "durationSeconds": 113.55,
+  "scriptPrompt": "A partir de los apuntes verificados de /genai/#curso-2, redacta un guion educativo de ~90 s en 5 viñetas y 10 cues separando notación técnica visible y lectura fonética en español.",
+  "marcReview": [
+    "Contraste 1:1 con /genai/#curso-2: One-Hot vs nn.Embedding, EmbeddingBag + offsets, límite de «banco», model.eval()+torch.no_grad(), Teacher Forcing y trampa de negación en BLEU/ROUGE."
+  ],
+  "scenes": [
+    {
+      "id": "embeddings",
+      "index": "01",
+      "label": "Embeddings",
+      "kicker": "VIÑETA 01 · GPS DEL SIGNIFICADO",
+      "title": "De One-Hot ciego a coordenadas densas y EmbeddingBag",
+      "badge": "nn.Embedding · offsets",
+      "start": 0,
+      "end": 22.04
+    },
+    {
+      "id": "word2vec-glove",
+      "index": "02",
+      "label": "Word2Vec y GloVe",
+      "kicker": "VIÑETA 02 · EMBEDDINGS ESTÁTICOS",
+      "title": "Aprender contexto sin etiquetas y su límite con «banco»",
+      "badge": "CBOW · SKIP-GRAM · GLOVE",
+      "start": 22.7,
+      "end": 45.52
+    },
+    {
+      "id": "bucle-pytorch",
+      "index": "03",
+      "label": "Bucle PyTorch",
+      "kicker": "VIÑETA 03 · MOTOR DE ENTRENAMIENTO",
+      "title": "Cuatro pasos al entrenar y dos órdenes clave al evaluar",
+      "badge": "LOGITS · EVAL · NO_GRAD",
+      "start": 46.09,
+      "end": 68.22
+    },
+    {
+      "id": "rnn-seq2seq",
+      "index": "04",
+      "label": "RNN y Seq2Seq",
+      "kicker": "VIÑETA 04 · MEMORIA SECUENCIAL",
+      "title": "Puertas GRU/LSTM, Teacher Forcing y cuello de botella",
+      "badge": "ENCODER → 1 VECTOR → DECODER",
+      "start": 68.79,
+      "end": 91.02
+    },
+    {
+      "id": "metricas",
+      "index": "05",
+      "label": "Métricas",
+      "kicker": "VIÑETA 05 · EVALUAR TEXTO GENERADO",
+      "title": "Perplexity, BLEU y ROUGE: brújulas ciegas a la negación",
+      "badge": "PPL · BLEU · ROUGE · METEOR",
+      "start": 91.51,
+      "end": 113.55
+    }
+  ],
+  "cues": [
+    {
+      "id": "c01",
+      "sceneId": "embeddings",
+      "focus": "onehot",
+      "tag": "ONE-HOT VS EMBEDDING",
+      "display": "One-Hot crea vectores gigantes de ceros donde «gato» está igual de lejos de «perro» que de «casa». Con nn.Embedding cada token recibe coordenadas densas entrenables.",
+      "start": 0,
+      "end": 10.41
+    },
+    {
+      "id": "c02",
+      "sceneId": "embeddings",
+      "focus": "embedbag",
+      "tag": "EMBEDDINGBAG + OFFSETS",
+      "display": "Y si solo clasificas documentos sin padding, EmbeddingBag concatena las secuencias y usa una lista de offsets para promediarlas al vuelo en un solo vector.",
+      "start": 10.83,
+      "end": 22.04
+    },
+    {
+      "id": "c03",
+      "sceneId": "word2vec-glove",
+      "focus": "metodos",
+      "tag": "WORD2VEC Y GLOVE",
+      "display": "Word2Vec aprende sin etiquetas prediciendo el centro desde vecinos (CBOW) o vecinos desde el centro (Skip-gram); GloVe aprovecha co-ocurrencia global.",
+      "start": 22.7,
+      "end": 35.63
+    },
+    {
+      "id": "c04",
+      "sceneId": "word2vec-glove",
+      "focus": "limite",
+      "tag": "VECTOR ESTÁTICO",
+      "display": "Su límite común es asignar un único vector fijo por palabra: «banco» recibe las mismas coordenadas en un parque que en una hipoteca.",
+      "start": 36.2,
+      "end": 45.52
+    },
+    {
+      "id": "c05",
+      "sceneId": "bucle-pytorch",
+      "focus": "train",
+      "tag": "CICLO DE 4 PASOS",
+      "display": "El bucle de entrenamiento en PyTorch encadena cuatro pasos: zero_grad, forward pasando logits crudos a CrossEntropyLoss, backward y optimizer.step.",
+      "start": 46.09,
+      "end": 59.02
+    },
+    {
+      "id": "c06",
+      "sceneId": "bucle-pytorch",
+      "focus": "eval",
+      "tag": "EVALUACIÓN SEGURA",
+      "display": "Al evaluar combina siempre model.eval() con torch.no_grad() para desactivar Dropout, fijar BatchNorm y no guardar el grafo de gradientes.",
+      "start": 59.44,
+      "end": 68.22
+    },
+    {
+      "id": "c07",
+      "sceneId": "rnn-seq2seq",
+      "focus": "puertas",
+      "tag": "GRU · LSTM · TEACHER FORCING",
+      "display": "GRU y LSTM añaden puertas y estado de celda contra el olvido secuencial, y Teacher Forcing entrega al decoder el token real anterior al entrenar.",
+      "start": 68.79,
+      "end": 80.15
+    },
+    {
+      "id": "c08",
+      "sceneId": "rnn-seq2seq",
+      "focus": "cuello",
+      "tag": "CUELLO SEQ2SEQ",
+      "display": "Pero en producción genera sobre sus propias salidas, y comprimir una frase larga entera en un único vector fijo motivó la llegada de la Atención.",
+      "start": 80.82,
+      "end": 91.02
+    },
+    {
+      "id": "c09",
+      "sceneId": "metricas",
+      "focus": "perplexity",
+      "tag": "PPL · BLEU · ROUGE",
+      "display": "Perplexity mide cuánto sorprende un texto al modelo; BLEU prioriza precisión de n-gramas, ROUGE cobertura y METEOR incorpora sinónimos y raíces.",
+      "start": 91.51,
+      "end": 102.71
+    },
+    {
+      "id": "c10",
+      "sceneId": "metricas",
+      "focus": "ciegas",
+      "tag": "LEER SALIDAS REALES",
+      "display": "Cuidado: «tiene fiebre» y «no tiene fiebre» puntúan altísimo diciendo lo contrario. Las métricas son una brújula, nunca sustituyen leer ejemplos.",
+      "start": 103.13,
+      "end": 113.55
+    }
+  ]
+}

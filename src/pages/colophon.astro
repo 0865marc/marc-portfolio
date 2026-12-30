@@ -36,7 +36,7 @@ const { contacts } = professionalProfile
             <p class="ds-meta">STACK ESTÁTICO</p>
             <h3 class="mt-2 text-2xl font-semibold">Astro 7 sin framework cliente</h3>
             <p class="mt-3 font-light leading-relaxed text-[#363632]">
-              Todo el contenido principal se renderiza como HTML estático con mejoras progresivas en TypeScript nativo: selector de perspectiva en el Hero, mapa interactivo de recorrido, paleta de comandos sobre <code class="article-inline-code">&lt;dialog&gt;</code> y laboratorios de LLMs.
+              Todo el contenido principal se renderiza como HTML estático con mejoras progresivas en TypeScript nativo: selector de perspectiva en el Hero, mapa interactivo de recorrido, paleta de comandos sobre <code class="article-inline-code">&lt;dialog&gt;</code> y diapositivas HTML sincronizadas con voz en <code class="article-inline-code">/genai/</code>.
             </p>
           </article>
 
@@ -95,9 +95,9 @@ const { contacts } = professionalProfile
             <p class="ds-inspector-kicker">VÍDEO MOTION · PROYECTOS</p>
             <h3 class="mt-2 text-2xl font-semibold">Demos WebM VP9 deterministas</h3>
             <ul class="mt-4 space-y-2.5 text-sm font-light leading-relaxed text-[#d4d3cb]">
-              <li>· Generados en local fotograma a fotograma para ButiPunt y Ainkii (Playwright + FFmpeg VP9 modo pantalla, 1920×1080, 14 s) y para la sesión real de Blender 5.0.1 vía MCP en <code class="article-inline-code">/ia/#factory</code> (Xvfb + socket MCP + VP9, 1280×720, 28 s), siempre con póster estático WebP.</li>
+              <li>· Generados en local fotograma a fotograma para ButiPunt y Ainkii (Playwright + FFmpeg VP9 modo pantalla, 1920×1080, 14 s) y para <code class="article-inline-code">/ia/#experimentos</code>: sesión real de Blender 5.0.1 vía MCP (Xvfb + socket MCP + VP9, 1280×720, 28 s) y demostración Canvas 2.5D del pipeline genérico aplicado a <code class="article-inline-code">/genai/</code> (VP9 + narración Opus de ElevenLabs bajo reproducción manual con volumen al pulsar Play, 1280×720, 40 s), siempre con póster estático WebP.</li>
               <li>· Carga diferida mediante <code class="article-inline-code">preload="none"</code> e <code class="article-inline-code">IntersectionObserver</code>: cero impacto en el presupuesto inicial de la portada.</li>
-              <li>· En <code class="article-inline-code">/genai/</code> los 3 recorridos visuales (Transformers, LoRA/QLoRA y SFT/Reward Modeling) son HTML/CSS/SVG nativos paso a paso para mantener nitidez vectorial, control del ritmo y lectura cómoda en móvil.</li>
+              <li>· En <code class="article-inline-code">/genai/</code> los Cursos 01–04 combinan viñetas HTML/CSS/SVG nativas sincronizadas con audio mono CBR de ElevenLabs (<code class="article-inline-code">/with-timestamps</code>, voz sintética declarada, <code class="article-inline-code">preload="none"</code>), cuyo pipeline está documentado en <code class="article-inline-code">/ia/#experimentos</code>.</li>
               <li>· Control accesible de pausa/reproducción, salto por escenas y fallback estático automático sin JS o bajo <code class="article-inline-code">prefers-reduced-motion</code>.</li>
             </ul>
           </article>

@@ -55,7 +55,7 @@ test.beforeEach(async ({ page }, info) => {
 test('portfolio links open the learning notebook', onProjects('firefox', 'webkit', 'chromium-768', 'chromium-1024'), async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1, name: 'Marc Teixidó', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Ver cuaderno y labs', exact: true }).click()
+  await page.getByRole('link', { name: 'Ver cuaderno GenAI', exact: true }).click()
   await expect(page).toHaveURL(/\/genai\/$/)
   await expect(page.locator('#curso-1')).toBeVisible()
 })
@@ -80,7 +80,7 @@ test('landing makes projects, formation and contact discoverable', onProjects('c
   }
   await expect(page.locator('.ds-evidence-card')).toHaveCount(3)
   for (const id of ['about', 'projects', 'formacion', 'contact']) await expect(page.locator(`#${id}`)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Ver cuaderno y labs', exact: true })).toHaveAttribute('href', '/genai/')
+  await expect(page.getByRole('link', { name: 'Ver cuaderno GenAI', exact: true })).toHaveAttribute('href', '/genai/')
   for (const project of professionalProfile.projects) {
     await expect(page.getByRole('link', { name: `Conocer ${project.canonicalName}`, exact: true })).toHaveAttribute('href', project.href)
     await expect(page.getByRole('link', { name: project.websiteLabel, exact: true })).toHaveAttribute('href', project.website)
@@ -134,7 +134,7 @@ test('mobile navigation labels fit inside their own targets', onProjects('chromi
 test('learning follows the courses with inline explanations and stable earlier URLs', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/')
   await expect(page.locator('#formacion [data-education]')).toContainText(professionalProfile.education.qualification)
-  await page.getByRole('link', { name: 'Ver cuaderno y labs', exact: true }).click()
+  await page.getByRole('link', { name: 'Ver cuaderno GenAI', exact: true }).click()
   await expect(page).toHaveURL(/\/genai\/$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Generative AI Engineering with LLMs' })).toBeVisible()
   await expect(page.locator('.course-section')).toHaveCount(5)
@@ -201,48 +201,40 @@ test('pending courses remain visible but cannot be opened, including by direct h
   }
 })
 
-test('learning examples expose token granularity, word order, causal visibility, LoRA/QLoRA and Bradley-Terry', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
+test('genai courses expose synchronized narrated slide decks (C1–C4), Curso 5 walkthrough and glossary search without legacy labs', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/genai/')
+  await expect(page.locator('.learning-lab')).toHaveCount(0)
   if (info.project.name === 'chromium-js-off') {
-    await expect(page.locator('[data-lab-controls]:visible')).toHaveCount(0)
-    await expect(page.locator('[data-token-output] li')).toHaveCount(5)
-    await expect(page.locator('.word-counts dd')).toHaveText(['1', '1', '1', '1', '1'])
-    await expect(page.locator('.attention-strip [data-visible="true"]')).toHaveCount(3)
+    await expect(page.locator('#curso-1 audio[data-gax-audio]')).toBeVisible()
+    await expect(page.locator('#curso-1 [data-gax-scene]')).toHaveCount(5)
     return
   }
-  await page.getByLabel('Dividir por', { exact: true }).selectOption('fragments')
-  await expect(page.locator('[data-token-output] li')).toHaveCount(7)
-  await expect(page.locator('[data-token-result]')).toContainText('7 tokens')
-  await page.getByLabel('Dividir por', { exact: true }).selectOption('words')
-  await expect(page.locator('[data-token-output] li')).toHaveCount(5)
-  await selectLearningCourse(page, 'curso-2')
-  await page.getByLabel('Quién persigue a quién').selectOption('1')
-  await expect(page.locator('[data-bag-sentence]')).toHaveText('El perro persigue al gato.')
-  await expect(page.locator('.word-counts dd')).toHaveText(['1', '1', '1', '1', '1'])
-  await selectLearningCourse(page, 'curso-3')
-  const firstToken = page.locator('.attention-controls').getByRole('button', { name: 'El', exact: true })
-  await firstToken.focus()
-  await firstToken.press('Enter')
-  await expect(firstToken).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.attention-strip [data-visible="true"]')).toHaveCount(1)
-  await page.getByLabel('Qué parte de la frase puede usar').selectOption('full')
-  await expect(page.locator('.attention-strip [data-visible="true"]')).toHaveCount(5)
-  await page.getByLabel('Qué parte de la frase puede usar').selectOption('causal')
-  await page.locator('.attention-controls').getByRole('button', { name: 'luna', exact: true }).click()
-  await expect(page.locator('.attention-strip [data-visible="true"]')).toHaveCount(5)
-  await expect(page.locator('[data-attention-result]')).toHaveText('Desde «luna», el modelo puede usar: El, gato, mira, la, luna.')
-  await selectLearningCourse(page, 'curso-4')
-  const peftWalkthrough = page.locator('[data-walkthrough="peft-lora-qlora"]')
-  await peftWalkthrough.getByRole('button', { name: '02 · LoRA (A·B)' }).click()
-  await expect(peftWalkthrough.locator('[data-gw-counter]')).toHaveText('02 / 04')
-  await expect(peftWalkthrough.locator('[data-gw-panel="1"]')).toBeVisible()
-  await page.getByLabel('Estrategia', { exact: true }).selectOption('full')
-  await expect(page.locator('[data-lora-pct]')).toHaveText('100%')
-  await page.getByLabel('Estrategia', { exact: true }).selectOption('qlora')
-  await expect(page.locator('[data-lora-pct]')).not.toHaveText('100%')
+
+  const courseSlideChecks = [
+    { id: 'curso-1', jumpLabel: '04 · Lotes y padding', expectedScene: 'lotes-padding', expectedTag: 'PIPELINE PYTORCH' },
+    { id: 'curso-2', jumpLabel: '05 · Métricas', expectedScene: 'metricas', expectedTag: 'PPL · BLEU · ROUGE' },
+    { id: 'curso-3', jumpLabel: '03 · Máscaras', expectedScene: 'mascaras', expectedTag: 'MÁSCARA CAUSAL' },
+    { id: 'curso-4', jumpLabel: '03 · LoRA (A·B)', expectedScene: 'lora-ab', expectedTag: 'LORA: ΔW ≈ A·B' },
+  ] as const
+
+  for (const check of courseSlideChecks) {
+    await selectLearningCourse(page, check.id)
+    const stage = page.locator(`#${check.id} [data-genai-audio-stage]`)
+    await expect(stage.locator('audio[data-gax-audio]')).toHaveAttribute('preload', 'none')
+    await expect(stage).toHaveAttribute('data-playing', 'false')
+    await stage.getByRole('button', { name: check.jumpLabel, exact: true }).click()
+    await expect(stage).toHaveAttribute('data-active-scene', check.expectedScene)
+    await expect(stage.locator('[data-gax-caption-tag]')).toContainText(check.expectedTag)
+    await stage.locator('[data-gax-rate]').click()
+    await expect(stage.locator('[data-gax-rate]')).toContainText('1,25×')
+  }
+
   await selectLearningCourse(page, 'curso-5')
-  await page.locator('[data-sft-mask-toggle]').click()
-  await expect(page.locator('[data-sft-mask-toggle]')).toHaveAttribute('aria-pressed', 'false')
+  const alignWalkthrough = page.locator('[data-walkthrough="alignment-sft-rm"]')
+  await alignWalkthrough.getByRole('button', { name: '02 · Masking' }).click()
+  await expect(alignWalkthrough.locator('[data-gw-counter]')).toHaveText('02 / 04')
+  await expect(alignWalkthrough.locator('[data-gw-panel="1"]')).toBeVisible()
+
   await page.locator('[data-glossary-search]').fill('Bradley')
   await expect(page.locator('[data-glossary-item]:visible')).toHaveCount(1)
 })
@@ -508,10 +500,12 @@ test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real 
   await expect(page.locator('#topologia')).not.toContainText('hp-victus')
   await expect(page.locator('#tesis .ia-thesis')).toHaveCount(4)
   await expect(page.locator('#tesis')).toContainText('El código nunca ha sido el moat; el producto sí.')
-  await expect(page.locator('#factory')).toContainText('Experimentos divertidos con IA')
-  await expect(page.locator('#factory')).toContainText('MCP de Blender')
-  await expect(page.locator('#factory')).toContainText('my brawlio')
-  await expect(page.locator('#factory')).toContainText('Grok Bot → T3 Code')
+  await expect(page.locator('#experimentos')).toContainText('Experimentos divertidos con IA')
+  await expect(page.locator('#experimentos')).toContainText('MCP de Blender')
+  await expect(page.locator('#experimentos')).toContainText('EXP-02 · PIPELINE TRANSCRIPT + ELEVENLABS + SVG')
+  await expect(page.locator('#experimentos')).toContainText('API ElevenLabs')
+  await expect(page.locator('#experimentos .ia-factory-note')).toHaveCount(0)
+  await expect(page.locator('#experimentos article')).toHaveCount(2)
   if (info.project.name !== 'chromium-js-off') {
     const topoGroup = page.locator('[data-panel-group="topology"]')
     await expect(topoGroup).toHaveAttribute('data-active-panel', 't3code')
@@ -555,6 +549,52 @@ test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real 
       await expect(toggle).toHaveAttribute('aria-pressed', 'true')
       expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true)
     }
+
+    const pipelineCard = page.locator('[data-genai-pipeline-card]')
+    await pipelineCard.scrollIntoViewIfNeeded()
+    const pipeVideo = pipelineCard.locator('video')
+    await expect(pipeVideo).toBeVisible()
+    await expect(pipeVideo).toHaveAttribute('poster', '/media/ia/genai-pipeline-poster.webp')
+    await expect(pipeVideo).toHaveAttribute('preload', 'none')
+    const pipeToggle = pipelineCard.locator('[data-motion-toggle]')
+    const pipePosterPlay = pipelineCard.locator('[data-motion-poster-play]')
+    const pipeMute = pipelineCard.locator('[data-motion-mute]')
+
+    // Manual-play card stays paused on scroll until user clicks Play, then starts with volume enabled
+    await expect(pipeToggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(pipePosterPlay).toBeVisible()
+    expect(await pipeVideo.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true)
+    await expect(pipeMute).toHaveAttribute('aria-pressed', 'true')
+    expect(await pipeVideo.evaluate(el => (el as HTMLVideoElement).muted)).toBe(false)
+
+    // Both EXP-01 and EXP-02 show their card title above the video frame
+    const exp1HeadingY = await blender.locator('h3').boundingBox()
+    const exp1VideoY = await video.boundingBox()
+    expect(exp1HeadingY!.y).toBeLessThan(exp1VideoY!.y)
+    const exp2HeadingY = await pipelineCard.locator('h3').boundingBox()
+    const exp2VideoY = await pipeVideo.boundingBox()
+    expect(exp2HeadingY!.y).toBeLessThan(exp2VideoY!.y)
+
+    if (info.project.name !== 'chromium-reduced-motion') {
+      const ttsBtn = pipelineCard.getByRole('button', { name: '02 · API ElevenLabs', exact: true })
+      await ttsBtn.click()
+      await expect(ttsBtn).toHaveAttribute('aria-pressed', 'true')
+      await expect(pipelineCard.locator('[data-motion-pane="1"]')).toHaveAttribute('data-active', 'true')
+      await expect(pipePosterPlay).toBeHidden()
+      await expect.poll(async () => pipeVideo.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThanOrEqual(10.5)
+      expect(await pipeVideo.evaluate(el => (el as HTMLVideoElement).muted)).toBe(false)
+      await pipeMute.click()
+      await expect(pipeMute).toHaveAttribute('aria-pressed', 'false')
+      expect(await pipeVideo.evaluate(el => (el as HTMLVideoElement).muted)).toBe(true)
+      await pipeMute.click()
+      await expect(pipeMute).toHaveAttribute('aria-pressed', 'true')
+      expect(await pipeVideo.evaluate(el => (el as HTMLVideoElement).muted)).toBe(false)
+      await pipeToggle.click()
+      await expect(pipeToggle).toHaveAttribute('aria-pressed', 'true')
+      expect(await pipeVideo.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true)
+    }
+    await expect(pipelineCard.getByRole('link', { name: 'Curso 01' })).toHaveAttribute('href', '/genai/#curso-1')
+    await expect(pipelineCard.getByRole('link', { name: 'Curso 04' })).toHaveAttribute('href', '/genai/#curso-4')
 
     await page.locator('[data-prompt-filter="calidad"]').click()
     await expect(page.locator('[data-prompt-item]:visible')).toHaveCount(1)

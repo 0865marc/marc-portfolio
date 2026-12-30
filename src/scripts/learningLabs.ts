@@ -1,16 +1,3 @@
-import {
-  tokenExamples,
-  bagExamples,
-  perplexityMetrics,
-  attentionTokens,
-  visiblePositions,
-  attentionWeights,
-  loraSimulation,
-  bradleyTerryMetrics,
-  type LoraModelKey,
-  type LoraMode,
-} from '../lib/learningLabs'
-
 // 1. Sticky syllabus course navigation
 const courseMenu = document.querySelector<HTMLDetailsElement>('[data-course-menu]')
 if (courseMenu) {
@@ -47,150 +34,7 @@ if (courseMenu) {
   syncSelection()
 }
 
-// 2. Course 1 Lab: Tokenization granularity
-const tokenLab = document.querySelector<HTMLElement>('[data-token-lab]')
-if (tokenLab) {
-  const select = tokenLab.querySelector<HTMLSelectElement>('select')!
-  select.addEventListener('change', () => {
-    const tokens = tokenExamples[select.value as keyof typeof tokenExamples]
-    const items = tokens.map((token, i) => {
-      const item = document.createElement('li')
-      const label = document.createElement('strong')
-      const id = document.createElement('small')
-      label.textContent = token
-      id.textContent = `ID ${i + 1}`
-      item.append(label, id)
-      return item
-    })
-    tokenLab.querySelector('[data-token-output]')!.replaceChildren(...items)
-    tokenLab.querySelector('[data-token-result]')!.textContent = `${tokens.length} tokens → ${tokens.length} IDs. Cada ID es solo un número de taquilla para buscar su embedding.`
-  })
-}
-
-// 3. Course 2 Lab: Bag of Words order + Perplexity slider
-const bagLab = document.querySelector<HTMLElement>('[data-bag-lab]')
-if (bagLab) {
-  const select = bagLab.querySelector<HTMLSelectElement>('#bag-order')
-  select?.addEventListener('change', () => {
-    const text = bagExamples[Number(select.value)]
-    const sentence = `${text[0].toUpperCase()}${text.slice(1)}.`
-    bagLab.querySelector('[data-bag-sentence]')!.textContent = sentence
-    bagLab.querySelector('[data-bag-result]')!.textContent = `${sentence} Cada palabra sigue apareciendo una vez, pero ha cambiado quién persigue a quién.`
-  })
-
-  const pplRange = bagLab.querySelector<HTMLInputElement>('#ppl-prob')
-  const updatePpl = () => {
-    if (!pplRange) return
-    const res = perplexityMetrics(Number(pplRange.value))
-    bagLab.querySelector('[data-ppl-prob-val]')!.textContent = `${Math.round(res.prob * 100)}%`
-    bagLab.querySelector('[data-ppl-loss]')!.textContent = res.loss.toFixed(2)
-    bagLab.querySelector('[data-ppl-value]')!.textContent = res.perplexity.toFixed(2)
-    bagLab.querySelector('[data-ppl-note]')!.textContent =
-      `Con ${Math.round(res.prob * 100)}% de probabilidad al token real, la pérdida es ${res.loss.toFixed(2)} y la perplejidad ${res.perplexity.toFixed(2)} (equivale a dudar entre ~${res.perplexity.toFixed(1)} opciones igual de probables).`
-  }
-  pplRange?.addEventListener('input', updatePpl)
-}
-
-// 4. Course 3 Lab: Causal vs Bidirectional Mask + Softmax Attention Weights
-const attentionLab = document.querySelector<HTMLElement>('[data-attention-lab]')
-if (attentionLab) {
-  let position = 2
-  const select = attentionLab.querySelector<HTMLSelectElement>('#attention-mode')!
-  const buttons = attentionLab.querySelectorAll<HTMLButtonElement>('[data-position]')
-  const update = () => {
-    const causal = select.value === 'causal'
-    const visible = visiblePositions(position, causal)
-    const weights = attentionWeights(position, causal)
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === position)))
-    attentionLab.querySelectorAll<HTMLElement>('.attention-strip li').forEach((item, i) => {
-      const pct = Math.round(weights[i] * 100)
-      item.dataset.visible = String(visible[i])
-      item.querySelector('[data-att-status]')!.textContent = visible[i] ? `${pct}% · Visible` : '0% · Oculto'
-      const bar = item.querySelector<HTMLElement>('[data-att-bar]')
-      if (bar) bar.style.width = `${pct}%`
-    })
-    attentionLab.querySelector('[data-attention-result]')!.textContent =
-      `Desde «${attentionTokens[position]}», el modelo puede usar: ${attentionTokens.filter((_, i) => visible[i]).join(', ')}.`
-  }
-  select.addEventListener('change', update)
-  buttons.forEach((button, i) => button.addEventListener('click', () => { position = i; update() }))
-}
-
-// 5. Course 4 Lab: LoRA & QLoRA Simulator
-const loraLab = document.querySelector<HTMLElement>('[data-lora-lab]')
-if (loraLab) {
-  const modelSel = loraLab.querySelector<HTMLSelectElement>('#lora-model')!
-  const modeSel = loraLab.querySelector<HTMLSelectElement>('#lora-mode')!
-  const rankInput = loraLab.querySelector<HTMLInputElement>('#lora-rank')!
-
-  const updateLora = () => {
-    const mode = modeSel.value as LoraMode
-    const rank = Number(rankInput.value)
-    rankInput.disabled = mode === 'full'
-    const res = loraSimulation(modelSel.value as LoraModelKey, mode, rank)
-    loraLab.querySelector('[data-lora-rank-val]')!.textContent = mode === 'full' ? 'N/A' : String(res.rank)
-    loraLab.querySelector('[data-lora-vram]')!.textContent = `${res.totalVramGb.toFixed(1)} GB`
-    loraLab.querySelector('[data-lora-pct]')!.textContent = mode === 'full' ? '100%' : `${res.trainablePct.toFixed(2)}%`
-    loraLab.querySelector('[data-lora-layer]')!.textContent = mode === 'full'
-      ? res.layerFullParams.toLocaleString('es-ES')
-      : res.layerLoraParams.toLocaleString('es-ES')
-
-    const maxScale = modelSel.value === '70b' ? 560 : modelSel.value === '350m' ? 3 : 56
-    const baseBar = loraLab.querySelector<HTMLElement>('[data-lora-bar-base]')
-    const trainBar = loraLab.querySelector<HTMLElement>('[data-lora-bar-train]')
-    if (baseBar) baseBar.style.width = `${Math.min(100, (res.baseVramGb / maxScale) * 100).toFixed(1)}%`
-    if (trainBar) trainBar.style.width = `${Math.min(100, (res.trainOverheadGb / maxScale) * 100).toFixed(1)}%`
-
-    const modeLabel = mode === 'full' ? 'Full Fine-Tuning' : mode === 'lora' ? `LoRA (r=${res.rank})` : `QLoRA NF4 (r=${res.rank})`
-    loraLab.querySelector('[data-lora-result]')!.textContent = mode === 'full'
-      ? `${modeLabel} en ${res.modelLabel}: ~${res.totalVramGb.toFixed(1)} GB VRAM (100% de pesos, gradientes y AdamW).`
-      : `${modeLabel} en ${res.modelLabel}: ~${res.totalVramGb.toFixed(1)} GB VRAM (base ${res.baseVramGb.toFixed(1)} GB). Capa 100×128: ${res.layerFullParams.toLocaleString('es-ES')} → ${res.layerLoraParams.toLocaleString('es-ES')} pesos (${res.layerReduction.toFixed(1)}× menos).`
-  }
-
-  modelSel.addEventListener('change', updateLora)
-  modeSel.addEventListener('change', updateLora)
-  rankInput.addEventListener('input', updateLora)
-  updateLora()
-}
-
-// 6. Course 5 Lab: Instruction Masking + Bradley-Terry Loss
-const alignLab = document.querySelector<HTMLElement>('[data-align-lab]')
-if (alignLab) {
-  const maskToggle = alignLab.querySelector<HTMLButtonElement>('[data-sft-mask-toggle]')
-  const stripItems = [...alignLab.querySelectorAll<HTMLElement>('[data-sft-strip] li')]
-  let maskEnabled = true
-  maskToggle?.addEventListener('click', () => {
-    maskEnabled = !maskEnabled
-    maskToggle.setAttribute('aria-pressed', String(maskEnabled))
-    maskToggle.textContent = maskEnabled ? 'Masking: Activo' : 'Masking: Desactivado'
-    stripItems.forEach(item => {
-      const isResponse = item.dataset.kind === 'response'
-      const masked = maskEnabled && !isResponse
-      item.dataset.masked = String(masked)
-      item.querySelector('small')!.textContent = masked ? 'Contexto · Sin loss' : 'Entrenado · Loss'
-    })
-  })
-
-  const chosenRange = alignLab.querySelector<HTMLInputElement>('#bt-chosen')
-  const rejectedRange = alignLab.querySelector<HTMLInputElement>('#bt-rejected')
-  const fmtSigned = (n: number) => (n >= 0 ? `+${n.toFixed(1)}` : n.toFixed(1))
-  const updateBt = () => {
-    if (!chosenRange || !rejectedRange) return
-    const rC = Number(chosenRange.value)
-    const rR = Number(rejectedRange.value)
-    const res = bradleyTerryMetrics(rC, rR)
-    alignLab.querySelector('[data-bt-chosen-val]')!.textContent = fmtSigned(rC)
-    alignLab.querySelector('[data-bt-rejected-val]')!.textContent = fmtSigned(rR)
-    alignLab.querySelector('[data-bt-delta]')!.textContent = fmtSigned(res.delta)
-    alignLab.querySelector('[data-bt-prob]')!.textContent = `${Math.round(res.winProb * 100)}%`
-    alignLab.querySelector('[data-bt-loss]')!.textContent = res.loss.toFixed(3)
-    alignLab.querySelector('[data-bt-verdict]')!.textContent = res.verdict
-  }
-  chosenRange?.addEventListener('input', updateBt)
-  rejectedRange?.addEventListener('input', updateBt)
-}
-
-// 7. Interactive Glossary Search & Category Filter
+// 2. Interactive Glossary Search & Category Filter
 const glossaryRoot = document.querySelector<HTMLElement>('[data-glossary-root]')
 if (glossaryRoot) {
   const input = glossaryRoot.querySelector<HTMLInputElement>('[data-glossary-search]')
@@ -224,7 +68,7 @@ if (glossaryRoot) {
   })
 }
 
-// 8. Interactive HTML/CSS/SVG Course Walkthrough Steppers
+// 3. Interactive HTML/CSS/SVG Course Walkthrough Steppers (Curso 5)
 document.querySelectorAll<HTMLElement>('[data-walkthrough]').forEach(root => {
   const panels = [...root.querySelectorAll<HTMLElement>('[data-gw-panel]')]
   const stepBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-gw-step]')]

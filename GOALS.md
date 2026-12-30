@@ -2,7 +2,7 @@
 
 Approved by Marc on 2026-12-30. These are release standards in priority order. They measure properties of the published files. Recruiter comprehension and conversion require separate evidence.
 
-Run `npm run build` first. Baselines below were measured locally against 5773435 on 2026-12-30. Refresh measurements after relevant changes and review them at release time. Keep previous results in the change record.
+Run `npm run build` first. Baselines below were measured locally against the updated `/ia/#experimentos` build on 2026-12-30. Refresh measurements after relevant changes and review them at release time. Keep previous results in the change record.
 
 ## Project goals
 
@@ -35,8 +35,8 @@ Run `npm run build` first. Baselines below were measured locally against 5773435
 ### Static output → serves G3
 
 - **Metric:** Gzip bytes of all JS, all CSS and the largest HTML file, plus raw PNG/WOFF2 and audio/video/WebP/AVIF media bytes.
-- **Baseline:** 15,596 / 17,848 / 29,323 / 737,973 / 4,702,820 bytes on 2026-12-30.
-- **Target:** At most 25 / 45 / 40 / 750 KiB and 5 MiB respectively per build, as defined in scripts/measure-route-assets.mjs.
+- **Baseline:** 13,626 / 22,169 / 37,019 / 737,973 / 8,334,971 bytes on 2026-12-30.
+- **Target:** At most 25 / 45 / 40 / 750 KiB and 8 MiB respectively per build, as defined in scripts/measure-route-assets.mjs.
 - **Guardrail:** Both remote reference arrays stay empty and G1–G2 stay green.
 - **Method:** `npm run measure:assets`.
 
@@ -51,3 +51,4 @@ Keep retired goals here with their IDs, completion dates and final measurements.
 ## Change record
 
 - 2026-12-30 — Marc approved expanding G3 and the Static output subsystem goal from 4/4 (`15,596 / 17,848 / 29,323 / 737,973` bytes on `ed68aae`, video/WebP excluded) to 5/5 with a `5 MiB` cap on combined first-party audio/video/WebP/AVIF media (`4,702,820` bytes baseline on `5773435`), based on the A/B skills benchmark (`docs/research/2026-12-30-skills-benchmark.md`).
+- 2026-12-30 — Marc approved expanding the G3 combined first-party audio/video/WebP/AVIF media cap from `5 MiB` to `8 MiB` (`5,223,480` bytes on `0a7f31c`; `7,716,858` bytes after adding ElevenLabs narrated HTML/SVG slide decks for Courses 01–04 in `/genai/` and retiring legacy `LearningLab` widgets; `8,334,971` bytes after adding the `EXP-02` click-to-play generic-to-applied Canvas 2.5D VP9 + ElevenLabs Opus video showcase and WebP poster in `/ia/#experimentos`).

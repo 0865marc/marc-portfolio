@@ -5,7 +5,9 @@ import SiteFooter from '../components/SiteFooter.astro'
 import CommandPalette from '../components/CommandPalette.astro'
 import AiTopologyBoard from '../components/AiTopologyBoard.astro'
 import BlenderMcpStage from '../components/BlenderMcpStage.astro'
+import GenaiPipelineCard from '../components/GenaiPipelineCard.astro'
 import { aiPractice, IA_ROUTE } from '../data/aiPractice'
+import { genaiAudioExplainers } from '../data/genaiAudioExplainers'
 import { professionalProfile } from '../data/portfolio'
 
 const { identity, contacts } = professionalProfile
@@ -69,7 +71,7 @@ const promptCategories = [
         <nav aria-label="Secciones de Cómo trabajo con IA" class="mt-6 flex flex-wrap gap-2.5">
           <a class="button-dark" href="#topologia">01 · Topología y entorno <span aria-hidden="true">↓</span></a>
           <a class="control" href="#tesis">02 · Cuatro tesis <span aria-hidden="true">↓</span></a>
-          <a class="control" href="#factory">03 · Experimentos IA <span aria-hidden="true">↓</span></a>
+          <a class="control" href="#experimentos">03 · Experimentos IA <span aria-hidden="true">↓</span></a>
           <a class="control" href="#prompts">04 · Prompts ({promptCounts.all}) <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
@@ -124,22 +126,21 @@ const promptCategories = [
       </div>
     </section>
 
-    <!-- 03 · FUN AI EXPERIMENTS & BLENDER MCP SHOWCASE -->
-    <section id="factory" aria-labelledby="ia-factory-title" class="ds-paper-subtle scroll-mt-6 border-t border-[#c8c5ba]">
+    <!-- 03 · FUN AI EXPERIMENTS (BLENDER MCP + GENAI VOICE & ANIMATION LAB) -->
+    <section id="experimentos" aria-labelledby="ia-experimentos-title" class="ds-paper-subtle scroll-mt-6 border-t border-[#c8c5ba]">
       <div class="ds-container">
         <div class="ia-section-head">
           <div class="ia-section-bar">
             <p class="section-kicker">03 · Laboratorio IA · Fuera de la zona de confort</p>
             <a class="control" href="/#projects">Ver proyectos principales <span aria-hidden="true">↗</span></a>
           </div>
-          <h2 id="ia-factory-title" class="ds-section-title mt-3">Experimentos divertidos con IA</h2>
+          <h2 id="ia-experimentos-title" class="ds-section-title mt-3">Experimentos divertidos con IA</h2>
           <p class="mt-3 max-w-3xl font-light leading-relaxed text-[#363632]">
-            Para los productos principales ya tienes la sección de proyectos. Aquí reúno cosas divertidas que pruebo con agentes para salir de la zona de confort —empezando por construir assets 3D directamente en Blender mediante MCP.
+            Para los productos principales ya tienes la sección de proyectos. Aquí reúno experimentos reales con agentes para salir de la zona de confort: desde modelar assets 3D en Blender mediante MCP hasta el pipeline con el que genero diapositivas HTML narradas con ElevenLabs para los temarios de <code class="article-inline-code">/genai/</code>.
           </p>
         </div>
 
         <BlenderMcpStage
-          kicker={aiPractice.blenderShowcase.kicker}
           title={aiPractice.blenderShowcase.title}
           summary={aiPractice.blenderShowcase.summary}
           footnote={aiPractice.blenderShowcase.footnote}
@@ -150,35 +151,17 @@ const promptCategories = [
           steps={aiPractice.blenderShowcase.steps}
         />
 
-        <div class="mt-6 grid gap-5 md:grid-cols-2">
-          {aiPractice.factoryItems.map(item => (
-            <article class="ds-spec-card flex flex-col justify-between">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class:list={['ds-meta', item.accent && 'ds-meta--signal']}>{item.status}</span>
-                  <span class="font-mono text-xs text-[#4f4e48]">{item.stack}</span>
-                </div>
-                <h3 class="mt-3 text-2xl font-bold leading-tight">{item.name}</h3>
-                <p class="mt-3 text-sm font-light leading-relaxed text-[#363632]">{item.summary}</p>
-              </div>
-              {item.href && item.linkLabel && (
-                <a class="ds-text-link mt-5" href={item.href}>
-                  {item.linkLabel} <span aria-hidden="true">{item.href.startsWith('#') ? '↑' : '↗'}</span>
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-
-        <div class="ia-factory-note mt-6">
-          <div class="min-w-0 flex-1">
-            <p class="ds-meta ds-meta--signal">{aiPractice.factoryMethod.kicker}</p>
-            <p class="mt-2 text-sm font-light leading-relaxed text-[#2c2c28]">{aiPractice.factoryMethod.summary}</p>
-          </div>
-          <ul class="ds-chip-list shrink-0" aria-label="Claves de Software Factory">
-            {aiPractice.factoryMethod.tags.map(tag => <li class="ds-chip">{tag}</li>)}
-          </ul>
-        </div>
+        <GenaiPipelineCard
+          title={aiPractice.genaiPipelineShowcase.title}
+          summary={aiPractice.genaiPipelineShowcase.summary}
+          footnote={aiPractice.genaiPipelineShowcase.footnote}
+          video={aiPractice.genaiPipelineShowcase.video}
+          poster={aiPractice.genaiPipelineShowcase.poster}
+          durationSeconds={aiPractice.genaiPipelineShowcase.durationSeconds}
+          videoSummary={aiPractice.genaiPipelineShowcase.videoSummary}
+          steps={aiPractice.genaiPipelineShowcase.steps}
+          explainers={genaiAudioExplainers}
+        />
       </div>
     </section>
 

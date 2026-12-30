@@ -37,12 +37,6 @@ export type TopologyNode = {
   tags: string[]
 }
 
-export type FactoryMethod = {
-  kicker: string
-  summary: string
-  tags: string[]
-}
-
 export type RealThesis = {
   number: string
   tag: string
@@ -62,15 +56,15 @@ export type BlenderStep = {
   description: string
 }
 
-export type ExperimentItem = {
-  id: string
-  name: string
-  status: string
-  accent: boolean
-  stack: string
-  summary: string
-  href?: string
-  linkLabel?: string
+export type PipelineShowcaseStep = {
+  id: 'transcript' | 'elevenlabs' | 'slides' | 'published'
+  index: string
+  time: number
+  label: string
+  stageMode: string
+  command: string
+  output: string
+  description: string
 }
 
 export type ConsolePrompt = {
@@ -260,12 +254,6 @@ export const aiPractice = {
       summary: 'Segunda opinión puntual y contraste en decisiones o refactors delicados cuando conviene cambiar de modelo.',
     },
   ] satisfies HarnessOption[],
-  factoryMethod: {
-    kicker: 'Cuándo escalar a Software Factory · Proyectos largos y en equipo',
-    summary:
-      'Cuando un proyecto crece o se comparte entre varios desarrolladores, añado metodologías definidas, pasos de revisión/simulación y benchmarks propios por etapa para validar con datos qué combinación de modelo y harness aporta valor real.',
-    tags: ['Benchmarks propios por etapa', 'Simulación y revisión', 'Flujos compartidos entre devs'],
-  } satisfies FactoryMethod,
   theses: [
     {
       number: '01',
@@ -298,7 +286,6 @@ export const aiPractice = {
     },
   ] satisfies RealThesis[],
   blenderShowcase: {
-    kicker: 'EXPERIMENTO DESTACADO · BLENDER MCP',
     title: 'Crear assets 3D reales desde el agente con el MCP de Blender',
     summary:
       'Conectar un agente al MCP de Blender permite dirigir la escena real desde el mismo hilo: levantar la malla base en wireframe, esculpir volúmenes con MatCap, asignar materiales Principled BSDF e iluminar en EEVEE. Esta grabación captura una sesión real en Blender 5.0.1 construyendo paso a paso mi retrato 3D de la portada.',
@@ -356,28 +343,64 @@ export const aiPractice = {
       },
     ] satisfies BlenderStep[],
   },
-  factoryItems: [
-    {
-      id: 'my-brawlio',
-      name: 'my brawlio',
-      status: '◈ En construcción · Pendiente de despliegue',
-      accent: true,
-      stack: 'Producto · 3D con Blender MCP',
-      summary:
-        'Ejemplo práctico de salir de la zona de confort combinando criterio de producto, iniciativa y creación de assets 3D con el MCP y skills de Blender. Todavía sin desplegar en producción ni incorporado al CV.',
-    },
-    {
-      id: 'grok-bot-pipeline',
-      name: 'Grok Bot → T3 Code',
-      status: '● Uso personal · Integrado con el engine',
-      accent: false,
-      stack: 'Eventos · T3 Code · Entornos remotos',
-      summary:
-        'Flujo autónomo personal que recibe PRs, correos, tareas periódicas y feedback de usuarios y los despacha como encargos al backend de T3 Code sobre coding-vps y t3os-agents.',
-      href: '#topologia',
-      linkLabel: 'Inspeccionar flujo en la topología',
-    },
-  ] satisfies ExperimentItem[],
+  genaiPipelineShowcase: {
+    title: 'Generar explicaciones animadas y narradas desde texto técnico',
+    summary:
+      'Flujo local para convertir cualquier documentación o apunte en viñetas vectoriales narradas sin editar vídeo a mano: un LLM separa notación visible y fonética en español, la API de ElevenLabs sintetiza la voz con timestamps por carácter y el audio dirige escenas HTML/SVG ligeras. Como caso real, ya genera los 4 cursos de /genai/.',
+    footnote:
+      'Pulsa Play para reproducir la demostración con voz (40 s, Canvas 2.5D → VP9 + Opus). La propia API de ElevenLabs (eleven_multilingual_v2, Ricky; voz sintética declarada) narra primero el enfoque general y después su aplicación real a los Cursos 01–04 de /genai/.',
+    video: '/media/ia/genai-pipeline-demo.webm',
+    poster: '/media/ia/genai-pipeline-poster.webp',
+    durationSeconds: 40,
+    videoSummary:
+      'Demostración animada y narrada en cuatro fases: primero explica de forma genérica cómo transformar documentación técnica en guion doble, voz en español con timestamps mediante la API de ElevenLabs y viñetas vectoriales HTML/SVG sincronizadas; después muestra el caso real aplicado a los Cursos 01 a 04 de /genai/.',
+    steps: [
+      {
+        id: 'transcript',
+        index: '01',
+        time: 0,
+        label: 'Contenido → Guion',
+        stageMode: 'ENFOQUE GENÉRICO · DOBLE PISTA',
+        command: 'generate-script --source <texto-tecnico> --dual-track display,spoken-es',
+        output: 'Escenas estructuradas separando notación visual (fórmulas/código) y fonética ES',
+        description:
+          'Parte de cualquier texto técnico o apunte y pide al LLM un guion en dos pistas: lo que se lee en pantalla (símbolos exactos) y lo que se locuta en español natural sin tropiezos de siglas.',
+      },
+      {
+        id: 'elevenlabs',
+        index: '02',
+        time: 10.93,
+        label: 'API ElevenLabs',
+        stageMode: 'TTS + TIMESTAMPS · ES',
+        command: 'POST /v1/text-to-speech/{voice_id}/with-timestamps (eleven_multilingual_v2)',
+        output: 'Voz en español (Ricky) + tiempos por carácter → FFmpeg audio ligero CBR',
+        description:
+          'Una sola llamada local a la API de ElevenLabs sintetiza la pista fonética en voz natural en español y devuelve el segundo exacto de cada carácter, listo para sincronizar sin cuadrar tiempos a mano.',
+      },
+      {
+        id: 'slides',
+        index: '03',
+        time: 19.76,
+        label: 'Animación SVG',
+        stageMode: 'SYNC · AUDIO.CURRENTTIME',
+        command: 'syncSlides(audio.currentTime, scenes[], cues[]) // preload="none"',
+        output: '0 bytes de vídeo por temario · viñetas HTML/SVG nítidas de 320px a 4K',
+        description:
+          'En lugar de exportar vídeos pesados, las marcas temporales mueven escenas HTML/SVG nativas, resaltan cada foco visual y actualizan subtítulos en vivo con lectura accesible sin JavaScript.',
+      },
+      {
+        id: 'published',
+        index: '04',
+        time: 29.81,
+        label: 'Aplicado a /genai/',
+        stageMode: 'CASO REAL · /GENAI/',
+        command: 'node scripts/generate-genai-audio-explainer.mjs curso-1 curso-2 curso-3 curso-4',
+        output: '4 cursos narrados (547–690 KB) · 20 viñetas activas en /genai/#curso-1..4',
+        description:
+          'Aplicado como caso real a mis apuntes de IA Generativa: el mismo pipeline ya alimenta los Cursos 01 a 04 de /genai/ con velocidad ajustable y pausa automática al cambiar de temario.',
+      },
+    ] satisfies PipelineShowcaseStep[],
+  },
   prompts: [
     {
       id: 'ci-speedup',

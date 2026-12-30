@@ -3,9 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 import SiteHeader from '../../components/SiteHeader.astro'
 import SiteFooter from '../../components/SiteFooter.astro'
 import CommandPalette from '../../components/CommandPalette.astro'
-import LearningLab from '../../components/LearningLab.astro'
 import LearningNotes from '../../components/LearningNotes.astro'
 import GenaiWalkthrough from '../../components/GenaiWalkthrough.astro'
+import GenaiAudioStage from '../../components/GenaiAudioStage.astro'
+import { genaiAudioExplainers } from '../../data/genaiAudioExplainers'
 import {
   learningCourses,
   trainingChecks,
@@ -17,11 +18,12 @@ import {
 import '../../learning.css'
 
 const publishedCount = learningCourses.filter(course => course.available).length
+const audioExplainerByCourse = new Map(genaiAudioExplainers.map(explainer => [explainer.courseId, explainer]))
 ---
 
 <BaseLayout
-  title="Generative AI Engineering with LLMs — Cuaderno y Labs | Marc Teixidó"
-  description="Cuaderno técnico interactivo de la especialización IBM Generative AI Engineering with LLMs: fundamentos de tokenización, embeddings, Transformers, LoRA/QLoRA, SFT y Reward Modeling con labs y animaciones."
+  title="Generative AI Engineering with LLMs — Cuaderno Técnico | Marc Teixidó"
+  description="Cuaderno técnico de la especialización IBM Generative AI Engineering with LLMs: fundamentos de tokenización, embeddings, Transformers, LoRA/QLoRA, SFT y Reward Modeling con diapositivas narradas y glosario."
   canonicalPath={GENAI_ROUTE}
 >
   <SiteHeader active="learning" />
@@ -48,7 +50,7 @@ const publishedCount = learningCourses.filter(course => course.available).length
         <p class="section-kicker">Cuaderno técnico · IBM / Coursera ({publishedCount} de {learningCourses.length} cursos publicados)</p>
         <h1 data-route-heading tabindex="-1">Generative AI Engineering with LLMs</h1>
         <p class="learning-intro">
-          Apuntes propios, laboratorios interactivos y explicaciones visuales a partir de <a href={specializationUrl} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">IBM Generative AI Engineering with LLMs<svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4.5 2.5h5v5"/></svg></a>: primero la intuición y el problema real, después las matemáticas, las reglas prácticas y cómo se aplica en producto.
+          Apuntes propios, diapositivas HTML narradas y referencia práctica a partir de <a href={specializationUrl} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">IBM Generative AI Engineering with LLMs<svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4.5 2.5h5v5"/></svg></a>: primero la intuición y el problema real, después las matemáticas, las reglas prácticas y cómo se aplica en producto.
         </p>
       </header>
 
@@ -92,13 +94,20 @@ const publishedCount = learningCourses.filter(course => course.available).length
 
         <div class="learning-content">
           <div class="course-sections">
-            {learningCourses.map((course, i) => course.available && (
+            {learningCourses.map((course, i) => {
+              if (!course.available) return null
+              const audioExplainer = audioExplainerByCourse.get(course.id)
+              return (
               <section id={course.id} class="course-section" aria-labelledby={`${course.id}-title`}>
                 <header class="course-header">
                   <p class="course-number">
                     Curso {String(i + 1).padStart(2, '0')}
                     <span class:list={[course.status === 'in-progress' && 'is-progress']}>{course.statusLabel}</span>
-                    {course.walkthrough && <span class="is-motion">Recorrido visual · 4 pasos</span>}
+                    {audioExplainer ? (
+                      <span class="is-motion">Diapositivas narradas · {audioExplainer.scenes.length} viñetas</span>
+                    ) : (
+                      course.walkthrough && <span class="is-motion">Recorrido visual · 4 pasos</span>
+                    )}
                   </p>
                   <h2 id={`${course.id}-title`} data-route-heading tabindex="-1">{course.title}</h2>
                   <a class="course-source" href={course.url} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">
@@ -121,10 +130,13 @@ const publishedCount = learningCourses.filter(course => course.available).length
                       ))}
                     </dl>
                   </div>
-                  <LearningLab course={course.id} />
                 </div>
 
-                {course.walkthrough && <GenaiWalkthrough walkthrough={course.walkthrough} />}
+                {audioExplainer ? (
+                  <GenaiAudioStage explainer={audioExplainer} />
+                ) : (
+                  course.walkthrough && <GenaiWalkthrough walkthrough={course.walkthrough} />
+                )}
 
                 {course.nextNote && (
                   <aside class="genai-next-callout" aria-label="Siguiente módulo en curso">
@@ -147,7 +159,8 @@ const publishedCount = learningCourses.filter(course => course.available).length
                   </div>
                 )}
               </section>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>
