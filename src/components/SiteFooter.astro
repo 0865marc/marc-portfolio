@@ -27,6 +27,8 @@ const currentYear = new Date().getFullYear()
       <p>{identity.fullName} · {currentYear} · {identity.availability}</p>
       <div class="flex flex-wrap gap-x-5 gap-y-2">
         <a class="underline underline-offset-4" href={contacts.cvPdf} download={contacts.cvFilename}>CV (PDF)</a>
+        <a class="underline underline-offset-4" href="/ia/">Cómo trabajo con IA</a>
+        <a class="underline underline-offset-4" href="/genai/">Cuaderno GenAI</a>
         <a class="underline underline-offset-4" href="/colophon/">Colofón técnico</a>
         <a class="underline underline-offset-4" href="/llms.txt">llms.txt</a>
         <span>Ctrl+K</span>

@@ -64,7 +64,13 @@ test('landing makes projects, formation and contact discoverable', async ({ page
   const currentEmployment = professionalProfile.experience.find(entry => entry.endDate === null)!
   await expect(page.locator('section[aria-labelledby="hero-title"]')).not.toContainText(currentEmployment.company)
   await expect(page.locator('#about')).toContainText(currentEmployment.company)
-  await expect(navigation.locator('a')).toHaveText(['Perfil', 'Proyectos', 'Formación', 'GenAI', 'Colofón', 'Contacto'])
+  await expect(navigation.locator('a')).toHaveText(['Perfil', 'Proyectos', 'Cómo trabajo con IA', 'Formación', 'Contacto'])
+  if (info.project.name !== 'chromium-js-off') {
+    await page.getByRole('button', { name: 'Producto y Negocio', exact: true }).click()
+    await expect(page.getByText(professionalProfile.identity.headline, { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Resumen 30s', exact: true }).click()
+  }
+  await expect(page.locator('.ds-evidence-card')).toHaveCount(3)
   for (const id of ['about', 'projects', 'formacion', 'contact']) await expect(page.locator(`#${id}`)).toBeVisible()
   await expect(page.getByRole('link', { name: 'Ver cuaderno y labs', exact: true })).toHaveAttribute('href', '/genai/')
   for (const project of professionalProfile.projects) {
@@ -388,7 +394,7 @@ test('Ainkii model labels fit their cards at each layout width', async ({ page }
 
 test('portfolio routes fit desktop and narrow viewports without material axe violations', async ({ page }, info) => {
   test.skip(!['chromium', 'chromium-mobile-320', 'chromium-mobile-375', 'chromium-1440'].includes(info.project.name))
-  const routes = ['/', '/genai/', '/genai/#curso-3', '/proyectos/ainkii/', '/proyectos/butipunt/', '/colophon/']
+  const routes = ['/', '/ia/', '/genai/', '/genai/#curso-3', '/proyectos/ainkii/', '/proyectos/butipunt/', '/colophon/']
   const remoteRequests = await collectUnexpectedRemote(page)
 
   for (const width of [320, 390, 1440]) {
@@ -430,6 +436,9 @@ test('portfolio and learning remain usable without JavaScript', async ({ page },
 
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1, name: 'Marc Teixidó', exact: true })).toBeVisible()
+  await page.goto('/ia/')
+  await expect(page.getByRole('heading', { level: 1, name: 'Cómo trabajo con IA', exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   await page.goto('/genai/')
   await expect(page.locator('.course-section:visible')).toHaveCount(1)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
@@ -482,9 +491,28 @@ test('project navigation completes native transitions and respects reduced motio
 
 test('mobile portfolio routes pass material axe checks', async ({ page }, info) => {
   test.skip(info.project.name !== 'chromium-mobile-320')
-  for (const route of ['/', '/genai/', '/genai/#curso-3', '/proyectos/ainkii/', '/proyectos/butipunt/', '/colophon/']) {
+  for (const route of ['/', '/ia/', '/genai/', '/genai/#curso-3', '/proyectos/ainkii/', '/proyectos/butipunt/', '/colophon/']) {
     await page.goto(route)
     expect(await materialAxeViolations(page)).toEqual([])
+  }
+})
+
+test('/ia/ exposes interactive topology, task router, 4 real theses and filterable prompts', async ({ page }, info) => {
+  test.skip(!['chromium', 'chromium-mobile-320', 'chromium-js-off'].includes(info.project.name))
+  await page.goto('/ia/')
+  await expect(page.getByRole('heading', { level: 1, name: 'Cómo trabajo con IA', exact: true })).toBeVisible()
+  await expect(page.locator('#tesis .ia-thesis')).toHaveCount(4)
+  await expect(page.locator('#tesis')).toContainText('El código nunca ha sido el moat; el producto sí.')
+  await expect(page.locator('#factory')).toContainText('my brawlio')
+  if (info.project.name !== 'chromium-js-off') {
+    const gcpBtn = page.locator('[data-panel-group="topology"] [data-panel-btn="gcp"]')
+    await gcpBtn.click()
+    await expect(gcpBtn).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('[data-panel-group="topology"] [data-panel-view="gcp"]')).toHaveAttribute('data-active', 'true')
+    await page.locator('[data-panel-group="task-router"] [data-panel-btn="review"]').click()
+    await expect(page.locator('[data-panel-group="task-router"] [data-panel-view="review"]')).toHaveAttribute('data-active', 'true')
+    await page.locator('[data-prompt-filter="calidad"]').click()
+    await expect(page.locator('[data-prompt-item]:visible')).toHaveCount(1)
   }
 })
 

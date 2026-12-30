@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { professionalProfile } from '../data/portfolio'
 import { learningCourses, specializationUrl } from '../data/learningCourses'
+import { aiPractice } from '../data/aiPractice'
 
 export const prerender = true
 
@@ -56,9 +57,17 @@ export const GET: APIRoute = ({ site }) => {
       `- Principio: ${project.principle}`,
       '',
     ]),
+    '## Cómo trabajo con IA (/ia/)',
+    `- Enfoque (${aiPractice.rev}): ${aiPractice.subtitle}`,
+    `- Topología remota personal (ajena a la infraestructura y operativa de sus experiencias profesionales): ${aiPractice.topologyNodes.map(node => `${node.name} (${node.badge})`).join(' · ')}.`,
+    `- Stack de agentes actual (${aiPractice.rev}): Antigravity con Gemini Neon como agente principal; delegación en Codex (Astra 6.3) y ocasionalmente Claude Code (Opus); benchmarks por etapa en Software Factory.`,
+    `- Tesis clave: ${aiPractice.theses.map(thesis => thesis.title).join(' / ')}`,
+    `- Ficha completa: ${origin}${aiPractice.route}`,
+    '',
     '## Rutas del sitio',
     `- Portfolio principal: ${origin}/`,
     `- CV descargable (PDF): ${origin}${contacts.cvPdf}`,
+    `- Cómo trabajo con IA: ${origin}${aiPractice.route}`,
     `- Ainkii: ${origin}/proyectos/ainkii/`,
     `- ButiPunt: ${origin}/proyectos/butipunt/`,
     `- Cuaderno y laboratorios GenAI: ${origin}/genai/`,

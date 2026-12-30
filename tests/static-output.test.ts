@@ -22,6 +22,7 @@ const escapeHtmlText = (value: string) => value
   .replaceAll('>', '&gt;')
 const publicHtmlPaths = [
   'index.html',
+  'ia/index.html',
   'genai/index.html',
   'aprendizaje/index.html',
   ...conceptIds.map(id => `aprendizaje/${id}/index.html`),
@@ -55,7 +56,6 @@ const privacyTerms = [
   'Hetzner',
   'Telegram',
   '24/7',
-  'Codex',
   '~/.pi',
   'openai-codex',
   'deep-workflow',
@@ -82,6 +82,7 @@ describe('static output', () => {
     expect(landing).not.toContain('portfolio.mybrawl.io')
     expect(robots).toContain('Sitemap: https://mteixido.dev/sitemap.xml')
     expect(sitemap).toContain('<loc>https://mteixido.dev/</loc>')
+    expect(sitemap).toContain('<loc>https://mteixido.dev/ia/</loc>')
     expect(sitemap).toContain('<loc>https://mteixido.dev/colophon/</loc>')
     expect(sitemap).not.toContain('portfolio.mybrawl.io')
   })
@@ -107,9 +108,12 @@ describe('static output', () => {
       expect(landing).not.toMatch(new RegExp(`<section[^>]*id="${id}"[^>]*hidden`))
     }
     expect(landing).toContain('href="/proyectos/ainkii/"')
+    expect(landing).toContain('href="/ia/"')
     expect(landing).toContain('href="/genai/"')
     expect(landing).toContain('href="/colophon/"')
     expect(landing).toContain('href="/llms.txt"')
+    expect(landing).toContain('class="ds-hero-role"')
+    expect(landing).toContain('class="ds-evidence-grid"')
     expect(landing).toContain('En curso · IBM / Coursera')
     expect(landing).not.toContain('Formación prevista')
     expect(landing).not.toContain('href="/career-sprint-daily/"')
@@ -139,8 +143,37 @@ describe('static output', () => {
     expect(llms).toContain(`https://mteixido.dev${professionalProfile.contacts.cvPdf}`)
     expect(llms).toContain(professionalProfile.identity.availability)
     expect(llms).toContain(professionalProfile.knowledgePolicy.unknownAnswer)
+    expect(llms).toContain('https://mteixido.dev/ia/')
     expect(llms).toContain('https://mteixido.dev/colophon/')
     expect(llms).toContain('https://mteixido.dev/genai/')
+  })
+
+  it('publishes /ia/ with interactive topology, 4 real theses, software factory and copyable prompts', () => {
+    const ia = read('ia/index.html')
+    expect(ia).toContain('<link rel="canonical" href="https://mteixido.dev/ia/">')
+    expect(ia).toContain('Cómo trabajo con IA')
+    expect(ia).toContain('T3 Code')
+    expect(ia).toContain('VM en GCP')
+    expect(ia).toContain('Equipo con t3os')
+    expect(ia).toContain('Software Factory')
+    expect(ia).toContain('Antigravity')
+    expect(ia).toContain('Gemini Neon')
+    expect(ia).toContain('Codex con Astra 6.3')
+    expect(ia).toContain('Claude Code')
+    expect(ia).toContain('El código nunca ha sido el moat; el producto sí.')
+    expect(ia).toContain('my brawlio')
+    expect(ia).toContain('Copiar prompt')
+    expect(ia).toContain('Acelerar CI (2x–4x) con PRs medibles y ordenados por riesgo')
+    expect(ia).toContain('CI Win')
+    expect(ia).toContain('Cazar costes y latencia con validación adversarial y subagentes')
+    expect(ia).toContain('Limpiar PRs e issues abiertos en masa con puerta de aprobación')
+    expect(ia).toContain('Purgar tests lentos, flaky o redundantes con baseline real')
+    expect(ia).toContain('Slop Audit exhaustivo con contraprueba adversarial')
+    expect(ia).toContain('Convertir bugs y regresiones pasadas en guardrails deterministas')
+    expect(ia).toContain('benchmarks propios')
+    expect(ia).toContain('no corresponde a la infraestructura ni a la operativa de ninguna de mis experiencias profesionales')
+    expect(ia).not.toContain('Taurus')
+    expect(ia).toContain('href="/genai/"')
   })
 
   it('publishes /genai/ with 5 courses, labs, motion explainers, traps, glossary and 301 redirects from /aprendizaje/', () => {

@@ -5,10 +5,11 @@
 Astro pages under [`src/pages/`](../../src/pages/) emit directory-format static documents for:
 
 - `/` — main portfolio landing page (`index.astro`).
+- `/ia/` — compact interactive AI workbench: remote topology schematic (`T3 Code`, GCP VM, `t3os`, Software Factory), task router (`Antigravity + Gemini Neon`, `Codex + Astra 6.3`, occasional `Claude Code + Opus`, benchmark-driven Software Factory), 4 real first-person theses, Software Factory showcase (`ButiPunt`, `Ainkii`, `my brawlio`), and filterable 1-click console prompt deck.
 - `/proyectos/ainkii/` and `/proyectos/butipunt/` — dedicated project pages.
 - `/genai/` — interactive IBM GenAI Engineering with LLMs notebook, 5 playgrounds, interactive HTML/CSS/SVG visual walkthroughs (`GenaiWalkthrough`), searchable glossary, and 9-rule silent LLM training checklist (with 301 redirects from `/aprendizaje/` and earlier concept routes `/aprendizaje/<concept>/`).
 - `/colophon/` — technical specification, accessibility guarantees, `/llms.txt` reference, and AI 3D/motion asset pipeline contract.
-- `/llms.txt` — build-time structured Markdown profile generated from [`src/data/portfolio.ts`](../../src/data/portfolio.ts) and [`src/data/learningCourses.ts`](../../src/data/learningCourses.ts).
+- `/llms.txt` — build-time structured Markdown profile generated from [`src/data/portfolio.ts`](../../src/data/portfolio.ts), [`src/data/aiPractice.ts`](../../src/data/aiPractice.ts), and [`src/data/learningCourses.ts`](../../src/data/learningCourses.ts).
 - `/sitemap.xml` and `/404.html`.
 
 [`src/layouts/BaseLayout.astro`](../../src/layouts/BaseLayout.astro) owns shared metadata, canonical URLs (`https://mteixido.dev`), JSON-LD, local Kanit fonts, global CSS, accessible toast container, and scripts.
@@ -17,8 +18,8 @@ Astro pages under [`src/pages/`](../../src/pages/) emit directory-format static 
 
 [`src/pages/index.astro`](../../src/pages/index.astro) composes the Home surface in this order:
 
-1. `SiteHeader` — persistent monospace navigation bar (`Perfil`, `Proyectos`, `Formación`, `GenAI`, `Colofón`, `Contacto`, `Ctrl+K`).
-2. `HeroSection` — paper-grid canvas with live Balaguer clock, 3-lens audience switcher (`Resumen 30s`, `Producto y Negocio`, `Cloud e IA aplicada`), primary actions (projects, PDF CV download, clipboard email, LinkedIn), and a clean framed `AvatarStage` 3D portrait.
+1. `SiteHeader` — persistent monospace navigation bar (`Perfil`, `Proyectos`, `Cómo trabajo con IA`, `Formación`, `Contacto`, `Ctrl+K`).
+2. `HeroSection` — paper-grid canvas with live Balaguer clock, permanent Technical Product Manager role headline, 3-lens audience switcher (`Resumen 30s`, `Producto y Negocio`, `Cloud e IA aplicada`), primary actions (PDF CV download, projects, `/ia/`, clipboard email, LinkedIn), framed `AvatarStage` 3D portrait, and a 3-card verifiable evidence strip (Taurus R&D, ButiPunt in production, Ainkii in development).
 3. `AboutSection` — 4-node interactive bridge inspector, compact `profile-facts`, revision-style experience ledger (`Taurus Research & Development`, `MCSystems`), and languages.
 4. `ProjectsSection` — high-contrast dark graphite band rendering ButiPunt and Ainkii via `ProjectMotionCard` with locally generated WebM VP9 motion demos, WebP posters, viewport-lazy playback, and pause controls (paired with interactive chapter-jump `ProjectShowcasePlayer` embeds on `/proyectos/butipunt/` and `/proyectos/ainkii/`).
 5. `FormationSection` — Universitat de Lleida (EPS) and ongoing IBM/Coursera specialization linking to `/genai/`.

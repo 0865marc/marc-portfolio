@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PROFILE_SOURCE_ID, PROJECT_SOURCE_ID, professionalProfile } from '../../src/data/portfolio'
+import { AI_PRACTICE_REV, IA_ROUTE, aiPractice } from '../../src/data/aiPractice'
 
 describe('professional profile source', () => {
   it('keeps the approved Technical Product Manager identity and positioning', () => {
@@ -103,5 +104,38 @@ describe('professional profile source', () => {
     ]))
     expect(professionalProfile.contacts.cvPdf).toBe('/cv-marc-teixido.pdf')
     expect(professionalProfile.contacts.cvFilename).toBe('Marc-Teixido-CV.pdf')
+  })
+})
+
+describe('ai practice source', () => {
+  it('exposes interactive /ia/ topology, task router, 4 real theses, factory showcase and prompts', () => {
+    expect(aiPractice.rev).toBe(AI_PRACTICE_REV)
+    expect(aiPractice.route).toBe(IA_ROUTE)
+    expect(aiPractice.topologyNodes.map(node => node.name)).toEqual([
+      'T3 Code',
+      'VM en GCP',
+      'Equipo con t3os',
+      'Software Factory',
+    ])
+    expect(aiPractice.taskModes).toHaveLength(4)
+    expect(aiPractice.taskModes[0].primaryAgent).toBe('Antigravity · Gemini Neon')
+    expect(aiPractice.taskModes[0].delegated).toContain('Codex (Astra 6.3)')
+    expect(aiPractice.taskModes[3].delegated).toContain('Benchmarks')
+    expect(aiPractice.separationNote).not.toContain('Taurus')
+    expect(aiPractice.theses).toHaveLength(4)
+    expect(aiPractice.factoryItems.map(item => item.name)).toEqual([
+      'ButiPunt',
+      'Ainkii',
+      'my brawlio',
+      'Próximos experimentos',
+    ])
+    expect(aiPractice.prompts).toHaveLength(6)
+    for (const id of ['ci-speedup', 'cost-latency-hunt', 'pr-issue-triage', 'test-purge', 'slop-audit', 'ci-regression-guardrails']) {
+      expect(aiPractice.prompts.some(prompt => prompt.id === id)).toBe(true)
+    }
+    const serialized = JSON.stringify(aiPractice)
+    for (const forbidden of ['Oliana', 'Hetzner', 'Telegram', '24/7', 'Hermes', 'ChatGPT', 'GPT-4', 'GPT-5', 'portfolio.mybrawl.io']) {
+      expect(serialized).not.toContain(forbidden)
+    }
   })
 })

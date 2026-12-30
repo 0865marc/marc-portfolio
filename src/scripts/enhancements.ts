@@ -122,6 +122,22 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button
   })
 })
 
+document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const value = button.dataset.copyText ?? ''
+    if (!value) return
+    const original = button.textContent ?? 'Copiar'
+    try {
+      await navigator.clipboard.writeText(value)
+      showToast(button.dataset.copyToast ?? 'Copiado al portapapeles.')
+      button.textContent = 'Copiado ✓'
+      window.setTimeout(() => { button.textContent = original }, 1800)
+    } catch {
+      showToast('No se pudo copiar automáticamente.')
+    }
+  })
+})
+
 // 6. Hero Audience Lens Switcher with physical sliding thumb (synced with ?view=30s|eng|prod)
 const lensRoot = document.querySelector<HTMLElement>('[data-lens-root]')
 if (lensRoot) {
@@ -177,7 +193,7 @@ if (lensRoot) {
   }
 }
 
-// 7. Bridge Architecture Diagram Inspector
+// 7. Bridge Architecture Diagram Inspector & Generic Tactile Panel Groups (/ia/)
 const bridge = document.querySelector<HTMLElement>('[data-bridge]')
 if (bridge) {
   const nodes = [...bridge.querySelectorAll<HTMLButtonElement>('[data-arch-node]')]
@@ -196,6 +212,38 @@ if (bridge) {
     })
   })
 }
+
+document.querySelectorAll<HTMLElement>('[data-panel-group]').forEach(group => {
+  const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-panel-btn]')]
+  const views = [...group.querySelectorAll<HTMLElement>('[data-panel-view]')]
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.panelBtn
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
+      views.forEach(view => {
+        const active = view.dataset.panelView === target
+        view.dataset.active = String(active)
+        view.inert = !active
+        if (active) view.removeAttribute('aria-hidden')
+        else view.setAttribute('aria-hidden', 'true')
+      })
+    })
+  })
+})
+
+document.querySelectorAll<HTMLElement>('[data-prompt-deck]').forEach(deck => {
+  const filters = [...deck.querySelectorAll<HTMLButtonElement>('[data-prompt-filter]')]
+  const cards = [...deck.querySelectorAll<HTMLElement>('[data-prompt-item]')]
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.promptFilter ?? 'all'
+      filters.forEach(f => f.setAttribute('aria-pressed', String(f === btn)))
+      cards.forEach(card => {
+        card.hidden = target !== 'all' && card.dataset.promptCategory !== target
+      })
+    })
+  })
+})
 
 // 8. Subtle SVG fallback pointer tilt when WebGL is inactive
 document.querySelectorAll<HTMLElement>('[data-avatar-stage]').forEach(stage => {

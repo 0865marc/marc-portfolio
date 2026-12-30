@@ -37,12 +37,25 @@ const bridgeNodes = [
     id: 'ai',
     step: '04 · IA APLICADA',
     title: 'Productos propios y LLMs',
-    kicker: 'ButiPunt · Ainkii · /genai/',
-    heading: 'Prototipado rápido con IA y validación con usuarios reales',
-    text: 'Construyo productos propios con flujos modernos de IA y agentes: ButiPunt (usado en directo en un torneo de 100 personas) y Ainkii (Astro + FastAPI), junto a formación en LLMs.',
-    tags: ['Astro · FastAPI', 'Agentes IA', 'LLMs (IBM)'],
+    kicker: 'ButiPunt (producción) · Ainkii (en desarrollo) · /ia/ · /genai/',
+    heading: 'Construcción asistida por agentes, control humano y criterio en LLMs',
+    text: 'Diseño y construyo productos propios con flujos estructurados de IA: ButiPunt (disponible y validado en un torneo presencial de 100 personas) y Ainkii (en desarrollo, con demo pública de IA editorial bajo revisión docente), documentando método en /ia/ y fundamentos en /genai/.',
+    tags: ['Astro · FastAPI', 'Método /ia/', 'LLMs (IBM)'],
   },
 ] as const
+
+const experienceHighlights: Record<string, { stage: string; decision: string }> = {
+  'current-it-projects': {
+    stage: 'AUTOMATIZAR · PRODUCTO IOT',
+    decision:
+      'Decisión de negocio: priorizar la evolución de web, app, cloud y firmware desde métricas de uso y aplicar automatizaciones con IA en documentación, contenido y monitorización operativa.',
+  },
+  mcsystems: {
+    stage: 'PREDECIR · IMPACTO COMERCIAL',
+    decision:
+      'Decisión de negocio: convertir lecturas MQTT de consumo en modelos predictivos para anticipar reposiciones en granjas, generando un argumento comercial directo frente a grandes integradoras.',
+  },
+}
 ---
 
 <section id="about" aria-labelledby="about-title" class="ds-paper-plain scroll-mt-6 border-t border-[#c8c5ba]">
@@ -114,23 +127,38 @@ const bridgeNodes = [
         <p class="section-kicker">02 · Registro profesional</p>
         <h3 id="experience-title" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Trayectoria profesional</h3>
         <ol class="ds-ledger">
-          {experience.map((entry, idx) => (
-            <li data-reveal data-reveal-delay={String(idx * 90)}>
-              <div>
-                <p class="ds-meta">REV 0{experience.length - idx}</p>
-                <p class="mt-1 font-mono text-sm font-semibold">{entry.period}</p>
-                <p class="mt-1 text-sm text-[#4f4e48]">{entry.location}</p>
-              </div>
-              <div class="min-w-0">
-                <p class="ds-meta">{entry.company}</p>
-                <h4 class="mt-1 text-xl font-semibold uppercase leading-tight">{entry.role}</h4>
-                <ul class="mt-3 space-y-2.5 font-light leading-relaxed text-[#2c2c28]">
-                  {entry.summary.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/).map(contribution => <li>· {contribution}</li>)}
-                </ul>
-              </div>
-            </li>
-          ))}
+          {experience.map((entry, idx) => {
+            const highlight = experienceHighlights[entry.id]
+            return (
+              <li data-reveal data-reveal-delay={String(idx * 90)}>
+                <div>
+                  <p class="ds-meta">REV 0{experience.length - idx}</p>
+                  <p class="mt-1 font-mono text-sm font-semibold">{entry.period}</p>
+                  <p class="mt-1 text-sm text-[#4f4e48]">{entry.location}</p>
+                  {highlight && <p class="ds-ledger-stage mt-3">{highlight.stage}</p>}
+                </div>
+                <div class="min-w-0">
+                  <p class="ds-meta">{entry.company}</p>
+                  <h4 class="mt-1 text-xl font-semibold uppercase leading-tight">{entry.role}</h4>
+                  {highlight && <p class="ds-ledger-decision mt-3">{highlight.decision}</p>}
+                  <ul class="mt-3 space-y-2.5 font-light leading-relaxed text-[#2c2c28]">
+                    {entry.summary.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/).map(contribution => <li>· {contribution}</li>)}
+                  </ul>
+                </div>
+              </li>
+            )
+          })}
         </ol>
+
+        <div data-reveal class="ds-inline-callout mt-6">
+          <div class="min-w-0">
+            <p class="section-kicker">Evolución con datos e IA</p>
+            <p class="mt-1 text-sm font-light leading-relaxed text-[#363632]">
+              De <strong>predecir</strong> consumo IoT en MCSystems a <strong>automatizar</strong> operación en Taurus R&amp;D y <strong>construir</strong> software propio con agentes bajo verificación humana.
+            </p>
+          </div>
+          <a class="control shrink-0" href="/ia/#topologia">Ver cómo trabajo con IA <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
       <div class="grid content-start gap-6">
