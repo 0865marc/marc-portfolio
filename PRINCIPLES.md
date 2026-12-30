@@ -16,9 +16,9 @@ Approved by Marc on 2026-12-30. Earlier rules take priority. Keep IDs stable and
 
 ## P3 — Give Marc a recognizable voice
 
-**Rule:** When a generic best practice competes with a firsthand decision, show what Marc chose, why and what he checked.
-**Because:** A concrete example lets the reader assess his judgment.
-**Example:** For /ia/, use a prompt Marc actually tried and explain where he reviewed the result. Omit invented anecdotes and tool rankings without context.
+**Rule:** When a generic best practice or synthetic stand-in competes with firsthand material, show what Marc actually built, chose, why and what he checked instead of fabricating voice or visuals.
+**Because:** A concrete example lets the reader assess his judgment, whereas generic copy, synthetic TTS narration or invented conceptual renders weaken authenticity.
+**Example:** For /ia/, use a prompt Marc actually tried and explain where he reviewed the result. Omit invented anecdotes, tool rankings without context, synthetic voiceovers for /genai/ and fabricated 3D renders for undeployed projects.
 
 ## P4 — Give interaction a purpose
 
@@ -42,3 +42,4 @@ Approved by Marc on 2026-12-30. Earlier rules take priority. Keep IDs stable and
 
 - 2026-12-30 — Marc approved P1–P5 based on portfolio reviews, PRs #22 and #23, and Marc's feedback on /ia/.
 - 2026-12-30 — Marc approved P6 after the first technically verified /ia/ draft failed his editorial review.
+- 2026-12-30 — Marc approved tightening P3 to rule out synthetic TTS narration and fabricated conceptual renders after the A/B skills benchmark (docs/research/2026-12-30-skills-benchmark.md).

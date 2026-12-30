@@ -19,7 +19,7 @@ Run `npm run verify` for the complete repository gate. It includes application, 
 
 ## Incremental maintenance
 
-- Before proposing changes, read [PRINCIPLES.md](PRINCIPLES.md) and [GOALS.md](GOALS.md). Identify the relevant IDs and measure the affected baseline before changing behavior.
-- For an uncertain proposal, use `empirical-research`. Record the smallest useful test, evidence and verdict in `docs/research/` using existing approved IDs. Without approved IDs, report observations only. Keep private conversations and logs out of the repository.
+- Before proposing changes, read [PRINCIPLES.md](PRINCIPLES.md) and [GOALS.md](GOALS.md), identify the relevant IDs, and measure the affected baseline before changing behavior. For small, easily reversible edits where [GOALS.md](GOALS.md) already has a current baseline for `HEAD`, skip a separate pre-edit build and verify directly after editing.
+- For an uncertain or hard-to-reverse proposal, use `empirical-research` and record the smallest useful test, evidence and verdict in `docs/research/` using existing approved IDs. Skip research notes for routine, easily reversible edits. Without approved IDs, report observations only. Keep private conversations and logs out of the repository.
 - For user-facing changes, apply P6. Check the affected reading or interaction path and report what you observed separately from automated checks. Distinguish your own review from feedback by actual readers.
 - At handoff, compare the affected metrics and guardrails. Record durable findings once, following `.agents/tasks/README.md`. Propose changes to principles or project goals for Marc's explicit approval. Log subsystem adjustments within approved goals and review stale measurements at release time.

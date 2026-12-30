@@ -1,0 +1,30 @@
+schema_version: 1
+task_id: "20261230-skills-benchmark-adjustments"
+review_status: pending
+summary: "Apply three Marc-approved adjustments from the A/B skills benchmark: trivial-edit fast-path, G3 first-party media budget, and P3 synthetic-media clarification."
+knowledge_delta:
+  added_nodes:
+    - path: "docs/research/2026-12-30-skills-benchmark.md"
+      fact: "Controlled A/B benchmark between ed68aae and 9cb9288 produced an adapt verdict: +2.0/10 on holdout tasks, +73% time overhead on trivial edits, and a G3 media blind spot."
+      evidence: "docs/research/2026-12-30-skills-benchmark.md"
+  changed_nodes:
+    - path: "AGENTS.md"
+      symbol: "Incremental maintenance"
+      fact: "Small, easily reversible edits with a current GOALS.md baseline for HEAD skip a separate pre-edit build and skip research notes."
+      evidence: "AGENTS.md:20-26"
+    - path: "PRINCIPLES.md"
+      symbol: "P3"
+      fact: "P3 explicitly rules out synthetic TTS narration and fabricated conceptual renders as stand-ins for Marc's voice or undeployed projects."
+      evidence: "PRINCIPLES.md:17-21"
+    - path: "GOALS.md"
+      symbol: "G3"
+      fact: "G3 and Static output now enforce 5/5 asset budgets, adding a 5 MiB ceiling on combined first-party audio/video/WebP/AVIF media bytes (4,702,820 bytes baseline)."
+      evidence: "GOALS.md:26-44 and scripts/measure-route-assets.mjs:35-69"
+  deprecated_nodes: []
+  adr_needed: false
+  adr_reason: ""
+  design_changed: false
+  design_notes: ""
+  stale_knowledge: []
+reviewed_by: ""
+reviewed_at: null
