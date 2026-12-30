@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { onProjects } from './projects'
 import AxeBuilder from '@axe-core/playwright'
 import { professionalProfile } from '../../src/data/portfolio'
 import { learningCourses, conceptCourseHref } from '../../src/data/learningCourses'
@@ -51,8 +52,15 @@ test.beforeEach(async ({ page }, info) => {
   if (info.project.name === 'chromium-reduced-motion') await page.emulateMedia({ reducedMotion: 'reduce' })
 })
 
-test('landing makes projects, formation and contact discoverable', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-js-off', 'chromium-mobile-320', 'chromium-1440'].includes(info.project.name))
+test('portfolio links open the learning notebook', onProjects('firefox', 'webkit', 'chromium-768', 'chromium-1024'), async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1, name: 'Marc Teixidó', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Ver cuaderno y labs', exact: true }).click()
+  await expect(page).toHaveURL(/\/genai\/$/)
+  await expect(page.locator('#curso-1')).toBeVisible()
+})
+
+test('landing makes projects, formation and contact discoverable', onProjects('chromium', 'chromium-js-off', 'chromium-mobile-320', 'chromium-1440'), async ({ page }, info) => {
   const remoteRequests = await collectUnexpectedRemote(page)
   await page.goto('/')
   const navigation = page.getByRole('navigation', { name: 'Navegación principal' })
@@ -105,8 +113,7 @@ test('landing makes projects, formation and contact discoverable', async ({ page
   expect(remoteRequests).toEqual([])
 })
 
-test('mobile navigation labels fit inside their own targets', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium-mobile-320')
+test('mobile navigation labels fit inside their own targets', onProjects('chromium-mobile-320'), async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
   const geometry = await page.locator('.ds-nav-link').evaluateAll(links => links.map(link => {
@@ -124,8 +131,7 @@ test('mobile navigation labels fit inside their own targets', async ({ page }, i
   }
 })
 
-test('learning follows the courses with inline explanations and stable earlier URLs', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-320', 'chromium-js-off'].includes(info.project.name))
+test('learning follows the courses with inline explanations and stable earlier URLs', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/')
   await expect(page.locator('#formacion [data-education]')).toContainText(professionalProfile.education.qualification)
   await page.getByRole('link', { name: 'Ver cuaderno y labs', exact: true }).click()
@@ -171,8 +177,7 @@ test('learning follows the courses with inline explanations and stable earlier U
   }
 })
 
-test('pending courses remain visible but cannot be opened, including by direct hash', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-320', 'chromium-js-off'].includes(info.project.name))
+test('pending courses remain visible but cannot be opened, including by direct hash', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/genai/#curso-5')
   const nav = page.getByRole('navigation', { name: 'Cursos de la especialización' })
   if (await nav.locator('details').getAttribute('open') === null) await nav.locator('summary').click()
@@ -196,8 +201,7 @@ test('pending courses remain visible but cannot be opened, including by direct h
   }
 })
 
-test('learning examples expose token granularity, word order, causal visibility, LoRA/QLoRA and Bradley-Terry', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-320', 'chromium-js-off'].includes(info.project.name))
+test('learning examples expose token granularity, word order, causal visibility, LoRA/QLoRA and Bradley-Terry', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/genai/')
   if (info.project.name === 'chromium-js-off') {
     await expect(page.locator('[data-lab-controls]:visible')).toHaveCount(0)
@@ -243,8 +247,7 @@ test('learning examples expose token granularity, word order, causal visibility,
   await expect(page.locator('[data-glossary-item]:visible')).toHaveCount(1)
 })
 
-test('learning course navigation stays visible while reading and supports keyboard selection', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-320', 'chromium-1440', 'chromium-js-off'].includes(info.project.name))
+test('learning course navigation stays visible while reading and supports keyboard selection', onProjects('chromium', 'chromium-mobile-320', 'chromium-1440', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/genai/')
   const nav = page.getByRole('navigation', { name: 'Cursos de la especialización' })
   const header = await page.locator('.learning-header').boundingBox()
@@ -273,8 +276,7 @@ test('learning course navigation stays visible while reading and supports keyboa
   }
 })
 
-test('profile facts stack cleanly on mobile and span three equal columns on desktop', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium')
+test('profile facts stack cleanly on mobile and span three equal columns on desktop', onProjects('chromium'), async ({ page }) => {
   const profileFacts = page.locator('#about .profile-facts')
   const measureProfileFacts = () => profileFacts.evaluate(element => {
     const container = element.parentElement
@@ -325,8 +327,7 @@ test('profile facts stack cleanly on mobile and span three equal columns on desk
   expect(desktop.hasHorizontalOverflow).toBe(false)
 })
 
-test('404 offers only a return to the portfolio', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-js-off', 'chromium-mobile-320'].includes(info.project.name))
+test('404 offers only a return to the portfolio', onProjects('chromium', 'chromium-js-off', 'chromium-mobile-320'), async ({ page }) => {
   const response = await page.goto('/missing/')
 
   expect(response?.status()).toBe(404)
@@ -338,8 +339,7 @@ test('404 offers only a return to the portfolio', async ({ page }, info) => {
   await expect(page.getByRole('link', { name: 'Volver al portfolio', exact: true })).toHaveAttribute('href', '/')
 })
 
-test('removed CMS, blog and archive routes return the portfolio fallback', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-js-off', 'chromium-mobile-320'].includes(info.project.name))
+test('removed CMS, blog and archive routes return the portfolio fallback', onProjects('chromium', 'chromium-js-off', 'chromium-mobile-320'), async ({ page }) => {
   for (const path of ['/admin/', '/admin/index.html', '/admin/config.yml', '/admin/bootstrap.js', '/admin/sveltia-cms.js', '/admin/locales/es.json', '/blog/', ...retiredBlogIds.map(id => `/blog/${id}/`), '/roadmap/', '/career-sprint-daily/', ...['2026-08-24', '2026-08-25', '2026-08-29', '2026-08-31'].map(date => `/career-sprint-daily/${date}/`)]) {
     const response = await page.goto(path)
     expect(response?.status(), path).toBe(404)
@@ -348,8 +348,7 @@ test('removed CMS, blog and archive routes return the portfolio fallback', async
   }
 })
 
-test('Ainkii remains a separate project in development', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-320'].includes(info.project.name))
+test('Ainkii remains a separate project in development', onProjects('chromium', 'chromium-mobile-320'), async ({ page }) => {
   await page.goto('/proyectos/ainkii/')
   await expect(page).toHaveTitle('Ainkii — Producto educativo en desarrollo | Marc Teixidó')
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Proyecto en desarrollo con landing pública; aplicación interna aún no abierta al público\./)
@@ -370,8 +369,7 @@ test('Ainkii remains a separate project in development', async ({ page }, info) 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
 })
 
-test('Ainkii model labels fit their cards at each layout width', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium')
+test('Ainkii model labels fit their cards at each layout width', onProjects('chromium'), async ({ page }) => {
   for (const width of [320, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     for (const route of ['/proyectos/ainkii/']) {
@@ -392,25 +390,34 @@ test('Ainkii model labels fit their cards at each layout width', async ({ page }
   }
 })
 
-test('portfolio routes fit desktop and narrow viewports without material axe violations', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-320', 'chromium-mobile-375', 'chromium-1440'].includes(info.project.name))
-  const routes = ['/', '/ia/', '/genai/', '/genai/#curso-3', '/proyectos/ainkii/', '/proyectos/butipunt/', '/colophon/']
-  const remoteRequests = await collectUnexpectedRemote(page)
+const publicRoutes = ['/', '/ia/', '/genai/', '/genai/#curso-3', '/proyectos/ainkii/', '/proyectos/butipunt/', '/colophon/']
 
-  for (const width of [320, 390, 1440]) {
-    await page.setViewportSize({ width, height: 900 })
-    for (const route of routes) {
+for (const route of publicRoutes) {
+  test(`layout and first-party requests on ${route}`, onProjects('chromium', 'chromium-mobile-320', 'chromium-mobile-375', 'chromium-1440'), async ({ page }, info) => {
+    // Sweep the three original widths once. The other Desktop Chrome
+    // projects now exercise their configured viewport instead of repeating it.
+    const desktop = info.project.name === 'chromium'
+    const viewports = desktop
+      ? [320, 390, 1440].map(width => ({ width, height: 900 }))
+      : [page.viewportSize()!]
+    const remoteRequests = await collectUnexpectedRemote(page)
+    for (const viewport of viewports) {
       remoteRequests.length = 0
+      await page.setViewportSize(viewport)
       await page.goto(route)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
       expect(remoteRequests).toEqual([])
-      if (info.project.name === 'chromium' && width === 1440) expect(await materialAxeViolations(page)).toEqual([])
+      if (desktop && viewport.width === 1440) expect(await materialAxeViolations(page)).toEqual([])
     }
-  }
-})
+  })
 
-test('primary navigation moves focus to visible landing anchors', async ({ page, javaScriptEnabled }, info) => {
-  test.skip(javaScriptEnabled === false || info.project.name !== 'chromium')
+  test(`mobile accessibility on ${route}`, onProjects('chromium-mobile-320'), async ({ page }) => {
+    await page.goto(route)
+    expect(await materialAxeViolations(page)).toEqual([])
+  })
+}
+
+test('primary navigation moves focus to visible landing anchors', onProjects('chromium'), async ({ page }) => {
   await page.goto('/')
   const navigation = page.getByRole('navigation', { name: 'Navegación principal' })
   await navigation.getByRole('link', { name: 'Perfil', exact: true }).click()
@@ -430,8 +437,7 @@ test('primary navigation moves focus to visible landing anchors', async ({ page,
   await expect(page.getByRole('heading', { name: '¿Hablamos?', exact: true })).toBeFocused()
 })
 
-test('portfolio and learning remain usable without JavaScript', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium-js-off')
+test('portfolio and learning remain usable without JavaScript', onProjects('chromium-js-off'), async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
 
   await page.goto('/')
@@ -445,16 +451,14 @@ test('portfolio and learning remain usable without JavaScript', async ({ page },
 })
 
 
-test('reduced motion keeps portfolio content static and readable', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium-reduced-motion')
+test('reduced motion keeps portfolio content static and readable', onProjects('chromium-reduced-motion'), async ({ page }) => {
   await page.goto('/')
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true)
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
 
-test('project navigation completes native transitions and respects reduced motion', async ({ page, javaScriptEnabled }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-320', 'chromium-js-off', 'chromium-reduced-motion'].includes(info.project.name))
+test('project navigation completes native transitions and respects reduced motion', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off', 'chromium-reduced-motion'), async ({ page, javaScriptEnabled }, info) => {
   if (javaScriptEnabled !== false) {
     await page.addInitScript(() => {
       addEventListener('pagereveal', event => {
@@ -489,16 +493,7 @@ test('project navigation completes native transitions and respects reduced motio
   }
 })
 
-test('mobile portfolio routes pass material axe checks', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium-mobile-320')
-  for (const route of ['/', '/ia/', '/genai/', '/genai/#curso-3', '/proyectos/ainkii/', '/proyectos/butipunt/', '/colophon/']) {
-    await page.goto(route)
-    expect(await materialAxeViolations(page)).toEqual([])
-  }
-})
-
-test('/ia/ exposes interactive topology, task router, 4 real theses and filterable prompts', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-320', 'chromium-js-off'].includes(info.project.name))
+test('/ia/ exposes interactive topology, task router, 4 real theses and filterable prompts', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/ia/')
   await expect(page.getByRole('heading', { level: 1, name: 'Cómo trabajo con IA', exact: true })).toBeVisible()
   await expect(page.locator('#tesis .ia-thesis')).toHaveCount(4)
@@ -516,8 +511,7 @@ test('/ia/ exposes interactive topology, task router, 4 real theses and filterab
   }
 })
 
-test('portrait subtly follows the pointer in a clean frame without extra chrome', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium')
+test('portrait subtly follows the pointer in a clean frame without extra chrome', onProjects('chromium'), async ({ page }) => {
   const start = new Date('2026-01-01T10:00:00Z')
   await page.clock.install({ time: start })
   await page.goto('/')
@@ -536,8 +530,7 @@ test('portrait subtly follows the pointer in a clean frame without extra chrome'
   await expect(avatar).toHaveAttribute('data-avatar-facing', 'right')
 })
 
-test('portrait holds a static pose with reduced motion', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium-reduced-motion')
+test('portrait holds a static pose with reduced motion', onProjects('chromium-reduced-motion'), async ({ page }) => {
   await page.goto('/')
   const avatar = page.locator('[data-avatar-ready=true]')
   await expect(avatar).toBeVisible()
@@ -549,8 +542,7 @@ test('portrait holds a static pose with reduced motion', async ({ page }, info) 
   expect((await avatar.screenshot()).equals(before)).toBe(true)
 })
 
-test('portrait stays visible without scripting or WebGL', async ({ page, javaScriptEnabled }, info) => {
-  test.skip(!['chromium', 'chromium-js-off'].includes(info.project.name))
+test('portrait stays visible without scripting or WebGL', onProjects('chromium', 'chromium-js-off'), async ({ page, javaScriptEnabled }) => {
   if (javaScriptEnabled) await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = () => null
   })
@@ -559,8 +551,7 @@ test('portrait stays visible without scripting or WebGL', async ({ page, javaScr
   await expect(page.locator('[data-avatar-ready]')).toBeHidden()
 })
 
-test('project motion demos expose posters, pause controls, chapter seeking and reduced-motion respect', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-reduced-motion', 'chromium-js-off'].includes(info.project.name))
+test('project motion demos expose posters, pause controls, chapter seeking and reduced-motion respect', onProjects('chromium', 'chromium-reduced-motion', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/proyectos/butipunt/')
   const showcase = page.locator('#showcase-motion-butipunt')
   const video = showcase.locator('video')
