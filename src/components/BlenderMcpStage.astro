@@ -1,0 +1,144 @@
+---
+import type { BlenderStep } from '../data/aiPractice'
+
+interface Props {
+  kicker: string
+  title: string
+  summary: string
+  footnote: string
+  video: string
+  poster: string
+  durationSeconds: number
+  videoSummary: string
+  steps: readonly BlenderStep[]
+}
+
+const { kicker, title, summary, footnote, video, poster, durationSeconds, videoSummary, steps } = Astro.props
+const playerId = 'ia-blender-mcp-player'
+const chapters = steps.map(step => ({
+  time: step.time,
+  label: `${step.index} · ${step.label}`,
+}))
+const chaptersJson = JSON.stringify(chapters)
+---
+
+<article
+  class="bmcp-card mt-8"
+  id={playerId}
+  data-blender-stage
+  data-motion-player
+  data-motion-chapters={chaptersJson}
+>
+  <div class="bmcp-headbar">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="bmcp-live-pill">
+        <span class="bmcp-live-dot" aria-hidden="true"></span>
+        BLENDER 5.0.1 · CAPTURA REAL VÍA MCP
+      </span>
+      <span class="bmcp-head-meta">1280×720 · 24K VÉRTICES · EEVEE</span>
+    </div>
+    <span class="bmcp-speed-pill">10× TIMELAPSE</span>
+  </div>
+
+  <div class="motion-video-frame">
+    <video
+      class="motion-video"
+      poster={poster}
+      width="1280"
+      height="720"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-label={videoSummary}
+    >
+      <source src={video} type="video/webm" />
+    </video>
+  </div>
+
+  <div class="motion-controls motion-controls--showcase js-only">
+    <button
+      type="button"
+      class="motion-play-btn"
+      data-motion-toggle={playerId}
+      aria-pressed="false"
+      aria-label="Pausar captura real de Blender MCP"
+      data-label-pause="Pausar captura real de Blender MCP"
+      data-label-play="Reproducir captura real de Blender MCP"
+    >
+      <span data-icon-pause aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
+          <rect x="2.2" y="1.8" width="3.2" height="10.4" rx="0.9" />
+          <rect x="8.6" y="1.8" width="3.2" height="10.4" rx="0.9" />
+        </svg>
+      </span>
+      <span data-icon-play hidden aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
+          <path d="M3.4 1.9L12 7L3.4 12.1V1.9Z" />
+        </svg>
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="motion-track motion-track--interactive"
+      data-motion-scrub={playerId}
+      aria-label="Mover línea de tiempo de la grabación de Blender MCP"
+    >
+      <span class="motion-fill" data-motion-fill></span>
+    </button>
+
+    <div class="motion-meta-group">
+      <span class="motion-chapter-readout" data-motion-chapter>{chapters[0]?.label}</span>
+      <span class="motion-time-readout" data-motion-time>0:00 / 0:{String(durationSeconds).padStart(2, '0')}</span>
+    </div>
+  </div>
+
+  <div class="motion-chapters js-only" role="group" aria-label="Fases reales del flujo en Blender MCP">
+    {steps.map((step, idx) => (
+      <button
+        type="button"
+        class="motion-chapter-btn"
+        data-motion-seek={step.time}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+      >
+        {step.index} · {step.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="bmcp-footer">
+    <div class="min-w-0">
+      <p class="ds-inspector-kicker">{kicker}</p>
+      <h3 class="mt-2 text-2xl font-semibold leading-tight text-[#f3f2ee]">{title}</h3>
+      <p class="mt-2.5 text-sm font-light leading-relaxed text-[#d4d3cb]">{summary}</p>
+      <p class="mt-3 text-xs font-light leading-relaxed text-[#b8b6ad]">{footnote}</p>
+      <div class="mt-3 flex flex-wrap gap-4">
+        <a class="bmcp-foot-link" href="/#hero-title">Ver retrato WebGL en portada <span aria-hidden="true">↗</span></a>
+        <a class="bmcp-foot-link" href="/colophon/#assets-ia">Cómo corre en /colophon/ <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="bmcp-terminal" aria-live="polite">
+      {steps.map((step, idx) => (
+        <div
+          class="bmcp-step-pane"
+          data-motion-pane={idx}
+          data-active={idx === 0 ? 'true' : 'false'}
+          aria-hidden={idx !== 0 ? 'true' : undefined}
+          inert={idx !== 0 ? true : undefined}
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bmcp-term-kicker">FASE {step.index} · {step.label.toUpperCase()}</span>
+            <span class="bmcp-term-mode">{step.viewportMode}</span>
+          </div>
+          <p class="mt-2 text-sm font-light leading-relaxed text-[#e4e2da]">{step.description}</p>
+          <div class="bmcp-cmd-box mt-3">
+            <code><span class="bmcp-cmd-prompt">$</span> {step.command}</code>
+            <span class="bmcp-cmd-out">✓ {step.output}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</article>

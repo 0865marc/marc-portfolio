@@ -51,7 +51,18 @@ export type RealThesis = {
   footnote?: string
 }
 
-export type FactoryItem = {
+export type BlenderStep = {
+  id: 'mesh' | 'sculpt' | 'materials' | 'lighting'
+  index: string
+  time: number
+  label: string
+  viewportMode: string
+  command: string
+  output: string
+  description: string
+}
+
+export type ExperimentItem = {
   id: string
   name: string
   status: string
@@ -286,37 +297,74 @@ export const aiPractice = {
         'Cada mes los límites de lo que parecía imposible se desplazan un poco más y cuesta seguir el rastro. La única forma de no quedarse atrás es probar, experimentar, crear y salir de la zona de confort para intentar cosas que antes ni te planteabas. Sin criterio estético y de producto —ese «taste»— es muy fácil acabar entregando resultados genéricos sin diferenciarte. «my brawlio» nace justo de ahí.',
     },
   ] satisfies RealThesis[],
+  blenderShowcase: {
+    kicker: 'EXPERIMENTO DESTACADO · BLENDER MCP',
+    title: 'Crear assets 3D reales desde el agente con el MCP de Blender',
+    summary:
+      'Conectar un agente al MCP de Blender permite dirigir la escena real desde el mismo hilo: levantar la malla base en wireframe, esculpir volúmenes con MatCap, asignar materiales Principled BSDF e iluminar en EEVEE. Esta grabación captura una sesión real en Blender 5.0.1 construyendo paso a paso mi retrato 3D de la portada.',
+    footnote:
+      'Sesión grabada en Blender 5.0.1 dirigido vía socket MCP JSON-RPC (28 s a ritmo 10×). En la portada de mteixido.dev el retrato corre como busto procedural ligero en WebGL (sin Three.js ni archivos 3D pesados); este flujo con Blender MCP es el que utilizo para prototipar assets 3D en experimentos como «my brawlio».',
+    video: '/media/ia/blender-mcp-demo.webm',
+    poster: '/media/ia/blender-mcp-poster.webp',
+    durationSeconds: 28,
+    videoSummary:
+      'Grabación real en Blender 5.0.1 controlado mediante MCP construyendo el busto 3D de Marc en cuatro fases: malla base en wireframe, esculpido en arcilla con MatCap, materiales Principled BSDF en EEVEE e iluminación de estudio.',
+    steps: [
+      {
+        id: 'mesh',
+        index: '01',
+        time: 0,
+        label: 'Malla base',
+        viewportMode: 'WIREFRAME · EDIT MODE',
+        command: 'mcp.blender.execute_code(\'create_base_mesh("Head_Base", mode="EDIT", shading="WIREFRAME")\')',
+        output: 'Cubo borrado · malla quad base en cráneo, cuello y camisa (22K quads)',
+        description:
+          'El agente limpia la escena por defecto, levanta el bloque craneal y el torso en topología quad limpia y entra en Edit Mode para validar silueta y densidad de malla.',
+      },
+      {
+        id: 'sculpt',
+        index: '02',
+        time: 3.5,
+        label: 'Esculpido',
+        viewportMode: 'SCULPT · CLAY MATCAP',
+        command: 'mcp.blender.execute_code(\'sculpt_portrait(matcap="clay_warm.exr", locks=13, beard=True)\')',
+        output: 'Anatomía facial esculpida · ojos, labios, 13 mechones y barba en el Outliner',
+        description:
+          'Cambia a arcilla MatCap en Sculpt Mode para modelar pómulos, nariz, orejas y mandíbula en tiempo real, y añade progresivamente ojos, labios, mechones y barba recortada.',
+      },
+      {
+        id: 'materials',
+        index: '03',
+        time: 17,
+        label: 'Materiales',
+        viewportMode: 'MATERIAL PREVIEW · EEVEE',
+        command: 'mcp.blender.execute_code(\'assign_principled_bsdf(["M_Skin_SSS", "M_Eye_Cornea", "M_Hair_Aniso", "M_Shirt_Oxford"])\')',
+        output: '5 shaders Principled BSDF enlazados · piel SSS, iris avellana, pelo y tejido',
+        description:
+          'Pasa a Material Preview en EEVEE y conecta nodos Principled BSDF pieza a pieza: piel con subsuperficie, córnea con iris avellana, pelo anisotrópico, barba y camisa.',
+      },
+      {
+        id: 'lighting',
+        index: '04',
+        time: 23.5,
+        label: 'Luz y salida',
+        viewportMode: 'RENDERED · EEVEE STUDIO',
+        command: 'mcp.blender.execute_code(\'setup_eevee_studio(key="4200K", rim="cool", shading="RENDERED")\')',
+        output: '3 luces Area activas · encuadre 3/4 listo para referencia o exportación web',
+        description:
+          'Coloca luces Area de estudio (key cálida 4200K, rim fría y relleno suave), cambia a vista Rendered en EEVEE y encuadra el retrato 3/4 final.',
+      },
+    ] satisfies BlenderStep[],
+  },
   factoryItems: [
-    {
-      id: 'butipunt',
-      name: 'ButiPunt',
-      status: '● En producción · 100 personas',
-      accent: true,
-      stack: 'Astro · Sin backend · Local',
-      summary:
-        'Aplicación web para organizar torneos presenciales de butifarra sin registro ni dependencia de red. Validada en directo en Granyena de les Garrigues.',
-      href: '/proyectos/butipunt/',
-      linkLabel: 'Abrir ficha de ButiPunt',
-    },
-    {
-      id: 'ainkii',
-      name: 'Ainkii',
-      status: '○ En desarrollo · Demo pública',
-      accent: false,
-      stack: 'Astro · FastAPI · IA editorial',
-      summary:
-        'Plataforma educativa que conecta temarios, tarjetas de práctica y seguimiento, con borradores asistidos por IA bajo revisión docente obligatoria.',
-      href: '/proyectos/ainkii/',
-      linkLabel: 'Abrir ficha de Ainkii',
-    },
     {
       id: 'my-brawlio',
       name: 'my brawlio',
       status: '◈ En construcción · Pendiente de despliegue',
       accent: true,
-      stack: 'Producto · Experimento 3D (Blender MCP)',
+      stack: 'Producto · 3D con Blender MCP',
       summary:
-        'Ejemplo práctico de salir de la zona de confort combinando criterio de producto, iniciativa y exploración de flujos 3D con MCP/skills de Blender. Todavía sin desplegar en producción ni incorporado al CV.',
+        'Ejemplo práctico de salir de la zona de confort combinando criterio de producto, iniciativa y creación de assets 3D con el MCP y skills de Blender. Todavía sin desplegar en producción ni incorporado al CV.',
     },
     {
       id: 'grok-bot-pipeline',
@@ -329,7 +377,7 @@ export const aiPractice = {
       href: '#topologia',
       linkLabel: 'Inspeccionar flujo en la topología',
     },
-  ] satisfies FactoryItem[],
+  ] satisfies ExperimentItem[],
   prompts: [
     {
       id: 'ci-speedup',

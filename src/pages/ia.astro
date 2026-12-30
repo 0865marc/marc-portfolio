@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import CommandPalette from '../components/CommandPalette.astro'
 import AiTopologyBoard from '../components/AiTopologyBoard.astro'
+import BlenderMcpStage from '../components/BlenderMcpStage.astro'
 import { aiPractice, IA_ROUTE } from '../data/aiPractice'
 import { professionalProfile } from '../data/portfolio'
 
@@ -68,7 +69,7 @@ const promptCategories = [
         <nav aria-label="Secciones de Cómo trabajo con IA" class="mt-6 flex flex-wrap gap-2.5">
           <a class="button-dark" href="#topologia">01 · Topología y engine <span aria-hidden="true">↓</span></a>
           <a class="control" href="#tesis">02 · Cuatro tesis <span aria-hidden="true">↓</span></a>
-          <a class="control" href="#factory">03 · Software Factory <span aria-hidden="true">↓</span></a>
+          <a class="control" href="#factory">03 · Experimentos IA <span aria-hidden="true">↓</span></a>
           <a class="control" href="#prompts">04 · Prompts ({promptCounts.all}) <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
@@ -123,29 +124,31 @@ const promptCategories = [
       </div>
     </section>
 
-    <!-- 03 · SOFTWARE FACTORY SHOWCASE -->
+    <!-- 03 · FUN AI EXPERIMENTS & BLENDER MCP SHOWCASE -->
     <section id="factory" aria-labelledby="ia-factory-title" class="ds-paper-subtle scroll-mt-6 border-t border-[#c8c5ba]">
       <div class="ds-container">
         <div class="ia-section-head">
           <div class="ia-section-bar">
-            <p class="section-kicker">03 · Software Factory · Salidas reales</p>
-            <a class="control" href="/#projects">Ver sección de proyectos <span aria-hidden="true">↗</span></a>
+            <p class="section-kicker">03 · Laboratorio IA · Fuera de la zona de confort</p>
+            <a class="control" href="/#projects">Ver proyectos principales <span aria-hidden="true">↗</span></a>
           </div>
-          <h2 id="ia-factory-title" class="ds-section-title mt-3">Qué sale de este entorno</h2>
+          <h2 id="ia-factory-title" class="ds-section-title mt-3">Experimentos divertidos con IA</h2>
           <p class="mt-3 max-w-3xl font-light leading-relaxed text-[#363632]">
-            De utilidades ya validadas con usuarios reales a automatizaciones propias sobre T3 Code y experimentos donde fuerzo iniciativa, criterio visual y nuevos flujos (como 3D con Blender MCP).
+            Para los productos principales ya tienes la sección de proyectos. Aquí reúno cosas divertidas que pruebo con agentes para salir de la zona de confort —empezando por construir assets 3D directamente en Blender mediante MCP.
           </p>
         </div>
 
-        <div class="ia-factory-note mt-7">
-          <div class="min-w-0 flex-1">
-            <p class="ds-meta ds-meta--signal">{aiPractice.factoryMethod.kicker}</p>
-            <p class="mt-2 text-sm font-light leading-relaxed text-[#2c2c28]">{aiPractice.factoryMethod.summary}</p>
-          </div>
-          <ul class="ds-chip-list shrink-0" aria-label="Claves de Software Factory">
-            {aiPractice.factoryMethod.tags.map(tag => <li class="ds-chip">{tag}</li>)}
-          </ul>
-        </div>
+        <BlenderMcpStage
+          kicker={aiPractice.blenderShowcase.kicker}
+          title={aiPractice.blenderShowcase.title}
+          summary={aiPractice.blenderShowcase.summary}
+          footnote={aiPractice.blenderShowcase.footnote}
+          video={aiPractice.blenderShowcase.video}
+          poster={aiPractice.blenderShowcase.poster}
+          durationSeconds={aiPractice.blenderShowcase.durationSeconds}
+          videoSummary={aiPractice.blenderShowcase.videoSummary}
+          steps={aiPractice.blenderShowcase.steps}
+        />
 
         <div class="mt-6 grid gap-5 md:grid-cols-2">
           {aiPractice.factoryItems.map(item => (
@@ -165,6 +168,16 @@ const promptCategories = [
               )}
             </article>
           ))}
+        </div>
+
+        <div class="ia-factory-note mt-6">
+          <div class="min-w-0 flex-1">
+            <p class="ds-meta ds-meta--signal">{aiPractice.factoryMethod.kicker}</p>
+            <p class="mt-2 text-sm font-light leading-relaxed text-[#2c2c28]">{aiPractice.factoryMethod.summary}</p>
+          </div>
+          <ul class="ds-chip-list shrink-0" aria-label="Claves de Software Factory">
+            {aiPractice.factoryMethod.tags.map(tag => <li class="ds-chip">{tag}</li>)}
+          </ul>
         </div>
       </div>
     </section>
