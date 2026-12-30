@@ -40,7 +40,7 @@ const promptCategories = [
 
 <BaseLayout
   title="Cómo trabajo con IA — Marc Teixidó"
-  description="Topología remota con T3 Code como backend de agentes, gestión centralizada de suscripciones y harnesses, entradas manuales y de Grok Bot sobre Tailscale, coding-vps y t3os-agents, tesis reales y caja de prompts de Marc Teixidó."
+  description="Experiencia práctica de Marc Teixidó en desarrollo asistido por IA (SDD/ODD): especificación a código y QA, harnesses (Antigravity, Codex, OpenCode, Claude Code), modelos (Gemini Neon, Astra 6.3, Opus 5.6), seguridad en entornos aislados, topología remota con T3 Code y prompts reutilizables."
   canonicalPath={IA_ROUTE}
   jsonLd={iaJsonLd}
 >
@@ -50,13 +50,13 @@ const promptCategories = [
       <div class="ds-container ds-hero-container">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <a class="control" href="/">Volver al portfolio <span aria-hidden="true">↖</span></a>
-          <p class="ds-meta">WORKBENCH IA · {aiPractice.rev}</p>
+          <p class="ds-meta">DESARROLLO ASISTIDO POR IA · {aiPractice.rev}</p>
         </div>
 
         <h1 data-route-heading tabindex="-1" class="ds-display mt-6">{aiPractice.title}</h1>
         <p class="ds-lead mt-4 max-w-3xl">{aiPractice.subtitle}</p>
 
-        <dl class="ia-hero-specs mt-7" aria-label="Resumen técnico del setup de IA">
+        <dl class="ia-hero-specs mt-7" aria-label="Resumen de experiencia, herramientas, modelos y control en IA">
           {aiPractice.heroSpecs.map(spec => (
             <div>
               <dt>{spec.label}</dt>
@@ -67,7 +67,7 @@ const promptCategories = [
         </dl>
 
         <nav aria-label="Secciones de Cómo trabajo con IA" class="mt-6 flex flex-wrap gap-2.5">
-          <a class="button-dark" href="#topologia">01 · Topología y engine <span aria-hidden="true">↓</span></a>
+          <a class="button-dark" href="#topologia">01 · Topología y entorno <span aria-hidden="true">↓</span></a>
           <a class="control" href="#tesis">02 · Cuatro tesis <span aria-hidden="true">↓</span></a>
           <a class="control" href="#factory">03 · Experimentos IA <span aria-hidden="true">↓</span></a>
           <a class="control" href="#prompts">04 · Prompts ({promptCounts.all}) <span aria-hidden="true">↓</span></a>
