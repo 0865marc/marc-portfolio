@@ -28,7 +28,7 @@ grep -Fq 'Marc Teixidó' "$BODY_FILE"
 grep -Fq 'Ainkii' "$BODY_FILE"
 grep -Fvq '/admin/' "$BODY_FILE"
 
-for path in / /proyectos/butipunt/ /proyectos/ainkii/ /genai/ /aprendizaje/ /colophon/ /llms.txt /cv-marc-teixido.pdf /robots.txt /sitemap.xml /og-card.png; do
+for path in / /ia/ /proyectos/butipunt/ /proyectos/ainkii/ /genai/ /aprendizaje/ /colophon/ /llms.txt /cv-marc-teixido.pdf /robots.txt /sitemap.xml /og-card.png; do
     status="$(curl --silent --show-error --max-time 5 --output "$BODY_FILE" --write-out '%{http_code}' "http://127.0.0.1:$PORT$path")"
     [[ "$status" == '200' ]] || { echo "$path returned HTTP $status" >&2; exit 1; }
 done
@@ -77,7 +77,7 @@ while IFS= read -r asset; do
 done < <(docker exec "$CONTAINER" find /usr/share/nginx/html/assets -type f)
 curl --silent --show-error --head --max-time 5 "http://127.0.0.1:$PORT/index.html" | grep -Eqi '^cache-control:.*no-cache'
 
-public_paths=(/ /admin/ /roadmap/ /career-sprint-daily/ /career-sprint-daily/2026-08-24/ /career-sprint-daily/2026-08-25/ /proyectos/butipunt/ /proyectos/ainkii/ /genai/ /aprendizaje/ /colophon/ /blog/ /missing)
+public_paths=(/ /ia/ /admin/ /roadmap/ /career-sprint-daily/ /career-sprint-daily/2026-08-24/ /career-sprint-daily/2026-08-25/ /proyectos/butipunt/ /proyectos/ainkii/ /genai/ /aprendizaje/ /colophon/ /blog/ /missing)
 for path in "${public_paths[@]}"; do
     curl --silent --show-error --head --max-time 5 "http://127.0.0.1:$PORT$path" > "$HEADERS_FILE"
     grep -Eqi "^content-security-policy:.*default-src 'self'.*frame-ancestors 'none'" "$HEADERS_FILE"
@@ -99,6 +99,7 @@ if grep -Eq '/(admin|blog|roadmap|career-sprint-daily|progreso)/' "$BODY_FILE"; 
     echo 'removed route found in sitemap' >&2
     exit 1
 fi
+grep -Fq '<loc>https://mteixido.dev/ia/</loc>' "$BODY_FILE"
 grep -Fq '<loc>https://mteixido.dev/genai/</loc>' "$BODY_FILE"
 grep -Fq '<loc>https://mteixido.dev/proyectos/butipunt/</loc>' "$BODY_FILE"
 grep -Fq '<loc>https://mteixido.dev/proyectos/ainkii/</loc>' "$BODY_FILE"

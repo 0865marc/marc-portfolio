@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The landing page at `https://mteixido.dev/` is Marc Teixidó Rosauro's Spanish professional portfolio. It presents his authorized public profile as a Technical Product Manager at `Taurus Research & Development`, highlights product, multicloud infrastructure and applied AI capabilities, showcases personal software products (`Ainkii` and `ButiPunt`), links to his interactive GenAI & LLM notebook and labs (`/genai/`, with 301 redirects from `/aprendizaje/`), provides a downloadable single-page ATS CV (`/cv-marc-teixido.pdf`), documents technical craft and AI asset integration (`/colophon/`), exposes structured agent context (`/llms.txt`), and provides direct contact (email, LinkedIn, CV PDF).
+The landing page at `https://mteixido.dev/` is Marc Teixidó Rosauro's Spanish professional portfolio. It presents his authorized public profile as a Technical Product Manager at `Taurus Research & Development`, highlights product, multicloud infrastructure and applied AI capabilities, showcases personal software products (`Ainkii` and `ButiPunt`) with explicit availability distinctions, documents his practical AI method and independent personal setup (`/ia/`), links to his interactive GenAI & LLM notebook and labs (`/genai/`, with 301 redirects from `/aprendizaje/`), provides a downloadable single-page ATS CV (`/cv-marc-teixido.pdf`), documents technical craft and AI asset integration (`/colophon/`), exposes structured agent context (`/llms.txt`), and provides direct contact (email, LinkedIn, CV PDF).
 
 ## Source map
 
@@ -13,6 +13,7 @@ The landing page at `https://mteixido.dev/` is Marc Teixidó Rosauro's Spanish p
 - Projects and motion demo players: [`src/components/ProjectsSection.astro`](../../src/components/ProjectsSection.astro), [`src/components/ProjectMotionCard.astro`](../../src/components/ProjectMotionCard.astro), [`src/components/ProjectShowcasePlayer.astro`](../../src/components/ProjectShowcasePlayer.astro)
 - Education and IBM/Coursera link: [`src/components/FormationSection.astro`](../../src/components/FormationSection.astro)
 - Typed profile source and accuracy policy: [`src/data/portfolio.ts`](../../src/data/portfolio.ts)
+- Typed AI method and `/ia/` route: [`src/data/aiPractice.ts`](../../src/data/aiPractice.ts), [`src/pages/ia.astro`](../../src/pages/ia.astro)
 - Agent-readable profile and technical colophon: [`src/pages/llms.txt.ts`](../../src/pages/llms.txt.ts), [`src/pages/colophon.astro`](../../src/pages/colophon.astro)
 
 ## Stable product contracts

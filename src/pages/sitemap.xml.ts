@@ -14,6 +14,7 @@ export const GET: APIRoute = ({ site }) => {
   const origin = site ?? new URL('https://mteixido.dev')
   const entries = [
     { path: '/', lastmod: null },
+    { path: '/ia/', lastmod: null },
     { path: '/genai/', lastmod: null },
     { path: '/colophon/', lastmod: null },
     ...projects.map(project => ({ path: project.href, lastmod: '2026-09-16' })),
