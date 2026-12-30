@@ -365,6 +365,7 @@ motionPlayers.forEach(player => {
   const chapterReadout = player.querySelector<HTMLElement>('[data-motion-chapter]')
   const timeReadout = player.querySelector<HTMLElement>('[data-motion-time]')
   const chapterBtns = [...player.querySelectorAll<HTMLButtonElement>('[data-motion-seek]')]
+  const chapterPanes = [...player.querySelectorAll<HTMLElement>('[data-motion-pane]')]
   const pauseIcon = toggleBtn?.querySelector<HTMLElement>('[data-icon-pause]')
   const playIcon = toggleBtn?.querySelector<HTMLElement>('[data-icon-play]')
 
@@ -386,6 +387,20 @@ motionPlayers.forEach(player => {
     if (playIcon) playIcon.hidden = !paused
   }
 
+  const applyActiveChapter = (activeIndex: number) => {
+    if (!chapters.length) return
+    const safe = Math.min(chapters.length - 1, Math.max(0, activeIndex))
+    if (chapterReadout) chapterReadout.textContent = chapters[safe].label
+    chapterBtns.forEach((btn, index) => btn.setAttribute('aria-pressed', String(index === safe)))
+    chapterPanes.forEach((pane, index) => {
+      const active = index === safe
+      pane.dataset.active = String(active)
+      pane.inert = !active
+      if (active) pane.removeAttribute('aria-hidden')
+      else pane.setAttribute('aria-hidden', 'true')
+    })
+  }
+
   const syncTimeline = () => {
     if (!video) return
     const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 14
@@ -398,8 +413,7 @@ motionPlayers.forEach(player => {
       chapters.forEach((chapter, index) => {
         if (current + 0.08 >= chapter.time) activeIndex = index
       })
-      if (chapterReadout) chapterReadout.textContent = chapters[activeIndex].label
-      chapterBtns.forEach((btn, index) => btn.setAttribute('aria-pressed', String(index === activeIndex)))
+      applyActiveChapter(activeIndex)
     }
   }
 
@@ -450,8 +464,9 @@ motionPlayers.forEach(player => {
     }
   })
 
-  chapterBtns.forEach(btn => {
+  chapterBtns.forEach((btn, index) => {
     btn.addEventListener('click', () => {
+      applyActiveChapter(index)
       const target = Number(btn.dataset.motionSeek ?? 0)
       if (Number.isFinite(target)) seekAndPlay(target)
     })

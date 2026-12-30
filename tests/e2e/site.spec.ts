@@ -497,7 +497,7 @@ test('project navigation completes native transitions and respects reduced motio
   }
 })
 
-test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real theses and filterable prompts', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
+test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real theses and filterable prompts', onProjects('chromium', 'chromium-mobile-320', 'chromium-reduced-motion', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/ia/')
   await expect(page.getByRole('heading', { level: 1, name: 'Cómo trabajo con IA', exact: true })).toBeVisible()
   await expect(page.locator('#topologia')).toContainText('T3 Code')
@@ -508,6 +508,8 @@ test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real 
   await expect(page.locator('#topologia')).not.toContainText('hp-victus')
   await expect(page.locator('#tesis .ia-thesis')).toHaveCount(4)
   await expect(page.locator('#tesis')).toContainText('El código nunca ha sido el moat; el producto sí.')
+  await expect(page.locator('#factory')).toContainText('Experimentos divertidos con IA')
+  await expect(page.locator('#factory')).toContainText('MCP de Blender')
   await expect(page.locator('#factory')).toContainText('my brawlio')
   await expect(page.locator('#factory')).toContainText('Grok Bot → T3 Code')
   if (info.project.name !== 'chromium-js-off') {
@@ -531,6 +533,28 @@ test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real 
     await expect(dispatch.locator('[data-dispatch-env-out]')).toContainText('t3os-agents')
     await expect(dispatch.locator('[data-dispatch-harness-out]')).toContainText('OpenCode · Astra 6.3')
     await expect(topoGroup).toHaveAttribute('data-active-panel', 't3os')
+
+    const blender = page.locator('[data-blender-stage]')
+    await blender.scrollIntoViewIfNeeded()
+    const video = blender.locator('video')
+    await expect(video).toBeVisible()
+    await expect(video).toHaveAttribute('poster', '/media/ia/blender-mcp-poster.webp')
+    await expect(video).toHaveAttribute('preload', 'none')
+    const toggle = blender.locator('[data-motion-toggle]')
+
+    if (info.project.name === 'chromium-reduced-motion') {
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+      expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true)
+    } else {
+      const materialsBtn = blender.getByRole('button', { name: '03 · Materiales', exact: true })
+      await materialsBtn.click()
+      await expect(materialsBtn).toHaveAttribute('aria-pressed', 'true')
+      await expect(blender.locator('[data-motion-pane="2"]')).toHaveAttribute('data-active', 'true')
+      await expect.poll(async () => video.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThanOrEqual(16.5)
+      await toggle.click()
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+      expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true)
+    }
 
     await page.locator('[data-prompt-filter="calidad"]').click()
     await expect(page.locator('[data-prompt-item]:visible')).toHaveCount(1)

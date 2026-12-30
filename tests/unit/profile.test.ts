@@ -129,9 +129,13 @@ describe('ai practice source', () => {
     expect(aiPractice.factoryMethod.summary).toContain('benchmarks propios')
     expect(aiPractice.separationNote).not.toContain('Taurus')
     expect(aiPractice.theses).toHaveLength(4)
+    expect(aiPractice.blenderShowcase.steps.map(step => step.id)).toEqual([
+      'mesh',
+      'sculpt',
+      'materials',
+      'lighting',
+    ])
     expect(aiPractice.factoryItems.map(item => item.name)).toEqual([
-      'ButiPunt',
-      'Ainkii',
       'my brawlio',
       'Grok Bot → T3 Code',
     ])

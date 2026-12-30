@@ -62,6 +62,7 @@ export const GET: APIRoute = ({ site }) => {
     `- Topología remota personal (ajena a la infraestructura y operativa de sus experiencias profesionales): T3 Code como backend/engine central alimentado por sesiones directas de Marc y de forma autónoma por su setup de Grok Bot (PRs, correos, tareas periódicas, feedback de usuarios). Desde T3 Code gestiona suscripciones y harnesses para decidir por tarea qué entorno (coding-vps en GCP, t3os-agents con t3os o local-dev, conectados vía Tailscale, fallback T3 Connect y enlaces Full access hacia t3os-agents), qué harness y qué modelo utilizar.`,
     `- Nodos documentados en /ia/: ${aiPractice.topologyNodes.map(node => `${node.name} (${node.badge})`).join(' · ')}.`,
     `- Stack de agentes actual (${aiPractice.rev}): Antigravity con Gemini Neon como agente principal; delegación en Codex u OpenCode (Astra 6.3 reutilizando suscripciones activas) y ocasionalmente Claude Code (Opus 5.6); benchmarks por etapa en Software Factory.`,
+    `- Experimentos IA (/ia/#factory): captura real en Blender 5.0.1 dirigido por MCP JSON-RPC (malla base → esculpido MatCap → Principled BSDF en EEVEE → iluminación de estudio sobre el busto 3D de portada), my brawlio (en construcción) y Grok Bot → T3 Code.`,
     `- Tesis clave: ${aiPractice.theses.map(thesis => thesis.title).join(' / ')}`,
     `- Ficha completa: ${origin}${aiPractice.route}`,
     '',
