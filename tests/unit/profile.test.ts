@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { PROFILE_SOURCE_ID, PROJECT_SOURCE_ID, professionalProfile } from '../../src/data/portfolio'
 import { AI_PRACTICE_REV, IA_ROUTE, aiPractice } from '../../src/data/aiPractice'
+import { genaiAudioExplainers } from '../../src/data/genaiAudioExplainers'
 
 describe('professional profile source', () => {
   it('keeps the approved Technical Product Manager identity and positioning', () => {
@@ -108,7 +109,7 @@ describe('professional profile source', () => {
 })
 
 describe('ai practice source', () => {
-  it('exposes interactive /ia/ T3 Code topology, Grok Bot input, task router, 4 real theses, factory showcase and prompts', () => {
+  it('exposes interactive /ia/ T3 Code topology, Grok Bot input, task router, 4 real theses, experiments and prompts', () => {
     expect(aiPractice.rev).toBe(AI_PRACTICE_REV)
     expect(aiPractice.route).toBe(IA_ROUTE)
     expect(aiPractice.heroSpecs).toHaveLength(4)
@@ -126,7 +127,6 @@ describe('ai practice source', () => {
       ['OpenCode', 'Astra 6.3'],
       ['Claude Code', 'Opus 5.6'],
     ])
-    expect(aiPractice.factoryMethod.summary).toContain('benchmarks propios')
     expect(aiPractice.separationNote).not.toContain('Taurus')
     expect(aiPractice.theses).toHaveLength(4)
     expect(aiPractice.blenderShowcase.steps.map(step => step.id)).toEqual([
@@ -135,10 +135,32 @@ describe('ai practice source', () => {
       'materials',
       'lighting',
     ])
-    expect(aiPractice.factoryItems.map(item => item.name)).toEqual([
-      'my brawlio',
-      'Grok Bot → T3 Code',
+    expect(aiPractice.genaiPipelineShowcase.video).toBe('/media/ia/genai-pipeline-demo.webm')
+    expect(aiPractice.genaiPipelineShowcase.poster).toBe('/media/ia/genai-pipeline-poster.webp')
+    expect(aiPractice.genaiPipelineShowcase.durationSeconds).toBe(40)
+    expect(aiPractice.genaiPipelineShowcase.steps.map(step => step.id)).toEqual([
+      'transcript',
+      'elevenlabs',
+      'slides',
+      'published',
     ])
+    expect(genaiAudioExplainers.map(item => item.id)).toEqual([
+      'curso-1',
+      'curso-2',
+      'curso-3',
+      'curso-4',
+    ])
+    for (const explainer of genaiAudioExplainers) {
+      expect(explainer.expCode).toBe('EXP-02')
+      expect(explainer.sourceHref).toBe(`/genai/#${explainer.courseId}`)
+      expect(explainer.audio).toBe(`/media/ia/genai-${explainer.courseId}-explainer.mp3`)
+      expect(explainer.voice.provider).toBe('ElevenLabs')
+      expect(explainer.disclosure).toContain('Voz sintética')
+      expect(explainer.scenes).toHaveLength(5)
+      expect(explainer.cues).toHaveLength(10)
+      expect(explainer.durationSeconds).toBeGreaterThan(30)
+      expect(explainer.cues.every((cue, idx, arr) => idx === 0 || cue.start >= arr[idx - 1].start)).toBe(true)
+    }
     expect(aiPractice.prompts).toHaveLength(6)
     for (const id of ['ci-speedup', 'cost-latency-hunt', 'pr-issue-triage', 'test-purge', 'slop-audit', 'ci-regression-guardrails']) {
       expect(aiPractice.prompts.some(prompt => prompt.id === id)).toBe(true)

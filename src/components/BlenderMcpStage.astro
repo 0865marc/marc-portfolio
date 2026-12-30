@@ -2,7 +2,6 @@
 import type { BlenderStep } from '../data/aiPractice'
 
 interface Props {
-  kicker: string
   title: string
   summary: string
   footnote: string
@@ -13,7 +12,7 @@ interface Props {
   steps: readonly BlenderStep[]
 }
 
-const { kicker, title, summary, footnote, video, poster, durationSeconds, videoSummary, steps } = Astro.props
+const { title, summary, footnote, video, poster, durationSeconds, videoSummary, steps } = Astro.props
 const playerId = 'ia-blender-mcp-player'
 const chapters = steps.map(step => ({
   time: step.time,
@@ -33,11 +32,15 @@ const chaptersJson = JSON.stringify(chapters)
     <div class="flex flex-wrap items-center gap-2.5">
       <span class="bmcp-live-pill">
         <span class="bmcp-live-dot" aria-hidden="true"></span>
-        BLENDER 5.0.1 · CAPTURA REAL VÍA MCP
+        EXP-01 · BLENDER 5.0.1 · CAPTURA REAL VÍA MCP
       </span>
       <span class="bmcp-head-meta">1280×720 · 24K VÉRTICES · EEVEE</span>
     </div>
     <span class="bmcp-speed-pill">10× TIMELAPSE</span>
+  </div>
+
+  <div class="bmcp-intro">
+    <h3 class="text-2xl sm:text-[1.65rem] font-medium leading-tight text-[#f3f2ee]">{title}</h3>
   </div>
 
   <div class="motion-video-frame">
@@ -109,9 +112,7 @@ const chaptersJson = JSON.stringify(chapters)
 
   <div class="bmcp-footer">
     <div class="min-w-0">
-      <p class="ds-inspector-kicker">{kicker}</p>
-      <h3 class="mt-2 text-2xl font-semibold leading-tight text-[#f3f2ee]">{title}</h3>
-      <p class="mt-2.5 text-sm font-light leading-relaxed text-[#d4d3cb]">{summary}</p>
+      <p class="text-sm font-light leading-relaxed text-[#d4d3cb]">{summary}</p>
       <p class="mt-3 text-xs font-light leading-relaxed text-[#b8b6ad]">{footnote}</p>
       <div class="mt-3 flex flex-wrap gap-4">
         <a class="bmcp-foot-link" href="/#hero-title">Ver retrato WebGL en portada <span aria-hidden="true">↗</span></a>

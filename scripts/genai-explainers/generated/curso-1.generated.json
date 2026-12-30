@@ -1,0 +1,171 @@
+{
+  "id": "curso-1",
+  "expCode": "EXP-02",
+  "courseId": "curso-1",
+  "courseNumber": "01",
+  "courseLabel": "Curso 01 · De texto a números",
+  "sourceHref": "/genai/#curso-1",
+  "kicker": "DIAPOSITIVAS NARRADAS · CURSO 01 · ARQUITECTURAS Y DATOS",
+  "title": "Cómo lee una máquina: arquitecturas y preparación de datos",
+  "summary": "Diapositivas narradas generadas desde los apuntes del Curso 1 en /genai/: cinco familias generativas, inferencia frente a entrenamiento, subwords, vocabulario e IDs, lotes con padding y la trampa de <pad> en PyTorch.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como experimento de IA basado en mis apuntes reales de /genai/#curso-1; no es mi voz personal.",
+  "voice": {
+    "provider": "ElevenLabs",
+    "modelId": "eleven_multilingual_v2",
+    "voiceId": "yv3vt90rgveHul7WsJb3",
+    "voiceLabel": "Ricky · Español (ElevenLabs)"
+  },
+  "audio": "/media/ia/genai-curso-1-explainer.mp3",
+  "audioBitrateKbps": 40,
+  "audioBytes": 560422,
+  "durationSeconds": 112.01,
+  "scriptPrompt": "A partir de los apuntes verificados de /genai/#curso-1, redacta un guion educativo de ~90 s en 5 viñetas y 10 cues separando notación técnica visible y lectura fonética en español.",
+  "marcReview": [
+    "Contraste 1:1 con /genai/#curso-1: 5 familias generativas, inferencia sin memoria propia, subwords, ID como taquilla y PAD_IDX = vocab[\"<pad>\"].",
+    "Ajuste fonético para FLAN-T5, collate_fn, pad_sequence, torchtext, <unk> y <pad>."
+  ],
+  "scenes": [
+    {
+      "id": "familias-ia",
+      "index": "01",
+      "label": "5 familias",
+      "kicker": "VIÑETA 01 · PANORAMA E INFERENCIA",
+      "title": "Cinco familias generativas e inferencia con pesos congelados",
+      "badge": "INFERENCIA ≠ ENTRENO",
+      "start": 0,
+      "end": 25.32
+    },
+    {
+      "id": "subwords",
+      "index": "02",
+      "label": "Subwords",
+      "kicker": "VIÑETA 02 · TOKENIZACIÓN",
+      "title": "Por qué los subwords son el punto dulce",
+      "badge": "PALABRA · SUBWORD · CHAR",
+      "start": 25.98,
+      "end": 46.08
+    },
+    {
+      "id": "vocab-ids",
+      "index": "03",
+      "label": "Vocabulario e IDs",
+      "kicker": "VIÑETA 03 · TABLA DE TAQUILLAS",
+      "title": "Un ID localiza el embedding, no ordena ni valora palabras",
+      "badge": "TOKEN → ID → EMBEDDING",
+      "start": 46.57,
+      "end": 68.36
+    },
+    {
+      "id": "lotes-padding",
+      "index": "04",
+      "label": "Lotes y padding",
+      "kicker": "VIÑETA 04 · EMPAQUETADO EN PYTORCH",
+      "title": "De frases variables a tensores rectangulares [B, S]",
+      "badge": "DATASET · DATALOADER · COLLATE",
+      "start": 69.02,
+      "end": 90.47
+    },
+    {
+      "id": "trampa-pad",
+      "index": "05",
+      "label": "Trampa <pad>",
+      "kicker": "VIÑETA 05 · ERROR SILENCIOSO",
+      "title": "Nunca asumas <pad> == 0 y exclúyelo en todo el pipeline",
+      "badge": "PAD_IDX = vocab[\"<pad>\"]",
+      "start": 91.03,
+      "end": 112.01
+    }
+  ],
+  "cues": [
+    {
+      "id": "c01",
+      "sceneId": "familias-ia",
+      "focus": "texto-num",
+      "tag": "CINCO FAMILIAS",
+      "display": "Una red neuronal no sabe qué es «perro»: solo multiplica números. Este curso mapea las cinco familias generativas: RNN, Transformer, GAN, VAE y Difusión.",
+      "start": 0,
+      "end": 13.71
+    },
+    {
+      "id": "c02",
+      "sceneId": "familias-ia",
+      "focus": "inferencia",
+      "tag": "INFERENCIA ≠ ENTRENO",
+      "display": "Pedir una respuesta a un modelo como FLAN-T5 es solo inferencia con pesos congelados: no aprende en el chat ni recuerda nada si no reenvías el historial.",
+      "start": 14.28,
+      "end": 25.32
+    },
+    {
+      "id": "c03",
+      "sceneId": "subwords",
+      "focus": "extremos",
+      "tag": "DOS EXTREMOS",
+      "display": "Al trocear texto, hacerlo por palabras dispara el vocabulario con cada variante, y hacerlo por caracteres alarga demasiado las frases.",
+      "start": 25.98,
+      "end": 35.87
+    },
+    {
+      "id": "c04",
+      "sceneId": "subwords",
+      "focus": "punto-dulce",
+      "tag": "SUBWORDS",
+      "display": "Los subwords son el punto dulce: descomponen palabras raras en piezas frecuentes reutilizables, manteniendo un vocabulario compacto.",
+      "start": 36.44,
+      "end": 46.08
+    },
+    {
+      "id": "c05",
+      "sceneId": "vocab-ids",
+      "focus": "dorsal",
+      "tag": "ID = TAQUILLA",
+      "display": "El vocabulario asigna un ID entero a cada token. Es solo un dorsal para localizar su embedding: el ID 300 no vale el triple que el 100.",
+      "start": 46.57,
+      "end": 57.68
+    },
+    {
+      "id": "c06",
+      "sceneId": "vocab-ids",
+      "focus": "emparejar",
+      "tag": "INSEPARABLES",
+      "display": "Tokenizador y modelo son inseparables: pasar IDs de otro vocabulario corre sin errores, pero hace que el modelo lea palabras equivocadas.",
+      "start": 58.34,
+      "end": 68.36
+    },
+    {
+      "id": "c07",
+      "sceneId": "lotes-padding",
+      "focus": "dataloader",
+      "tag": "PIPELINE PYTORCH",
+      "display": "En PyTorch, Dataset expone ejemplos, DataLoader agrupa lotes barajando frases —nunca sus palabras— y collate_fn aplica pad_sequence.",
+      "start": 69.02,
+      "end": 79.98
+    },
+    {
+      "id": "c08",
+      "sceneId": "lotes-padding",
+      "focus": "rectangulo",
+      "tag": "TENSOR [B, S]",
+      "display": "Así frases de distinta longitud se igualan con <pad> hasta la más larga del lote, formando tensores rectangulares listos para GPU.",
+      "start": 80.55,
+      "end": 90.47
+    },
+    {
+      "id": "c09",
+      "sceneId": "trampa-pad",
+      "focus": "pad-idx",
+      "tag": "NUNCA ASUMAS 0",
+      "display": "Nunca asumas que <pad> vale 0: en librerías como torchtext, 0 es <unk> y <pad> es 1. Léelo siempre con vocab[\"<pad>\"].",
+      "start": 91.03,
+      "end": 101.53
+    },
+    {
+      "id": "c10",
+      "sceneId": "trampa-pad",
+      "focus": "doble-filtro",
+      "tag": "EXCLUIR RELLENO",
+      "display": "Propaga ese PAD_IDX a la máscara de atención, a ignore_index de la pérdida y al mean pooling final para no diluir la representación.",
+      "start": 102.02,
+      "end": 112.01
+    }
+  ]
+}

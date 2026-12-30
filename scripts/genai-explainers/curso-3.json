@@ -1,0 +1,158 @@
+{
+  "id": "curso-3",
+  "expCode": "EXP-02",
+  "courseId": "curso-3",
+  "courseNumber": "03",
+  "courseLabel": "Curso 03 · Transformers y familias",
+  "sourceHref": "/genai/#curso-3",
+  "kicker": "EXP-02 · APUNTES /GENAI/ → GUION IA + VOZ ELEVENLABS + ANIMACIÓN SVG",
+  "title": "Convertir apuntes técnicos de /genai/ en píldora narrada y animada",
+  "summary": "Experimento reproducible a partir de mis apuntes del Curso 3 en /genai/: genero con IA un guion estructurado que separa notación técnica de texto fonético para TTS, sintetizo la locución en español con timestamps por carácter mediante ElevenLabs y sincronizo un escenario vectorial HTML/SVG con transcripción clicable.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como experimento de IA basado en mis apuntes reales de /genai/#curso-3; no es mi voz personal.",
+  "voice": {
+    "provider": "ElevenLabs",
+    "modelId": "eleven_multilingual_v2",
+    "voiceId": "yv3vt90rgveHul7WsJb3",
+    "voiceLabel": "Ricky · Español (ElevenLabs)",
+    "languageCode": "es",
+    "voiceSettings": {
+      "stability": 0.52,
+      "similarity_boost": 0.78,
+      "style": 0.12,
+      "speed": 1.04,
+      "use_speaker_boost": true
+    }
+  },
+  "audioPath": "/media/ia/genai-curso-3-explainer.mp3",
+  "audioBitrateKbps": 48,
+  "scriptPrompt": "A partir de los apuntes verificados de /genai/#curso-3 (learningCourses.ts + LearningNotes.astro), redacta un guion educativo de ~90 s en español dividido en 5 escenas y 10 cues. Para cada cue devuelve: sceneId, focus visual, display (notación real: Q·Kᵀ/√d_k, O(S²), −∞, batch_first=True, <pad>) y spoken (versión fonética natural para TTS en español, cuidando acentuación técnica). No añadas afirmaciones fuera del temario.",
+  "marcReview": [
+    "Separación entre notación visible y texto fonético TTS tras revisar el audio: ajusté «cu, ka y uve», «encóder/decóder», Q·Kᵀ / √d_k, O(S²), batch_first=True y <pad> con la voz Ricky de ElevenLabs.",
+    "Contraste 1:1 con /genai/#curso-3: ejemplo «La película no es buena» (68 % en «no»), regla MLM 80/10/10 de BERT y doble máscara de <pad> en PyTorch.",
+    "Audio mono CBR 48 kbps con carga diferida (preload=\"none\") + escenario vectorial SVG en lugar de vídeo para mantener nitidez en 320 px y respetar G3."
+  ],
+  "scenes": [
+    {
+      "id": "paralelo",
+      "index": "01",
+      "label": "Paralelo + Posición",
+      "kicker": "ESCENA 01 · DE SECUENCIAL A PARALELO",
+      "title": "Romper el cuello de botella RNN con Positional Encoding",
+      "badge": "TENSOR [B=1, S=5, D]"
+    },
+    {
+      "id": "atencion",
+      "index": "02",
+      "label": "Atención Q·K·V",
+      "kicker": "ESCENA 02 · SCALED DOT-PRODUCT ATTENTION",
+      "title": "«buena» atiende un 68 % a «no» y escala por √d_k",
+      "badge": "softmax(Q·Kᵀ / √d_k) · V"
+    },
+    {
+      "id": "mascaras",
+      "index": "03",
+      "label": "Máscaras",
+      "kicker": "ESCENA 03 · REGLAS DE VISIBILIDAD",
+      "title": "Misma fórmula: −∞ en el futuro vs visión bidireccional",
+      "badge": "CAUSAL vs MLM 80/10/10"
+    },
+    {
+      "id": "familias",
+      "index": "04",
+      "label": "Tres familias",
+      "kicker": "ESCENA 04 · BLOQUES APILABLES",
+      "title": "GPT, BERT y Encoder-Decoder con los mismos bloques",
+      "badge": "x + f(x) · LayerNorm"
+    },
+    {
+      "id": "decoding",
+      "index": "05",
+      "label": "Decoding y PyTorch",
+      "kicker": "ESCENA 05 · INFERENCIA Y ERRORES SILENCIOSOS",
+      "title": "Muestrear sin tocar pesos y blindar batch_first + <pad>",
+      "badge": "TEMP · TOP-P · PYTORCH"
+    }
+  ],
+  "cues": [
+    {
+      "id": "c01",
+      "sceneId": "paralelo",
+      "focus": "rnn",
+      "tag": "CUELLO DE BOTELLA",
+      "display": "Las RNN leían palabra a palabra comprimiendo toda la frase en un solo vector; en textos largos olvidaban el principio.",
+      "spoken": "Las redes recurrentes leían palabra a palabra comprimiendo toda la frase en un solo vector; en textos largos olvidaban el principio."
+    },
+    {
+      "id": "c02",
+      "sceneId": "paralelo",
+      "focus": "position",
+      "tag": "POSITIONAL ENCODING",
+      "display": "El Transformer lee todos los tokens en paralelo y suma Positional Encoding al embedding para distinguir «perro persigue gato» de «gato persigue perro».",
+      "spoken": "El Transformer lee todos los tokens en paralelo y suma codificación posicional al embedding, para distinguir perro persigue gato de gato persigue perro."
+    },
+    {
+      "id": "c03",
+      "sceneId": "atencion",
+      "focus": "qkv",
+      "tag": "QUERY · KEY · VALUE",
+      "display": "Con la atención Q·K·V, Query busca, Key etiqueta y Value aporta contenido: en «La película no es buena», «buena» concentra un 68 % en «no» e invierte su sentido.",
+      "spoken": "Con la atención cu, ka y uve, Query busca, Key etiqueta y Value aporta contenido: en la película no es buena, buena concentra un sesenta y ocho por ciento en no e invierte su sentido."
+    },
+    {
+      "id": "c04",
+      "sceneId": "atencion",
+      "focus": "scale",
+      "tag": "ESCALA √d_k · O(S²)",
+      "display": "Dividir Q·Kᵀ entre √d_k antes del softmax evita saturar gradientes; la contrapartida es un coste cuadrático O(S²).",
+      "spoken": "Dividir cu por ka traspuesta entre la raíz de d sub ka antes del softmax evita saturar gradientes; la contrapartida es un coste cuadrático O de S al cuadrado."
+    },
+    {
+      "id": "c05",
+      "sceneId": "mascaras",
+      "focus": "causal",
+      "tag": "MÁSCARA CAUSAL",
+      "display": "Una sola máscara define la personalidad del modelo: con −∞ en el futuro, el decoder solo ve el pasado y genera texto.",
+      "spoken": "Una sola máscara define la personalidad del modelo: con menos infinito en el futuro, el decóder solo ve el pasado y genera texto."
+    },
+    {
+      "id": "c06",
+      "sceneId": "mascaras",
+      "focus": "bidirectional",
+      "tag": "BIDIRECCIONAL · MLM",
+      "display": "Sin esa barrera, el encoder lee en ambos sentidos: así entrena BERT con MLM (15 % enmascarado: 80 % [MASK], 10 % azar, 10 % igual).",
+      "spoken": "Sin esa barrera, el encóder lee en ambos sentidos: así entrena BERT con MLM, ocultando un quince por ciento de tokens: ochenta por ciento máscara, diez al azar y diez igual."
+    },
+    {
+      "id": "c07",
+      "sceneId": "familias",
+      "focus": "blocks",
+      "tag": "BLOQUE [B, S, D]",
+      "display": "Multi-Head Attention, Feed-Forward, conexiones residuales x + f(x) y LayerNorm mantienen la forma [B, S, D] para apilar capas.",
+      "spoken": "Atención multicabeza, Feed Forward, conexiones residuales x más f de x y LayerNorm mantienen la forma B, S, D para apilar capas."
+    },
+    {
+      "id": "c08",
+      "sceneId": "familias",
+      "focus": "families",
+      "tag": "TRES FAMILIAS",
+      "display": "Así nacen tres familias: Decoder-only (GPT) para generar, Encoder-only (BERT) para clasificar y Encoder-Decoder (T5/BART) con Cross-Attention.",
+      "spoken": "Así nacen tres familias: solo decóder como GPT para generar, solo encóder como BERT para clasificar, y encóder decóder como T cinco o BART con atención cruzada."
+    },
+    {
+      "id": "c09",
+      "sceneId": "decoding",
+      "focus": "decoding",
+      "tag": "DECODING",
+      "display": "Sin tocar los pesos, el decoding equilibra precisión y variedad mediante Greedy, Beam Search, Temperatura, Top-k y Top-p.",
+      "spoken": "Sin tocar los pesos, el decoding equilibra precisión y variedad mediante Greedy, Beam Search, temperatura, Top k y Top p."
+    },
+    {
+      "id": "c10",
+      "sceneId": "decoding",
+      "focus": "pytorch",
+      "tag": "CHECK PYTORCH",
+      "display": "En PyTorch, dos reglas evitan fallos silenciosos: fijar batch_first=True y enmascarar <pad> tanto en la atención como en el pooling final.",
+      "spoken": "En PyTorch, dos reglas evitan fallos silenciosos: fijar batch first igual a True y enmascarar el token pad tanto en la atención como en el pooling final."
+    }
+  ]
+}

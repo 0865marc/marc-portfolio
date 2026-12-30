@@ -1,0 +1,49 @@
+schema_version: 1
+task_id: "20261230-ia-experimentos-genai-audio"
+review_status: approved
+summary: "Rename /ia/#factory to /ia/#experimentos, replace legacy LearningLab and static walkthroughs on Courses 1-4 in /genai/ with narrated HTML/SVG slide decks (ElevenLabs Ricky voice), add a 4-chapter Canvas 2.5D VP9 + optional ElevenLabs Opus motion demo for EXP-02 in /ia/#experimentos, and record Marc-approved P3 refinement and G3 8 MiB media cap."
+knowledge_delta:
+  added_nodes:
+    - path: "scripts/generate-genai-audio-explainer.mjs"
+      fact: "Offline reproducible generator converting scripts/genai-explainers/curso-{1,2,3,4}.json into mono CBR MP3 via ElevenLabs /with-timestamps and typed src/data/genaiAudioExplainers.ts."
+      evidence: "scripts/generate-genai-audio-explainer.mjs; scripts/genai-explainers/"
+    - path: "src/components/GenaiAudioStage.astro"
+      fact: "Compact narrated 5-slide HTML/SVG player with live subtitle strip, preload=none ElevenLabs audio, speed control, hashchange auto-pause and no-JS native audio fallback rendered across Courses 1-4 in /genai/."
+      evidence: "src/components/GenaiAudioStage.astro; src/pages/genai/index.astro; src/scripts/enhancements.ts"
+    - path: "scripts/generate-genai-pipeline-motion.mjs"
+      fact: "Deterministic Canvas 2.5D VP9 + ElevenLabs Opus generator driven by scripts/genai-pipeline-voice.json producing public/media/ia/genai-pipeline-demo.webm (40.56 s, generic 3-step pipeline -> /genai/ real case) and genai-pipeline-poster.webp for EXP-02 in /ia/#experimentos."
+      evidence: "scripts/generate-genai-pipeline-motion.mjs; scripts/genai-pipeline-voice.json; public/media/ia/genai-pipeline-demo.webm"
+    - path: "src/components/GenaiPipelineCard.astro"
+      fact: "4-chapter click-to-play [data-motion-player][data-motion-manual-play] showcase in /ia/#experimentos (EXP-02) with top title above the video, centered poster Play overlay starting directly with ElevenLabs voice volume enabled, mute toggle, chapter jump controls, summary/footnote and synced CLI readout pane below, plus links to Courses 1-4."
+      evidence: "src/components/GenaiPipelineCard.astro; src/pages/ia.astro; src/scripts/enhancements.ts"
+    - path: "src/data/genaiAudioExplainers.ts"
+      symbol: "genaiAudioExplainers"
+      fact: "Typed cue and scene timestamp catalog for Courses 1-4 feeding /genai/ narrated slides and /ia/#experimentos EXP-02 metadata."
+      evidence: "src/data/genaiAudioExplainers.ts; tests/unit/profile.test.ts"
+  changed_nodes:
+    - path: "PRINCIPLES.md"
+      symbol: "P3"
+      fact: "Refined with Marc's approval to allow declared ElevenLabs synthetic narration in /genai/ study-support slide explainers grounded in his notes, with pipeline and editorial review documented in /ia/#experimentos."
+      evidence: "PRINCIPLES.md:17-21,46"
+    - path: "GOALS.md"
+      symbol: "G3"
+      fact: "Expanded combined first-party media ceiling from 5 MiB to 8 MiB with Marc's approval; refreshed baseline to 13,626 / 22,169 / 37,019 / 737,973 / 8,334,971 bytes."
+      evidence: "GOALS.md:28-55; scripts/measure-route-assets.mjs:69"
+    - path: "src/pages/ia.astro"
+      fact: "Section 03 anchor renamed from #factory to #experimentos and hosts only EXP-01 (Blender MCP) and EXP-02 (GenAI Canvas 2.5D click-to-play narrated showcase) after retiring the lower experiment cards and Software Factory note, both displaying a single meta bar and title above the video frame and summary below."
+      evidence: "src/pages/ia.astro:73,130-160; src/components/BlenderMcpStage.astro; src/components/GenaiPipelineCard.astro"
+  deprecated_nodes:
+    - path: "src/components/LearningLab.astro"
+      fact: "Legacy interactive LearningLab widgets, src/lib/learningLabs.ts and tests/unit/learningLabs.test.ts were removed per Marc's direction so narrated slide decks lead /genai/."
+      evidence: "src/pages/genai/index.astro; src/scripts/learningLabs.ts; tests/static-output.test.ts"
+    - path: "src/components/GenaiWalkthrough.astro"
+      symbol: "transformer-flow, peft-lora-qlora"
+      fact: "Course 3 and Course 4 static interactive walkthroughs in /genai/ were replaced by narrated GenaiAudioStage slide decks."
+      evidence: "src/data/learningCourses.ts; src/pages/genai/index.astro"
+  adr_needed: false
+  adr_reason: ""
+  design_changed: false
+  design_notes: "Reuses Datasheet Industrial dark card, signal orange, monospace metadata, 44 px control targets, reduced-motion pauses and no-JS fallback patterns."
+  stale_knowledge: []
+reviewed_by: "Marc (project-owner explicit approval on P3, G3 8 MiB cap, #experimentos rename, ElevenLabs Ricky voice, /genai/ vs /ia/ split, C1/C2/C4 replication, LearningLab removal, and Style B Canvas 2.5D video with optional ElevenLabs voiceover)"
+reviewed_at: "2026-12-30"

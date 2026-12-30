@@ -2,7 +2,7 @@ export const specializationUrl = 'https://www.coursera.org/specializations/gener
 export const GENAI_ROUTE = '/genai/' as const
 
 export type CourseWalkthrough = {
-  id: 'transformer-flow' | 'peft-lora-qlora' | 'alignment-sft-rm'
+  id: 'alignment-sft-rm'
   title: string
   summary: string
   steps: ReadonlyArray<{ id: string; label: string }>
@@ -119,17 +119,6 @@ export const learningCourses: readonly LearningCourse[] = [
       ['Tres familias con los mismos bloques', 'Decoder-only (GPT) tapa el futuro para generar; Encoder-only (BERT) mira en ambos sentidos para entender y clasificar; Encoder-Decoder (T5/BART) conecta fuente y salida con Cross-Attention.'],
       ['Decoding: sin tocar los pesos', 'Greedy, Beam Search, Temperatura, Top-k y Top-p (Nucleus) controlan equilibrio entre precisión y creatividad leyendo las mismas probabilidades del modelo.'],
     ],
-    walkthrough: {
-      id: 'transformer-flow',
-      title: 'Recorrido visual: de texto a atención Q·K·V y las tres familias',
-      summary: 'Explicación paso a paso del flujo dentro de un Transformer: tokenización con posición, atención Q·K·V conectando «no» con «buena», máscaras causal frente a bidireccional y las tres familias GPT, BERT y Encoder-Decoder.',
-      steps: [
-        { id: 'tensores', label: '01 · Texto a tensores' },
-        { id: 'atencion', label: '02 · Atención Q·K·V' },
-        { id: 'mascaras', label: '03 · Máscaras' },
-        { id: 'familias', label: '04 · Tres familias' },
-      ],
-    },
     quiz: [
       ['¿Por qué dividimos Q·Kᵀ por √d_k antes del softmax?', 'Al aumentar la dimensión d_k, los productos escalares toman valores muy grandes que saturan softmax hacia 1 y 0, haciendo desaparecer los gradientes durante el entrenamiento.'],
       ['¿Por qué BERT usa la regla 80% [MASK], 10% palabra aleatoria y 10% intacta en MLM?', 'Porque [MASK] nunca aparece en inferencia real. Mantener un 20% sin [MASK] obliga al encoder a generar buenas representaciones para cualquier palabra visible y a verificar siempre el contexto.'],
@@ -155,17 +144,6 @@ export const learningCourses: readonly LearningCourse[] = [
       ['LoRA: dos matrices flacas (A · B)', 'Congela W y entrena ΔW ≈ A·B con rango r (p. ej. 12.800 → 456 pesos en una capa 100×128, 28× menos). B empieza en 0 para arrancar igual que la base y al terminar se fusiona con 0 latencia extra.'],
       ['QLoRA: 4-bit en memoria, 16-bit en cálculo', 'Guarda la base congelada en NF4 4-bit con doble cuantización y optimizadores paginados (~4× menos VRAM: 7B pasa de 14 GB a 3,5 GB), pero descuantiza a bfloat16 al operar y entrena LoRA en 16 bits.'],
     ],
-    walkthrough: {
-      id: 'peft-lora-qlora',
-      title: 'Recorrido visual: del muro de VRAM a LoRA y QLoRA',
-      summary: 'Explicación paso a paso de PEFT: memoria VRAM en Full Fine-Tuning frente a LoRA, descomposición A·B con rango r=2 e inicialización B=0, compresión NF4 4-bit en QLoRA con cómputo bfloat16 y guía de decisión.',
-      steps: [
-        { id: 'vram', label: '01 · Muro de VRAM' },
-        { id: 'lora', label: '02 · LoRA (A·B)' },
-        { id: 'qlora', label: '03 · QLoRA NF4' },
-        { id: 'decision', label: '04 · Guía decisión' },
-      ],
-    },
     quiz: [
       ['¿Por qué en LoRA se inicializa A con ruido aleatorio y B llena de ceros (y no ambas a cero)?', 'B=0 asegura que A·B=0 en el paso 0, arrancando sin estropear el modelo preentrenado. Si ambas fueran cero, los gradientes quedarían muertos por simetría y no aprenderían nada.'],
       ['¿QLoRA entrena y calcula los gradientes en 4 bits?', 'No: solo almacena la base congelada en NF4 4-bit para ahorrar ~4× VRAM. Al calcular descuantiza al vuelo a bfloat16 y las matrices LoRA y sus gradientes viven en 16 bits.'],

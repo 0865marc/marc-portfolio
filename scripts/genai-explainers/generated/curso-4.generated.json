@@ -1,0 +1,170 @@
+{
+  "id": "curso-4",
+  "expCode": "EXP-02",
+  "courseId": "curso-4",
+  "courseNumber": "04",
+  "courseLabel": "Curso 04 · Fine-Tuning, LoRA y QLoRA",
+  "sourceHref": "/genai/#curso-4",
+  "kicker": "DIAPOSITIVAS NARRADAS · CURSO 04 · PEFT, LORA Y QLORA",
+  "title": "Fine-Tuning inteligente: PyTorch, Hugging Face, PEFT, LoRA y QLoRA",
+  "summary": "Diapositivas narradas generadas desde los apuntes del Curso 4 en /genai/: el muro de VRAM en Full Fine-Tuning, Adapters y Soft Prompts, descomposición de bajo rango LoRA (A·B), cuantización NF4 en QLoRA y guía de decisión.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como experimento de IA basado en mis apuntes reales de /genai/#curso-4; no es mi voz personal.",
+  "voice": {
+    "provider": "ElevenLabs",
+    "modelId": "eleven_multilingual_v2",
+    "voiceId": "yv3vt90rgveHul7WsJb3",
+    "voiceLabel": "Ricky · Español (ElevenLabs)"
+  },
+  "audio": "/media/ia/genai-curso-4-explainer.mp3",
+  "audioBitrateKbps": 40,
+  "audioBytes": 658512,
+  "durationSeconds": 131.61,
+  "scriptPrompt": "A partir de los apuntes verificados de /genai/#curso-4, redacta un guion educativo de ~90 s en 5 viñetas y 10 cues separando notación técnica visible y lectura fonética en español.",
+  "marcReview": [
+    "Contraste 1:1 con /genai/#curso-4: 56 GB vs 15 GB vs 4,5 GB VRAM, capa 100×128 de 12.800 a 456 pesos (r=2, B=0), NF4 14 GB → 3,5 GB con cómputo bfloat16 y checks from_pretrained / requires_grad / modules_to_save."
+  ],
+  "scenes": [
+    {
+      "id": "muro-vram",
+      "index": "01",
+      "label": "Muro de VRAM",
+      "kicker": "VIÑETA 01 · POR QUÉ EXISTE PEFT",
+      "title": "Full Fine-Tuning multiplica la memoria GPU",
+      "badge": "56 GB → 15 GB → 4,5 GB",
+      "start": 0,
+      "end": 27.01
+    },
+    {
+      "id": "adapters-prompts",
+      "index": "02",
+      "label": "Adapters y Prompts",
+      "kicker": "VIÑETA 02 · FAMILIA PEFT",
+      "title": "Adapters residuales y las tres variantes de Soft Prompts",
+      "badge": "PROMPT · PREFIX · P-TUNING",
+      "start": 27.31,
+      "end": 52.93
+    },
+    {
+      "id": "lora-ab",
+      "index": "03",
+      "label": "LoRA (A·B)",
+      "kicker": "VIÑETA 03 · LOW-RANK ADAPTATION",
+      "title": "Aproximar ΔW con dos matrices flacas y 0 latencia extra",
+      "badge": "12.800 → 456 PESOS (28×)",
+      "start": 53.35,
+      "end": 81.13
+    },
+    {
+      "id": "qlora-nf4",
+      "index": "04",
+      "label": "QLoRA NF4",
+      "kicker": "VIÑETA 04 · 4-BIT EN MEMORIA, 16-BIT EN CÁLCULO",
+      "title": "Un modelo de 7B baja de 14 GB a 3,5 GB en NF4",
+      "badge": "NF4 + BFLOAT16 (4× MENOS)",
+      "start": 81.68,
+      "end": 106.77
+    },
+    {
+      "id": "decision-trampas",
+      "index": "05",
+      "label": "Decisión y checks",
+      "kicker": "VIÑETA 05 · GUÍA PRÁCTICA EN PRODUCCIÓN",
+      "title": "Qué técnica elegir y tres checks contra fallos silenciosos",
+      "badge": "FROM_PRETRAINED · MODULES_TO_SAVE",
+      "start": 106.97,
+      "end": 131.61
+    }
+  ],
+  "cues": [
+    {
+      "id": "c01",
+      "sceneId": "muro-vram",
+      "focus": "full-ft",
+      "tag": "MURO DE VRAM",
+      "display": "Con PyTorch como motor y Hugging Face encima, un Full Fine-Tuning de un modelo 7B exige ~56 GB de VRAM entre pesos, gradientes y AdamW.",
+      "start": 0,
+      "end": 14.47
+    },
+    {
+      "id": "c02",
+      "sceneId": "muro-vram",
+      "focus": "peft",
+      "tag": "CONGELAR BASE (PEFT)",
+      "display": "PEFT congela la base preentrenada con requires_grad=False y adapta menos del 1 % de parámetros, ahorrando memoria y reduciendo el olvido catastrófico.",
+      "start": 15.04,
+      "end": 27.01
+    },
+    {
+      "id": "c03",
+      "sceneId": "adapters-prompts",
+      "focus": "adapters",
+      "tag": "ADAPTERS",
+      "display": "Los Adapters insertan mini-redes de cuello de botella con residual dentro del bloque; son ligeros, aunque añaden una pequeña latencia secuencial.",
+      "start": 27.31,
+      "end": 38.75
+    },
+    {
+      "id": "c04",
+      "sceneId": "adapters-prompts",
+      "focus": "soft-prompts",
+      "tag": "SOFT PROMPTS",
+      "display": "Los Soft Prompts ajustan vectores virtuales por gradiente: Prompt Tuning solo en la entrada, Prefix Tuning en K y V de todas las capas y P-Tuning con red auxiliar.",
+      "start": 39.32,
+      "end": 52.93
+    },
+    {
+      "id": "c05",
+      "sceneId": "lora-ab",
+      "focus": "decomp",
+      "tag": "LORA: ΔW ≈ A·B",
+      "display": "LoRA congela W y entrena dos matrices flacas A·B de rango r: una capa 100×128 pasa de 12.800 pesos a solo 456 con rango r = 2.",
+      "start": 53.35,
+      "end": 69.94
+    },
+    {
+      "id": "c06",
+      "sceneId": "lora-ab",
+      "focus": "fusion",
+      "tag": "B = 0 Y FUSIÓN",
+      "display": "A inicia con ruido y B en ceros para arrancar igual que la base sin matar gradientes; al terminar se fusiona en W + α·AB con 0 latencia extra.",
+      "start": 70.51,
+      "end": 81.13
+    },
+    {
+      "id": "c07",
+      "sceneId": "qlora-nf4",
+      "focus": "nf4",
+      "tag": "QLORA NF4 (4× MENOS)",
+      "display": "QLoRA guarda la base congelada en NF4 de 4 bits con doble cuantización y optimizadores paginados: un 7B baja de 14 GB a solo 3,5 GB.",
+      "start": 81.68,
+      "end": 95.27
+    },
+    {
+      "id": "c08",
+      "sceneId": "qlora-nf4",
+      "focus": "bf16",
+      "tag": "CÓMPUTO BFLOAT16",
+      "display": "Pero no entrena en 4 bits: al operar descuantiza al vuelo a bfloat16 y mantiene las matrices LoRA y sus gradientes en 16 bits.",
+      "start": 95.82,
+      "end": 106.77
+    },
+    {
+      "id": "c09",
+      "sceneId": "decision-trampas",
+      "focus": "guia",
+      "tag": "GUÍA DE DECISIÓN",
+      "display": "En práctica: cabeza congelada para baseline rápido, LoRA (r = 8–16) con GPU holgada, QLoRA si falta VRAM y Multi-LoRA para varios clientes.",
+      "start": 106.97,
+      "end": 119.13
+    },
+    {
+      "id": "c10",
+      "sceneId": "decision-trampas",
+      "focus": "checks-hf",
+      "tag": "3 CHECKS HUGGING FACE",
+      "display": "Tres checks clave: carga siempre con from_pretrained —nunca from_config—, audita requires_grad=True y guarda la nueva cabeza con modules_to_save.",
+      "start": 119.43,
+      "end": 131.61
+    }
+  ]
+}

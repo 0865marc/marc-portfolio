@@ -1,0 +1,201 @@
+---
+import type { PipelineShowcaseStep } from '../data/aiPractice'
+import type { GenaiAudioExplainer } from '../data/genaiAudioExplainers'
+
+interface Props {
+  title: string
+  summary: string
+  footnote: string
+  video: string
+  poster: string
+  durationSeconds: number
+  videoSummary: string
+  steps: readonly PipelineShowcaseStep[]
+  explainers: readonly GenaiAudioExplainer[]
+}
+
+const {
+  title,
+  summary,
+  footnote,
+  video,
+  poster,
+  durationSeconds,
+  videoSummary,
+  steps,
+  explainers,
+} = Astro.props
+
+const playerId = 'ia-genai-pipeline-player'
+const chapters = steps.map(step => ({
+  time: step.time,
+  label: `${step.index} · ${step.label}`,
+}))
+const chaptersJson = JSON.stringify(chapters)
+const totalSlides = explainers.reduce((sum, item) => sum + item.scenes.length, 0)
+---
+
+<article
+  class="bmcp-card is-paused mt-6"
+  id={playerId}
+  data-genai-pipeline-card
+  data-motion-player
+  data-motion-manual-play
+  data-motion-chapters={chaptersJson}
+>
+  <div class="bmcp-headbar">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="bmcp-live-pill">
+        <span class="gax-live-dot" aria-hidden="true"></span>
+        EXP-02 · PIPELINE TRANSCRIPT + ELEVENLABS + SVG
+      </span>
+      <span class="bmcp-head-meta">1280×720 · PULSA PLAY PARA VER CON VOZ · {explainers.length} CURSOS ({totalSlides} VIÑETAS)</span>
+    </div>
+    <span class="bmcp-speed-pill">DEMO CON VOZ (ELEVENLABS)</span>
+  </div>
+
+  <div class="bmcp-intro">
+    <h3 class="text-2xl sm:text-[1.65rem] font-medium leading-tight text-[#f3f2ee]">{title}</h3>
+  </div>
+
+  <div class="motion-video-frame">
+    <video
+      class="motion-video"
+      poster={poster}
+      width="1280"
+      height="720"
+      playsinline
+      preload="none"
+      aria-label={videoSummary}
+    >
+      <source src={video} type="video/webm" />
+    </video>
+
+    <button
+      type="button"
+      class="motion-poster-play js-only"
+      data-motion-poster-play={playerId}
+      aria-label="Reproducir demostración con voz sintética de ElevenLabs"
+    >
+      <span class="motion-poster-play-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 14 14" fill="currentColor">
+          <path d="M3.4 1.9L12 7L3.4 12.1V1.9Z" />
+        </svg>
+      </span>
+      <span class="motion-poster-play-label">Reproducir con voz · 0:{String(durationSeconds).padStart(2, '0')}</span>
+    </button>
+  </div>
+
+  <div class="motion-controls motion-controls--showcase js-only">
+    <button
+      type="button"
+      class="motion-play-btn"
+      data-motion-toggle={playerId}
+      aria-pressed="true"
+      aria-label="Reproducir demostración del pipeline con voz sintética"
+      data-label-pause="Pausar demostración del pipeline con voz sintética"
+      data-label-play="Reproducir demostración del pipeline con voz sintética"
+    >
+      <span data-icon-pause hidden aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
+          <rect x="2.2" y="1.8" width="3.2" height="10.4" rx="0.9" />
+          <rect x="8.6" y="1.8" width="3.2" height="10.4" rx="0.9" />
+        </svg>
+      </span>
+      <span data-icon-play aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
+          <path d="M3.4 1.9L12 7L3.4 12.1V1.9Z" />
+        </svg>
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="motion-mute-btn"
+      data-motion-mute={playerId}
+      aria-pressed="true"
+      aria-label="Silenciar voz sintética de ElevenLabs"
+      data-label-unmute="Activar voz sintética de ElevenLabs"
+      data-label-mute="Silenciar voz sintética de ElevenLabs"
+    >
+      <span data-icon-muted hidden aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+      </span>
+      <span data-icon-unmuted aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </span>
+      <span data-mute-text>Voz activa</span>
+    </button>
+
+    <button
+      type="button"
+      class="motion-track motion-track--interactive"
+      data-motion-scrub={playerId}
+      aria-label="Mover línea de tiempo de la demostración del pipeline GenAI"
+    >
+      <span class="motion-fill" data-motion-fill></span>
+    </button>
+
+    <div class="motion-meta-group">
+      <span class="motion-chapter-readout" data-motion-chapter>{chapters[0]?.label}</span>
+      <span class="motion-time-readout" data-motion-time>0:00 / 0:{String(durationSeconds).padStart(2, '0')}</span>
+    </div>
+  </div>
+
+  <div class="motion-chapters js-only" role="group" aria-label="Fases del pipeline de diapositivas narradas con ElevenLabs">
+    {steps.map((step, idx) => (
+      <button
+        type="button"
+        class="motion-chapter-btn"
+        data-motion-seek={step.time}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+      >
+        {step.index} · {step.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="bmcp-footer">
+    <div class="min-w-0">
+      <p class="text-sm font-light leading-relaxed text-[#d4d3cb]">{summary}</p>
+      <p class="mt-3 text-xs font-light leading-relaxed text-[#b8b6ad]">{footnote}</p>
+      <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+        {explainers.map(item => (
+          <a class="bmcp-foot-link" href={item.sourceHref}>
+            Curso {item.courseNumber} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="bmcp-terminal" aria-live="polite">
+      {steps.map((step, idx) => (
+        <div
+          class="bmcp-step-pane"
+          data-motion-pane={idx}
+          data-active={idx === 0 ? 'true' : 'false'}
+          aria-hidden={idx !== 0 ? 'true' : undefined}
+          inert={idx !== 0 ? true : undefined}
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bmcp-term-kicker">FASE {step.index} · {step.label.toUpperCase()}</span>
+            <span class="bmcp-term-mode">{step.stageMode}</span>
+          </div>
+          <p class="mt-2 text-sm font-light leading-relaxed text-[#e4e2da]">{step.description}</p>
+          <div class="bmcp-cmd-box mt-3">
+            <code><span class="bmcp-cmd-prompt">$</span> {step.command}</code>
+            <span class="bmcp-cmd-out">✓ {step.output}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</article>
