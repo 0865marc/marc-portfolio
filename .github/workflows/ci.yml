@@ -68,7 +68,8 @@ jobs:
           tags: marc-portfolio:ci
           provenance: false
           cache-from: type=gha,scope=marc-portfolio-image
-          cache-to: type=gha,mode=max,scope=marc-portfolio-image
+          # A PR's merge-ref cache cannot warm main or other pull requests.
+          cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,mode=max,scope=marc-portfolio-image' || '' }}
 
       - name: Smoke-test the production image
         run: npm run test:container -- marc-portfolio:ci
