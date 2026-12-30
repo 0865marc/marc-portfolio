@@ -88,29 +88,29 @@ export const aiPractice = {
   route: IA_ROUTE,
   title: 'Cómo trabajo con IA',
   subtitle:
-    'El código nunca ha sido el moat; el producto sí. Uso T3 Code como backend de agentes —alimentado tanto por mí como de forma autónoma por mi setup de Grok Bot—, ejecuto los harnesses en entornos remotos aislados y mantengo el criterio de producto en el centro.',
+    'Uso la IA de forma práctica en todo el ciclo de producto y desarrollo, desde la especificación y el prototipado hasta código, pruebas y automatización, manteniendo siempre el criterio de producto, la seguridad y la revisión humana en el centro.',
   separationNote:
     'Setup personal y opiniones propias sobre mi forma de construir; no corresponde a la infraestructura ni a la operativa de ninguna de mis experiencias profesionales.',
   heroSpecs: [
     {
-      label: 'Entradas al sistema',
-      value: 'Manual + Grok Bot',
-      detail: 'Sesiones directas y triggers autónomos (PRs, correos, tareas periódicas y feedback)',
+      label: 'Desarrollo asistido',
+      value: 'SDD / ODD · Especificación, código y QA',
+      detail: 'Uso diario en definición de producto, prototipado rápido, implementación, tests, revisión de PRs y automatización.',
     },
     {
-      label: 'Backend / Engine',
-      value: 'T3 Code',
-      detail: 'Orquesta hilos, worktrees, entornos y suscripciones/harnesses desde un plano único',
+      label: 'Harnesses y agentes',
+      value: 'Antigravity · Codex · OpenCode · Claude Code',
+      detail: 'Agentes en IDE/CLI y servidores MCP orquestados con T3 Code sin atarme a un único proveedor.',
     },
     {
-      label: 'Entornos enlazados',
-      value: 'coding-vps · t3os-agents · local-dev',
-      detail: 'Red privada Tailscale, fallback T3 Connect y enlaces Full access hacia t3os-agents',
-    },
-    {
-      label: 'Stack principal',
+      label: 'Modelos en uso',
       value: 'Gemini Neon · Astra 6.3 · Opus 5.6',
-      detail: 'Antigravity principal; Codex, OpenCode (reutilizando suscripción) y Claude Code',
+      detail: 'Selección por tarea: iteración de producto y diseño, revisión técnica crítica y segunda opinión.',
+    },
+    {
+      label: 'Calidad y seguridad',
+      value: 'Entornos aislados y revisión humana',
+      detail: 'Ejecución remota con permisos acotados, guardrails en CI y validación humana en cambios sensibles.',
     },
   ] satisfies HeroSpec[],
   topologyNodes: [
