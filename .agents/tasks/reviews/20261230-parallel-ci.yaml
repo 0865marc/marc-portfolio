@@ -1,0 +1,22 @@
+schema_version: 1
+task_id: "20261230-parallel-ci"
+review_status: pending
+summary: "Keep the required Verify check as the release boundary for parallel jobs."
+knowledge_delta:
+  added_nodes: []
+  changed_nodes:
+    - path: ".github/workflows/ci.yml"
+      symbol: "jobs.verify"
+      fact: "CI / Verify requires successful repository, Chromium, Firefox/WebKit and image smoke jobs before candidate publication."
+      evidence: "ops/ci-candidates.md, Parallel verification"
+  deprecated_nodes: []
+  adr_needed: false
+  adr_reason: ""
+  design_changed: false
+  design_notes: ""
+  stale_knowledge:
+    - path: ".agents/domains/release.md"
+      fact: "Current contract lists an older public host. The site and container smoke test use mteixido.dev."
+      evidence: "astro.config.mjs, site and scripts/verify-container-image.sh, sitemap checks"
+reviewed_by: ""
+reviewed_at: null

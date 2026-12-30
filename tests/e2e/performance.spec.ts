@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test'
+import { onProjects } from './projects'
 
 for (const width of [375, 360, 390]) {
-  test(`@performance hero CTA arrangement stays stable when fonts load at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'chromium-mobile-375')
+  test(`@performance hero CTA arrangement stays stable when fonts load at ${width}px`, onProjects('chromium-mobile-375'), async ({ page }) => {
     await page.setViewportSize({ width, height: 812 })
     const requests = new Set<string>()
     let releaseFonts!: () => void
@@ -70,8 +70,7 @@ for (const width of [375, 360, 390]) {
   })
 }
 
-test('@performance landing keeps a bounded first-party document', async ({ page }, info) => {
-  test.skip(info.project.name !== 'chromium')
+test('@performance landing keeps a bounded first-party document', onProjects('chromium'), async ({ page }) => {
   await page.goto('/', { waitUntil: 'load' })
   const report = await page.evaluate(async () => {
     await document.fonts.ready
@@ -91,8 +90,7 @@ test('@performance landing keeps a bounded first-party document', async ({ page 
   expect(report.transfer).toBeLessThan(750 * 1024)
 })
 
-test('@performance landing layout shift attribution', async ({ page }, info) => {
-  test.skip(!['chromium', 'chromium-mobile-375'].includes(info.project.name))
+test('@performance landing layout shift attribution', onProjects('chromium', 'chromium-mobile-375'), async ({ page }, info) => {
   await page.addInitScript(() => {
     type ShiftSource = { node?: Node; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }
     type ShiftEntry = PerformanceEntry & { value: number; hadRecentInput: boolean; sources: ShiftSource[] }
