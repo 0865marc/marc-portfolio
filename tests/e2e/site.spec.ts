@@ -497,19 +497,41 @@ test('project navigation completes native transitions and respects reduced motio
   }
 })
 
-test('/ia/ exposes interactive topology, task router, 4 real theses and filterable prompts', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
+test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real theses and filterable prompts', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/ia/')
   await expect(page.getByRole('heading', { level: 1, name: 'Cómo trabajo con IA', exact: true })).toBeVisible()
+  await expect(page.locator('#topologia')).toContainText('T3 Code')
+  await expect(page.locator('#topologia')).toContainText('Grok Bot')
+  await expect(page.locator('#topologia')).toContainText('coding-vps')
+  await expect(page.locator('#topologia')).toContainText('t3os-agents')
+  await expect(page.locator('#topologia')).toContainText('local-dev')
+  await expect(page.locator('#topologia')).not.toContainText('hp-victus')
   await expect(page.locator('#tesis .ia-thesis')).toHaveCount(4)
   await expect(page.locator('#tesis')).toContainText('El código nunca ha sido el moat; el producto sí.')
   await expect(page.locator('#factory')).toContainText('my brawlio')
+  await expect(page.locator('#factory')).toContainText('Grok Bot → T3 Code')
   if (info.project.name !== 'chromium-js-off') {
-    const gcpBtn = page.locator('[data-panel-group="topology"] [data-panel-btn="gcp"]')
+    const topoGroup = page.locator('[data-panel-group="topology"]')
+    await expect(topoGroup).toHaveAttribute('data-active-panel', 't3code')
+    const grokBtn = topoGroup.locator('[data-panel-btn="grok-bot"]')
+    await grokBtn.click()
+    await expect(grokBtn).toHaveAttribute('aria-pressed', 'true')
+    await expect(topoGroup).toHaveAttribute('data-active-panel', 'grok-bot')
+    await expect(topoGroup.locator('[data-panel-view="grok-bot"]')).toHaveAttribute('data-active', 'true')
+
+    const gcpBtn = topoGroup.locator('[data-panel-btn="gcp"]')
     await gcpBtn.click()
     await expect(gcpBtn).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('[data-panel-group="topology"] [data-panel-view="gcp"]')).toHaveAttribute('data-active', 'true')
-    await page.locator('[data-panel-group="task-router"] [data-panel-btn="review"]').click()
-    await expect(page.locator('[data-panel-group="task-router"] [data-panel-view="review"]')).toHaveAttribute('data-active', 'true')
+    await expect(topoGroup).toHaveAttribute('data-active-panel', 'gcp')
+    await expect(topoGroup.locator('[data-panel-view="gcp"]')).toHaveAttribute('data-active', 'true')
+
+    const dispatch = page.locator('[data-dispatch-matrix]')
+    await dispatch.locator('[data-dispatch-env="t3os"]').click()
+    await dispatch.locator('[data-dispatch-harness="opencode"]').click()
+    await expect(dispatch.locator('[data-dispatch-env-out]')).toContainText('t3os-agents')
+    await expect(dispatch.locator('[data-dispatch-harness-out]')).toContainText('OpenCode · Astra 6.3')
+    await expect(topoGroup).toHaveAttribute('data-active-panel', 't3os')
+
     await page.locator('[data-prompt-filter="calidad"]').click()
     await expect(page.locator('[data-prompt-item]:visible')).toHaveCount(1)
   }

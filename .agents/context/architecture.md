@@ -5,7 +5,7 @@
 Astro pages under [`src/pages/`](../../src/pages/) emit directory-format static documents for:
 
 - `/` — main portfolio landing page (`index.astro`).
-- `/ia/` — compact interactive AI workbench: remote topology schematic (`T3 Code`, GCP VM, `t3os`, Software Factory), task router (`Antigravity + Gemini Neon`, `Codex + Astra 6.3`, occasional `Claude Code + Opus`, benchmark-driven Software Factory), 4 real first-person theses, Software Factory showcase (`ButiPunt`, `Ainkii`, `my brawlio`), and filterable 1-click console prompt deck.
+- `/ia/` — compact interactive AI workbench: live 3-stage T3 Code topology schematic (manual + `Grok Bot` inputs → `T3 Code` backend/engine managing subscriptions & harnesses → `Tailscale` / `T3 Connect` / local routes → `coding-vps`, `t3os-agents`, `local-dev` with `Full access` links and interactive environment × harness/model dispatch patchbay covering `Antigravity + Gemini Neon`, `Codex` / `OpenCode` + `Astra 6.3`, and `Claude Code + Opus 5.6`), 4 real first-person theses, Software Factory showcase with benchmark-driven scale note (`ButiPunt`, `Ainkii`, `my brawlio`, `Grok Bot → T3 Code`), and filterable 1-click console prompt deck with uniform scrollable code cards.
 - `/proyectos/ainkii/` and `/proyectos/butipunt/` — dedicated project pages.
 - `/genai/` — interactive IBM GenAI Engineering with LLMs notebook, 5 playgrounds, interactive HTML/CSS/SVG visual walkthroughs (`GenaiWalkthrough`), searchable glossary, and 9-rule silent LLM training checklist (with 301 redirects from `/aprendizaje/` and earlier concept routes `/aprendizaje/<concept>/`).
 - `/colophon/` — technical specification, accessibility guarantees, `/llms.txt` reference, and AI 3D/motion asset pipeline contract.

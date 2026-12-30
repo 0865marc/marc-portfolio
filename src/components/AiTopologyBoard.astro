@@ -1,0 +1,388 @@
+---
+import type { HarnessOption, TopologyNode, TopologyNodeId } from '../data/aiPractice'
+
+interface Props {
+  nodes: readonly TopologyNode[]
+  harnesses: readonly HarnessOption[]
+  initialNode?: TopologyNodeId
+}
+
+const { nodes, harnesses, initialNode = 't3code' } = Astro.props
+
+const byId = new Map(nodes.map(node => [node.id, node]))
+const marc = byId.get('marc')!
+const grokBot = byId.get('grok-bot')!
+const t3code = byId.get('t3code')!
+const gcp = byId.get('gcp')!
+const t3os = byId.get('t3os')!
+const local = byId.get('local')!
+
+const environments = [gcp, t3os, local]
+
+const envDispatchNotes: Record<'gcp' | 't3os' | 'local', { label: string; route: string }> = {
+  gcp: {
+    label: 'coding-vps (VM en GCP)',
+    route: 'ejecución cloud aislada vía Tailscale · fallback T3 Connect',
+  },
+  t3os: {
+    label: 't3os-agents (Equipo con t3os)',
+    route: 'hardware reciclado dedicado vía Tailscale o enlace Full access',
+  },
+  local: {
+    label: 'local-dev (This device)',
+    route: 'inspección rápida en local con delegación Full access hacia t3os-agents',
+  },
+}
+
+const initialEnv = 'gcp' as const
+const initialHarness = harnesses[0]
+---
+
+<div class="ia-topo-wrap mt-8" data-panel-group="topology" data-active-panel={initialNode}>
+  <div class="ia-topo-board">
+    <div class="ia-topo-head">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        <span class="ia-topo-live">
+          <span class="ia-status-dot" aria-hidden="true"></span>
+          ARQUITECTURA ACTIVA · T3 CODE ENGINE
+        </span>
+        <span class="ia-topo-legend">Haz clic en cualquier nodo para inspeccionar su rol, conectividad y límites</span>
+      </div>
+      <div class="ia-topo-keys" aria-hidden="true">
+        <span><i class="is-emerald"></i>Ruta activa</span>
+        <span><i class="is-muted"></i>Fallback</span>
+        <span><i class="is-full"></i>Full access</span>
+      </div>
+    </div>
+
+    <div class="ia-topo-grid" role="group" aria-label="Mapa interactivo de la topología remota de IA">
+      <!-- STAGE 01: INPUTS -->
+      <div class="ia-topo-col ia-topo-col--inputs">
+        <p class="ia-topo-col-label">01 · Entradas</p>
+        <div class="ia-topo-stack ia-topo-stack--inputs">
+          <button
+            type="button"
+            class="ia-topo-node ia-topo-node--input"
+            data-panel-btn={marc.id}
+            aria-pressed={initialNode === marc.id ? 'true' : 'false'}
+          >
+            <span class="ia-topo-node-top">
+              <span class="ia-topo-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="3.5" width="15" height="13" rx="2.5" />
+                  <path d="M2.5 7.5h15" />
+                  <path d="M6.5 11.5l2 1.8-2 1.7" />
+                  <path d="M10.5 15h3" />
+                </svg>
+              </span>
+              <span class="ia-topo-pill">{marc.badge}</span>
+            </span>
+            <strong class="ia-topo-node-title">{marc.name}</strong>
+            <span class="ia-topo-node-sub">{marc.alias}</span>
+            {marc.inputs && (
+              <span class="ia-topo-mini-tags">
+                {marc.inputs.map(item => <span>{item}</span>)}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            class="ia-topo-node ia-topo-node--input ia-topo-node--bot"
+            data-panel-btn={grokBot.id}
+            aria-pressed={initialNode === grokBot.id ? 'true' : 'false'}
+          >
+            <span class="ia-topo-node-top">
+              <span class="ia-topo-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="4" r="1.5" />
+                  <path d="M10 5.5v2" />
+                  <rect x="3.5" y="7.5" width="13" height="9" rx="2.5" />
+                  <circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none" />
+                  <circle cx="12.5" cy="12" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span class="ia-topo-pill ia-topo-pill--signal">{grokBot.badge}</span>
+            </span>
+            <strong class="ia-topo-node-title">{grokBot.name}</strong>
+            <span class="ia-topo-node-sub">{grokBot.alias}</span>
+            {grokBot.inputs && (
+              <span class="ia-topo-mini-tags">
+                {grokBot.inputs.map(item => <span>{item}</span>)}
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE FLOW BRIDGE 1 -->
+      <div class="ia-topo-mobile-arrow" aria-hidden="true">
+        <span>↓ Envían tareas al backend ↓</span>
+      </div>
+
+      <!-- DESKTOP WIRE RAIL 1: INPUTS -> T3 CODE ENGINE -->
+      <div class="ia-topo-rail ia-topo-rail--in" aria-hidden="true">
+        <svg viewBox="0 0 88 320" preserveAspectRatio="none" class="ia-topo-wires">
+          <path class="ia-wire ia-wire--marc" d="M 0 78 C 44 78, 44 148, 88 148" vector-effect="non-scaling-stroke" />
+          <path class="ia-wire ia-wire--grok" d="M 0 242 C 44 242, 44 172, 88 172" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="ia-rail-badges ia-rail-badges--in">
+          <span class="ia-wire-badge ia-wire-badge--marc">Directo</span>
+          <span class="ia-wire-badge ia-wire-badge--grok">Autónomo</span>
+        </div>
+      </div>
+
+      <!-- STAGE 02: T3 CODE BACKEND / ENGINE -->
+      <div class="ia-topo-col ia-topo-col--engine">
+        <p class="ia-topo-col-label">02 · Backend / Engine</p>
+        <div class="ia-topo-engine-slot">
+          <button
+            type="button"
+            class="ia-topo-node ia-topo-node--engine"
+            data-panel-btn={t3code.id}
+            aria-pressed={initialNode === t3code.id ? 'true' : 'false'}
+          >
+            <span class="ia-topo-node-top">
+              <span class="ia-topo-icon ia-topo-icon--engine" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="14" height="14" rx="3" />
+                  <path d="M7 7.5h6M10 7.5v5.5" />
+                  <circle cx="15.5" cy="15.5" r="2.2" fill="#34D399" stroke="#10100f" stroke-width="1.2" />
+                </svg>
+              </span>
+              <span class="ia-topo-pill ia-topo-pill--signal">{t3code.badge}</span>
+            </span>
+
+            <strong class="ia-topo-engine-title">{t3code.name}</strong>
+            <span class="ia-topo-node-sub">{t3code.alias}</span>
+
+            <span class="ia-engine-pool">
+              <span class="ia-engine-pool-label">Suscripciones y harnesses</span>
+              {harnesses.map(item => (
+                <span class="ia-engine-pool-row">
+                  <strong>{item.harness}</strong>
+                  <span>{item.model}</span>
+                </span>
+              ))}
+              <span class="ia-engine-pool-foot">Elegibles por hilo en cada entorno</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE FLOW BRIDGE 2 -->
+      <div class="ia-topo-mobile-arrow" aria-hidden="true">
+        <span>↓ Enruta vía Tailscale / T3 Connect / Local ↓</span>
+      </div>
+
+      <!-- DESKTOP WIRE RAIL 2: ENGINE -> ENVIRONMENTS -->
+      <div class="ia-topo-rail ia-topo-rail--out" aria-hidden="true">
+        <svg viewBox="0 0 156 320" preserveAspectRatio="none" class="ia-topo-wires">
+          <!-- coding-vps: Tailscale (primary) + T3 Connect (fallback) -->
+          <path class="ia-wire ia-wire--gcp" d="M 0 152 C 34 152, 32 34, 68 34 L 156 34" vector-effect="non-scaling-stroke" />
+          <path class="ia-wire ia-wire--fallback ia-wire--gcp-fb" d="M 0 156 C 36 156, 36 66, 68 66 L 156 66" vector-effect="non-scaling-stroke" />
+          <!-- t3os-agents: Tailscale (primary) + Directo (secondary) -->
+          <path class="ia-wire ia-wire--t3os" d="M 0 160 C 34 160, 38 145, 68 145 L 156 145" vector-effect="non-scaling-stroke" />
+          <path class="ia-wire ia-wire--fallback ia-wire--t3os-fb" d="M 0 163 C 36 163, 40 175, 68 175 L 156 175" vector-effect="non-scaling-stroke" />
+          <!-- local-dev: This device -->
+          <path class="ia-wire ia-wire--local" d="M 0 168 C 34 168, 32 270, 68 270 L 156 270" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="ia-rail-badges ia-rail-badges--out">
+          <div class="ia-rail-row">
+            <span class="ia-transport-pill is-active ia-tp--gcp">Tailscale</span>
+            <span class="ia-transport-pill is-fallback ia-tp--gcp">T3 Connect</span>
+          </div>
+          <div class="ia-rail-row">
+            <span class="ia-transport-pill is-active ia-tp--t3os">Tailscale</span>
+            <span class="ia-transport-pill is-fallback ia-tp--t3os">Directo</span>
+          </div>
+          <div class="ia-rail-row">
+            <span class="ia-transport-pill is-active ia-tp--local">This device</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 03: ENVIRONMENTS + FULL ACCESS LINKS -->
+      <div class="ia-topo-col ia-topo-col--envs">
+        <p class="ia-topo-col-label">03 · Entornos conectados (Environments)</p>
+        <div class="ia-topo-envs-shell">
+          <div class="ia-topo-stack ia-topo-stack--envs">
+            {environments.map(env => (
+              <button
+                type="button"
+                class={`ia-topo-node ia-topo-node--env ia-topo-node--${env.id}`}
+                data-panel-btn={env.id}
+                aria-pressed={initialNode === env.id ? 'true' : 'false'}
+              >
+                <span class="ia-env-main">
+                  <span class="ia-env-icon-box" aria-hidden="true">
+                    {env.id === 'gcp' && (
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 15.5h8.5a3.5 3.5 0 0 0 .5-6.95A4.8 4.8 0 0 0 5.6 7.4 3.3 3.3 0 0 0 6 15.5Z" />
+                      </svg>
+                    )}
+                    {env.id === 't3os' && (
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="14" height="9.5" rx="1.8" />
+                        <path d="M2 16h16" />
+                      </svg>
+                    )}
+                    {env.id === 'local' && (
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3.5" y="4" width="13" height="9.5" rx="1.8" />
+                        <path d="M2 15.8h16" />
+                      </svg>
+                    )}
+                    <span class="ia-env-dot"></span>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="ia-env-head">
+                      <strong class="ia-topo-node-title ia-env-name font-mono">{env.name}</strong>
+                      <span class="ia-topo-pill">{env.id === 'gcp' ? 'GCP' : env.id === 't3os' ? 'T3OS' : 'LOCAL'}</span>
+                    </span>
+                    <span class="ia-topo-node-sub">{env.alias}</span>
+                  </span>
+                </span>
+                <span class="ia-env-meta">
+                  <span class="ia-env-meta-transport">{env.transport}</span>
+                  {env.linkMeta && <span class="ia-env-meta-link">{env.linkMeta}</span>}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <!-- DESKTOP INTER-ENVIRONMENT DELEGATION RAIL (Full access -> t3os-agents) -->
+          <div class="ia-full-access-rail" aria-hidden="true">
+            <svg viewBox="0 0 112 320" preserveAspectRatio="none" class="ia-full-access-svg">
+              <!-- coding-vps -> t3os-agents -->
+              <path class="ia-fa-wire ia-fa--gcp" d="M 0 50 L 38 50 Q 52 50 52 64 L 52 132 Q 52 146 38 146 L 8 146" vector-effect="non-scaling-stroke" />
+              <path class="ia-fa-arrow ia-fa--gcp" d="M 13 141 L 5 146 L 13 151" vector-effect="non-scaling-stroke" />
+              <!-- local-dev -> t3os-agents -->
+              <path class="ia-fa-wire ia-fa--local" d="M 0 270 L 38 270 Q 52 270 52 256 L 52 188 Q 52 174 38 174 L 8 174" vector-effect="non-scaling-stroke" />
+              <path class="ia-fa-arrow ia-fa--local" d="M 13 169 L 5 174 L 13 179" vector-effect="non-scaling-stroke" />
+            </svg>
+            <span class="ia-fa-pill ia-fa-pill--top ia-fa--gcp">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="1.5" y="10" width="2.5" height="4.5" rx="0.6" />
+                <rect x="5.5" y="7.5" width="2.5" height="7" rx="0.6" />
+                <rect x="9.5" y="5" width="2.5" height="9.5" rx="0.6" />
+                <rect x="13.5" y="2.5" width="2" height="12" rx="0.6" />
+              </svg>
+              Full access
+            </span>
+            <span class="ia-fa-pill ia-fa-pill--bottom ia-fa--local">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="1.5" y="10" width="2.5" height="4.5" rx="0.6" />
+                <rect x="5.5" y="7.5" width="2.5" height="7" rx="0.6" />
+                <rect x="9.5" y="5" width="2.5" height="9.5" rx="0.6" />
+                <rect x="13.5" y="2.5" width="2" height="12" rx="0.6" />
+              </svg>
+              Full access
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTEGRATED SUBSCRIPTION & HARNESS DISPATCH PATCHBAY -->
+    <div class="ia-dispatch" data-dispatch-matrix>
+      <div class="ia-dispatch-head">
+        <p class="ds-inspector-kicker">Gestión de suscripciones y harnesses · Despacho por hilo</p>
+        <p class="ia-dispatch-caption">T3 Code centraliza mis suscripciones en todos los entornos: decido por tarea en qué máquina corre, con qué harness y con qué modelo.</p>
+      </div>
+
+      <div class="ia-dispatch-controls">
+        <div class="ia-dispatch-group" role="group" aria-label="Elegir entorno de destino">
+          <span class="ia-dispatch-step">1 · Entorno</span>
+          <div class="ia-dispatch-pills">
+            {environments.map(env => (
+              <button
+                type="button"
+                class="ia-dispatch-pill"
+                data-dispatch-env={env.id}
+                data-env-label={envDispatchNotes[env.id as 'gcp' | 't3os' | 'local'].label}
+                data-env-route={envDispatchNotes[env.id as 'gcp' | 't3os' | 'local'].route}
+                aria-pressed={env.id === initialEnv ? 'true' : 'false'}
+              >
+                <span class="font-mono">{env.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <span class="ia-dispatch-op" aria-hidden="true">×</span>
+
+        <div class="ia-dispatch-group" role="group" aria-label="Elegir harness y suscripción de modelo">
+          <span class="ia-dispatch-step">2 · Harness y modelo (suscripción)</span>
+          <div class="ia-dispatch-pills">
+            {harnesses.map((item, idx) => (
+              <button
+                type="button"
+                class="ia-dispatch-pill"
+                data-dispatch-harness={item.id}
+                data-harness-label={`${item.harness} · ${item.model}`}
+                data-harness-role={item.role}
+                data-harness-summary={item.summary}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <strong>{item.harness}</strong>
+                <span class="ia-dispatch-model">{item.model}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="ia-dispatch-readout" aria-live="polite">
+        <p class="ia-dispatch-cmd" data-dispatch-cmd>
+          <span class="ia-dispatch-prompt">T3 CODE ▸</span>
+          <span data-dispatch-env-out>{envDispatchNotes[initialEnv].label}</span>
+          <span class="ia-dispatch-sep" aria-hidden="true">▸</span>
+          <strong data-dispatch-harness-out>{initialHarness.harness} · {initialHarness.model}</strong>
+        </p>
+        <p class="ia-dispatch-desc" data-dispatch-desc>
+          {initialHarness.summary} Destino: {envDispatchNotes[initialEnv].route}.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATASHEET INSPECTOR CONSOLE FOR SELECTED TOPOLOGY NODE -->
+  <div class="ia-console ia-console--wide mt-5" aria-live="polite">
+    {nodes.map(node => (
+      <div
+        class="ia-console-pane"
+        data-panel-view={node.id}
+        data-active={initialNode === node.id ? 'true' : 'false'}
+        aria-hidden={initialNode !== node.id ? 'true' : undefined}
+        inert={initialNode !== node.id ? true : undefined}
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="ds-inspector-kicker">{node.step} · {node.name}</p>
+          <span class="ia-console-chip">{node.badge}</span>
+        </div>
+
+        <div class="mt-3 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start">
+          <div>
+            <h3 class="text-2xl font-semibold leading-tight text-[#f3f2ee]">{node.headline}</h3>
+            <p class="mt-3 text-base font-light leading-relaxed text-[#d8d6ce]">{node.summary}</p>
+            <ul class="ds-inspector-tags mt-4" aria-label={`Claves de ${node.name}`}>
+              {node.tags.map(tag => <li class="ds-inspector-tag">{tag}</li>)}
+            </ul>
+          </div>
+
+          <dl class="ia-console-specs ia-console-specs--grid">
+            <div>
+              <dt>Flujo en el sistema</dt>
+              <dd>{node.flowNote}</dd>
+            </div>
+            <div>
+              <dt>Conectividad y límites</dt>
+              <dd>{node.connectivityNote}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
