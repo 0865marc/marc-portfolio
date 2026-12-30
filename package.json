@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 0.0.0.0",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && npm run build:static",
+    "build:static": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --host 0.0.0.0",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit",
     "test": "vitest run",
@@ -18,7 +19,7 @@
     "generate:motion": "node scripts/generate-project-motion.mjs",
     "benchmark:lighthouse": "node scripts/benchmark-lighthouse.mjs",
     "verify:agents": "python3 .agents/skills/design-principles/scripts/elemental.py check . && python3 .agents/scripts/validate_design.py .agents/DESIGN.md && python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
-    "verify": "npm run verify:agents && npm run check && npm run test:unit && npm run build && npm run test:static && node scripts/measure-profile.mjs && npm run measure:assets"
+    "verify": "npm run verify:agents && npm run check && npm run test:unit && npm run build:static && npm run test:static && node scripts/measure-profile.mjs && npm run measure:assets"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",
