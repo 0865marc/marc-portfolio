@@ -16,3 +16,10 @@ This file is the conventional entry point for automated contributors working in 
 ## Verification
 
 Run `npm run verify` for the complete repository gate. It includes application, operations, and `.agents` validation and tests.
+
+## Incremental maintenance
+
+- Before proposing changes, read [PRINCIPLES.md](PRINCIPLES.md) and [GOALS.md](GOALS.md). Identify the relevant IDs and measure the affected baseline before changing behavior.
+- For an uncertain proposal, use `empirical-research`. Record the smallest useful test, evidence and verdict in `docs/research/` using existing approved IDs. Without approved IDs, report observations only. Keep private conversations and logs out of the repository.
+- For user-facing changes, apply P6. Check the affected reading or interaction path and report what you observed separately from automated checks. Distinguish your own review from feedback by actual readers.
+- At handoff, compare the affected metrics and guardrails. Record durable findings once, following `.agents/tasks/README.md`. Propose changes to principles or project goals for Marc's explicit approval. Log subsystem adjustments within approved goals and review stale measurements at release time.

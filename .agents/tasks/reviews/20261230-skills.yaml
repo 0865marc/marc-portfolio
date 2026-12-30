@@ -1,0 +1,31 @@
+schema_version: 1
+task_id: "20261230-skills"
+review_status: pending
+summary: "Record the skill maintenance workflow and align the manifest with the canonical domain."
+knowledge_delta:
+  added_nodes:
+    - path: "PRINCIPLES.md"
+      fact: "Marc approved P1–P5 in priority order and subsequently added P6 on 2026-12-30."
+      evidence: "PRINCIPLES.md, Changelog"
+    - path: "GOALS.md"
+      fact: "Marc approved G1–G3 on 2026-12-30. The verification gate measures all three."
+      evidence: "package.json, scripts.verify"
+    - path: "scripts/measure-profile.mjs"
+      fact: "The local profile check reads role, CV, contact and project status links from built HTML."
+      evidence: "src/components/HeroSection.astro and tests/static-output.test.ts"
+    - path: "docs/studies/reader-comprehension.md"
+      fact: "The reader pilot is pending. Candidate outcomes are outside the release gate."
+      evidence: "GOALS.md, Candidate outcomes"
+  changed_nodes:
+    - path: ".agents/manifest.yaml"
+      symbol: "project.public_target"
+      fact: "The canonical host is mteixido.dev."
+      evidence: "astro.config.mjs:4 and tests/static-output.test.ts"
+  deprecated_nodes: []
+  adr_needed: false
+  adr_reason: ""
+  design_changed: false
+  design_notes: ""
+  stale_knowledge: []
+reviewed_by: ""
+reviewed_at: null
