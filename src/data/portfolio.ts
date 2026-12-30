@@ -96,6 +96,7 @@ export type ProfessionalProfile = {
   projects: Project[]
   contacts: {
     email: string
+    phone: string
     linkedin: string
     cvPdf: string
     cvFilename: string
@@ -119,14 +120,14 @@ export const professionalProfile: ProfessionalProfile = {
     location: 'Balaguer, Lleida',
     availability: 'Remoto · Híbrido Barcelona · Lleida',
     focus: 'Producto · Negocio · IA aplicada',
-    headline: 'Technical Product Manager · Producto digital, cloud e IA aplicada',
-    positioning: 'Technical Product Manager con base de ingeniería en Python, experiencia en entornos multicloud y enfoque práctico en IA aplicada',
+    headline: 'Technical Product Manager (IoT) · Producto digital, cloud e IA aplicada',
+    positioning: 'Technical Product Manager (IoT) con base de ingeniería en Python, experiencia en entornos multicloud y enfoque práctico en IA aplicada',
     summary: 'Con base real de ingeniería en Python e IoT, lidero producto digital multiplataforma e infraestructura multicloud conectando negocio, métricas y criterio técnico, apoyándome en flujos modernos de IA y agentes para validar y construir soluciones con rapidez.',
     aboutIntro: 'Venir del código me permite priorizar con criterio realista, medir el coste técnico de cada decisión y apoyarme en la IA para pasar antes de la idea a algo usable.',
     seo: {
-      title: 'Marc Teixidó — Technical Product Manager · Producto, cloud e IA aplicada',
-      description: 'Technical Product Manager con base de ingeniería en Python, experiencia en producto IoT, infraestructura multicloud y enfoque práctico en IA aplicada.',
-      imageAlt: 'Marc Teixidó — Technical Product Manager especializado en producto digital, arquitectura multicloud e IA aplicada.',
+      title: 'Marc Teixidó — Technical Product Manager (IoT) · Producto, cloud e IA aplicada',
+      description: 'Technical Product Manager (IoT) con base de ingeniería en Python, producto multiplataforma, infraestructura multicloud y enfoque práctico en IA aplicada.',
+      imageAlt: 'Marc Teixidó — Technical Product Manager (IoT) especializado en producto digital, arquitectura multicloud e IA aplicada.',
     },
   },
   facts: [
@@ -138,7 +139,7 @@ export const professionalProfile: ProfessionalProfile = {
     {
       label: 'Base técnica y cloud',
       value: 'Cloud y criterio técnico',
-      context: 'Base en desarrollo Python/Django, gestión directa de infraestructura multicloud, revisión técnica (incluido TypeScript) y despliegues multiplataforma.',
+      context: 'Base en desarrollo Python/Django, gestión directa de infraestructura multicloud, revisión técnica en TypeScript (Angular/NestJS) y despliegues multiplataforma.',
     },
     {
       label: 'IA aplicada y prototipado',
@@ -151,7 +152,7 @@ export const professionalProfile: ProfessionalProfile = {
     'Métricas y observabilidad',
     'Infraestructura multicloud',
     'Python · FastAPI · Django',
-    'TypeScript (revisión técnica)',
+    'TypeScript (Angular / NestJS)',
     'Astro',
     'IoT y MQTT',
     'LLMs y flujos agénticos',
@@ -160,18 +161,18 @@ export const professionalProfile: ProfessionalProfile = {
     {
       id: 'current-it-projects',
       company: 'Taurus Research & Development',
-      role: 'Technical Product Manager',
+      role: 'Technical Product Manager (IoT)',
       startDate: '2025-06',
       endDate: null,
       period: 'Jun 2025 — Actualidad',
       location: 'Cataluña',
-      summary: 'Propongo y lidero el roadmap de un producto IoT multiplataforma (web, app móvil, cloud y firmware), alineando prioridades entre dirección, áreas de negocio y distribuidores internacionales. Analizo métricas de uso y observabilidad del sistema para detectar oportunidades de mejora, priorizar el backlog y validar decisiones de producto. Traduzco necesidades de negocio en especificaciones técnicas acotadas, reviso arquitectura e implementaciones (incluido TypeScript) y asumo los despliegues en producción. Gestiono la infraestructura multicloud del producto; lideré su modernización y estandarización con Terraform, la actualización de dependencias críticas y la auditoría de ciberseguridad del sistema. Diseño e implanto flujos con IA para automatizar documentación, generación de contenido y monitorización operativa.',
+      summary: 'Propongo y lidero el roadmap de un producto IoT multiplataforma (web, app móvil, cloud y firmware), alineando prioridades entre dirección, áreas de negocio y distribuidores internacionales. Analizo métricas de uso y observabilidad del sistema para detectar oportunidades de mejora, priorizar el backlog y validar decisiones de producto. Traduzco necesidades de negocio en especificaciones técnicas acotadas, reviso arquitectura e implementaciones en TypeScript (Angular y NestJS) y asumo los despliegues en producción. Gestiono la infraestructura multicloud del producto; lideré su modernización y estandarización con Terraform, la actualización de dependencias críticas y la auditoría de ciberseguridad del sistema. Diseño e implanto flujos con IA para automatizar y mejorar procesos.',
       sourceId: PROFILE_SOURCE_ID,
     },
     {
       id: 'mcsystems',
       company: 'MCSystems',
-      role: 'Ingeniero de software full-stack (Python / Django)',
+      role: 'Ingeniero de software full-stack',
       startDate: '2022-09',
       endDate: '2025-06',
       period: 'Sep 2022 — Jun 2025',
@@ -276,6 +277,7 @@ export const professionalProfile: ProfessionalProfile = {
   ],
   contacts: {
     email: '0865marc@gmail.com',
+    phone: '+34 689 654 818',
     linkedin: 'https://linkedin.com/in/marc-teixid%C3%B3-rosauro',
     cvPdf: '/cv-marc-teixido.pdf',
     cvFilename: 'Marc-Teixido-CV.pdf',

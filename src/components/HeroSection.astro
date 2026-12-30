@@ -24,36 +24,6 @@ const lenses = [
     body: 'Base previa como único desarrollador interno (Python/Django, MQTT y modelos predictivos con impacto comercial), gestión directa de infraestructura multicloud y ciberseguridad, más uso estructurado de LLMs y agentes con verificación real.',
   },
 ] as const
-
-const quickEvidence = [
-  {
-    kicker: '01 · Experiencia actual',
-    meta: 'Jun 2025 — Hoy',
-    title: 'Taurus R&D',
-    detail: 'Roadmap IoT multiplataforma, infraestructura multicloud con Terraform y automatización operativa con IA.',
-    href: '#experience-title',
-    cta: 'Ver trayectoria',
-    accent: false,
-  },
-  {
-    kicker: '● 02 · En producción',
-    meta: 'Validado en directo',
-    title: 'ButiPunt',
-    detail: 'App web sin registro ni backend utilizada en directo en un torneo presencial de 100 personas.',
-    href: '/proyectos/butipunt/',
-    cta: 'Ver caso de producto',
-    accent: true,
-  },
-  {
-    kicker: '○ 03 · En desarrollo',
-    meta: 'Demo pública',
-    title: 'Ainkii',
-    detail: 'Plataforma educativa con IA editorial y aprobación docente obligatoria; aplicación interna en desarrollo.',
-    href: '/proyectos/ainkii/',
-    cta: 'Ver demostración',
-    accent: false,
-  },
-] as const
 ---
 
 <section aria-labelledby="hero-title" class="ds-paper">
@@ -100,36 +70,25 @@ const quickEvidence = [
             </div>
           ))}
         </div>
-
-        <div data-intro style="--intro-delay: 260ms" class="mt-7 flex flex-wrap gap-3">
-          <a class="button-signal" href={contacts.cvPdf} download={contacts.cvFilename}>Descargar CV (PDF) <span aria-hidden="true">↓</span></a>
-          <a class="button-dark" href="#projects">Ver proyectos <span aria-hidden="true">↓</span></a>
-          <a class="control" href="/ia/">Cómo trabajo con IA <span aria-hidden="true">↗</span></a>
-          <button type="button" class="control" data-copy-email={contacts.email}>Copiar correo</button>
-          <a class="control" href={contacts.linkedin} target="_blank" rel="me noopener noreferrer" title="Se abre en una nueva pestaña">LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
 
-      <aside data-intro style="--intro-delay: 280ms" aria-label="Retrato 3D y enfoque profesional" class="min-w-0">
+      <div data-intro style="--intro-delay: 260ms" class="ds-hero-actions">
+        <a class="button-signal" href={contacts.cvPdf} download={contacts.cvFilename}>Descargar CV (PDF) <span aria-hidden="true">↓</span></a>
+        <a class="button-dark" href="#projects">Ver proyectos <span aria-hidden="true">↓</span></a>
+        <a class="control" href="/ia/">Cómo trabajo con IA <span aria-hidden="true">↗</span></a>
+        <button type="button" class="control" data-copy-email={contacts.email}>Copiar correo</button>
+        <a class="control" href={contacts.linkedin} target="_blank" rel="me noopener noreferrer" title="Se abre en una nueva pestaña">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <aside data-intro style="--intro-delay: 280ms" aria-label="Retrato 3D y enfoque profesional" class="ds-hero-aside min-w-0">
         <AvatarStage />
         <p class="ds-meta mt-3">ENFOQUE · {identity.focus}</p>
-      </aside>
-    </div>
-
-    <div data-intro style="--intro-delay: 320ms" class="ds-evidence-strip" aria-label="Pruebas verificables del perfil">
-      <div class="ds-evidence-grid">
-        {quickEvidence.map(item => (
-          <a href={item.href} class="ds-evidence-card">
-            <div class="ds-evidence-head">
-              <span class:list={['ds-evidence-status', item.accent && 'is-accent']}>{item.kicker}</span>
-              <span class="ds-evidence-meta">{item.meta}</span>
-            </div>
-            <strong class="ds-evidence-title">{item.title}</strong>
-            <p class="ds-evidence-detail">{item.detail}</p>
-            <span class="ds-evidence-link">{item.cta} <span aria-hidden="true">↗</span></span>
+        <p class="mt-1">
+          <a class="ds-text-link" href="/ia/#experimentos">
+            Cómo se generó este 3D <span aria-hidden="true">↗</span>
           </a>
-        ))}
-      </div>
+        </p>
+      </aside>
     </div>
   </div>
 </section>

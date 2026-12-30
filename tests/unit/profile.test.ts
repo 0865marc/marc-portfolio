@@ -10,12 +10,12 @@ describe('professional profile source', () => {
       location: 'Balaguer, Lleida',
       availability: 'Remoto · Híbrido Barcelona · Lleida',
       focus: 'Producto · Negocio · IA aplicada',
-      headline: 'Technical Product Manager · Producto digital, cloud e IA aplicada',
-      positioning: 'Technical Product Manager con base de ingeniería en Python, experiencia en entornos multicloud y enfoque práctico en IA aplicada',
+      headline: 'Technical Product Manager (IoT) · Producto digital, cloud e IA aplicada',
+      positioning: 'Technical Product Manager (IoT) con base de ingeniería en Python, experiencia en entornos multicloud y enfoque práctico en IA aplicada',
       seo: {
-        title: 'Marc Teixidó — Technical Product Manager · Producto, cloud e IA aplicada',
-        description: 'Technical Product Manager con base de ingeniería en Python, experiencia en producto IoT, infraestructura multicloud y enfoque práctico en IA aplicada.',
-        imageAlt: 'Marc Teixidó — Technical Product Manager especializado en producto digital, arquitectura multicloud e IA aplicada.',
+        title: 'Marc Teixidó — Technical Product Manager (IoT) · Producto, cloud e IA aplicada',
+        description: 'Technical Product Manager (IoT) con base de ingeniería en Python, producto multiplataforma, infraestructura multicloud y enfoque práctico en IA aplicada.',
+        imageAlt: 'Marc Teixidó — Technical Product Manager (IoT) especializado en producto digital, arquitectura multicloud e IA aplicada.',
       },
     })
     expect(professionalProfile.source.id).toBe(PROFILE_SOURCE_ID)
@@ -38,15 +38,17 @@ describe('professional profile source', () => {
       ['MCSystems', '2022-09', '2025-06', 'Sep 2022 — Jun 2025'],
     ])
     expect(professionalProfile.experience[0]).toMatchObject({
-      role: 'Technical Product Manager',
+      role: 'Technical Product Manager (IoT)',
       location: 'Cataluña',
     })
     expect(professionalProfile.experience[0].summary).toContain('multicloud')
     expect(professionalProfile.experience[0].summary).toContain('Terraform')
-    expect(professionalProfile.experience[0].summary).toContain('TypeScript')
+    expect(professionalProfile.experience[0].summary).toContain('TypeScript (Angular y NestJS)')
+    expect(professionalProfile.experience[0].summary).toContain('automatizar y mejorar procesos')
+    expect(professionalProfile.experience[0].summary).not.toContain('incluido TypeScript')
     expect(professionalProfile.experience[0].summary).toContain('métricas de uso y observabilidad')
     expect(professionalProfile.experience[1]).toMatchObject({
-      role: 'Ingeniero de software full-stack (Python / Django)',
+      role: 'Ingeniero de software full-stack',
       location: 'Cataluña',
     })
     expect(professionalProfile.experience[1].summary).toContain('MQTT')
@@ -103,6 +105,7 @@ describe('professional profile source', () => {
       expect.objectContaining({ language: 'Español', level: 'Nativo' }),
       expect.objectContaining({ language: 'Inglés', level: 'Uso profesional técnico' }),
     ]))
+    expect(professionalProfile.contacts.phone).toBe('+34 689 654 818')
     expect(professionalProfile.contacts.cvPdf).toBe('/cv-marc-teixido.pdf')
     expect(professionalProfile.contacts.cvFilename).toBe('Marc-Teixido-CV.pdf')
   })
