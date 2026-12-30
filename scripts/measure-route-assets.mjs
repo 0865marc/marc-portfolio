@@ -35,6 +35,9 @@ const html = compressible.filter(asset => asset.file.endsWith('.html'))
 const firstPartyBinaryBytes = (await Promise.all(
   files.filter(file => /\.(?:png|woff2)$/.test(file)).map(async file => (await stat(file)).size),
 )).reduce((total, size) => total + size, 0)
+const firstPartyMediaBytes = (await Promise.all(
+  files.filter(file => /\.(?:avif|m4a|mp3|mp4|ogg|opus|wav|webm|webp)$/i.test(file)).map(async file => (await stat(file)).size),
+)).reduce((total, size) => total + size, 0)
 
 const htmlSources = await Promise.all(html.map(asset => readFile(join(dist, asset.file), 'utf8')))
 const remoteMediaReferences = htmlSources.flatMap((source, index) => (
@@ -51,6 +54,7 @@ const result = {
   firstPartyCssGzip: sumGzip(compressible, '.css'),
   largestHtmlGzip: Math.max(0, ...html.map(asset => asset.gzip)),
   firstPartyBinaryBytes,
+  firstPartyMediaBytes,
   remoteMediaReferences,
   remoteCssReferences,
   assets: compressible,
@@ -62,4 +66,5 @@ if (result.firstPartyJsGzip > 25 * 1024) process.exitCode = 1
 if (result.firstPartyCssGzip > 45 * 1024) process.exitCode = 1
 if (result.largestHtmlGzip > 40 * 1024) process.exitCode = 1
 if (result.firstPartyBinaryBytes > 750 * 1024) process.exitCode = 1
+if (result.firstPartyMediaBytes > 5 * 1024 * 1024) process.exitCode = 1
 if (remoteMediaReferences.length || remoteCssReferences.length) process.exitCode = 1

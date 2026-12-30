@@ -2,7 +2,7 @@
 
 Approved by Marc on 2026-12-30. These are release standards in priority order. They measure properties of the published files. Recruiter comprehension and conversion require separate evidence.
 
-Run `npm run build` first. Baselines below were measured locally against ed68aae on 2026-12-30. Refresh measurements after relevant changes and review them at release time. Keep previous results in the change record.
+Run `npm run build` first. Baselines below were measured locally against 5773435 on 2026-12-30. Refresh measurements after relevant changes and review them at release time. Keep previous results in the change record.
 
 ## Project goals
 
@@ -24,9 +24,9 @@ Run `npm run build` first. Baselines below were measured locally against ed68aae
 
 ### G3 — Keep the static portfolio lightweight
 
-- **Metric:** Number of existing asset budgets met (JS, CSS, largest HTML and combined PNG/WOFF2).
-- **Baseline:** 4/4 on 2026-12-30. Zero remote media or CSS references detected.
-- **Target:** 4/4 on every build.
+- **Metric:** Number of existing asset budgets met (JS, CSS, largest HTML, combined PNG/WOFF2 and combined first-party audio/video/WebP/AVIF media).
+- **Baseline:** 5/5 on 2026-12-30. Zero remote media or CSS references detected.
+- **Target:** 5/5 on every build.
 - **Guardrail:** Zero remote references detected by the asset checker and all G1 cues preserved.
 - **Method:** `npm run measure:assets` and `node scripts/measure-profile.mjs`.
 
@@ -34,10 +34,10 @@ Run `npm run build` first. Baselines below were measured locally against ed68aae
 
 ### Static output → serves G3
 
-- **Metric:** Gzip bytes of all JS, all CSS and the largest HTML file, plus raw PNG/WOFF2 bytes.
-- **Baseline:** 15,596 / 17,848 / 29,323 / 737,973 bytes on 2026-12-30.
-- **Target:** At most 25 / 45 / 40 / 750 KiB respectively per build, as defined in scripts/measure-route-assets.mjs.
-- **Guardrail:** Both remote reference arrays stay empty. Video and WebP sizes fall outside these budgets.
+- **Metric:** Gzip bytes of all JS, all CSS and the largest HTML file, plus raw PNG/WOFF2 and audio/video/WebP/AVIF media bytes.
+- **Baseline:** 15,596 / 17,848 / 29,323 / 737,973 / 4,702,820 bytes on 2026-12-30.
+- **Target:** At most 25 / 45 / 40 / 750 KiB and 5 MiB respectively per build, as defined in scripts/measure-route-assets.mjs.
+- **Guardrail:** Both remote reference arrays stay empty and G1–G2 stay green.
 - **Method:** `npm run measure:assets`.
 
 ## Candidate outcomes
@@ -47,3 +47,7 @@ The [reader study and follow-up questions](docs/studies/reader-comprehension.md)
 ## Met goals
 
 Keep retired goals here with their IDs, completion dates and final measurements.
+
+## Change record
+
+- 2026-12-30 — Marc approved expanding G3 and the Static output subsystem goal from 4/4 (`15,596 / 17,848 / 29,323 / 737,973` bytes on `ed68aae`, video/WebP excluded) to 5/5 with a `5 MiB` cap on combined first-party audio/video/WebP/AVIF media (`4,702,820` bytes baseline on `5773435`), based on the A/B skills benchmark (`docs/research/2026-12-30-skills-benchmark.md`).
