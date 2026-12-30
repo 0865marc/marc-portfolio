@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import SiteHeader from '../components/SiteHeader.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import CommandPalette from '../components/CommandPalette.astro'
+import AiTopologyBoard from '../components/AiTopologyBoard.astro'
 import { aiPractice, IA_ROUTE } from '../data/aiPractice'
 import { professionalProfile } from '../data/portfolio'
 
@@ -21,17 +22,24 @@ const iaJsonLd = {
   },
 }
 
+const promptCounts = {
+  all: aiPractice.prompts.length,
+  producto: aiPractice.prompts.filter(p => p.category === 'producto').length,
+  ingenieria: aiPractice.prompts.filter(p => p.category === 'ingenieria').length,
+  calidad: aiPractice.prompts.filter(p => p.category === 'calidad').length,
+}
+
 const promptCategories = [
-  { id: 'all', label: 'Todos' },
-  { id: 'producto', label: 'Producto' },
-  { id: 'ingenieria', label: 'Ingeniería' },
-  { id: 'calidad', label: 'Calidad IA' },
+  { id: 'all', label: 'Todos', count: promptCounts.all },
+  { id: 'producto', label: 'Producto', count: promptCounts.producto },
+  { id: 'ingenieria', label: 'Ingeniería', count: promptCounts.ingenieria },
+  { id: 'calidad', label: 'Calidad IA', count: promptCounts.calidad },
 ] as const
 ---
 
 <BaseLayout
   title="Cómo trabajo con IA — Marc Teixidó"
-  description="Entorno remoto con agentes (T3 Code, VM en GCP, t3os), opiniones reales sobre producto y modelos, software factory y prompts reutilizables de Marc Teixidó."
+  description="Topología remota con T3 Code como backend de agentes, gestión centralizada de suscripciones y harnesses, entradas manuales y de Grok Bot sobre Tailscale, coding-vps y t3os-agents, tesis reales y caja de prompts de Marc Teixidó."
   canonicalPath={IA_ROUTE}
   jsonLd={iaJsonLd}
 >
@@ -47,153 +55,40 @@ const promptCategories = [
         <h1 data-route-heading tabindex="-1" class="ds-display mt-6">{aiPractice.title}</h1>
         <p class="ds-lead mt-4 max-w-3xl">{aiPractice.subtitle}</p>
 
+        <dl class="ia-hero-specs mt-7" aria-label="Resumen técnico del setup de IA">
+          {aiPractice.heroSpecs.map(spec => (
+            <div>
+              <dt>{spec.label}</dt>
+              <dd class="ia-hero-spec-val">{spec.value}</dd>
+              <dd class="ia-hero-spec-detail">{spec.detail}</dd>
+            </div>
+          ))}
+        </dl>
+
         <nav aria-label="Secciones de Cómo trabajo con IA" class="mt-6 flex flex-wrap gap-2.5">
-          <a class="button-dark" href="#topologia">01 · Topología y rutado <span aria-hidden="true">↓</span></a>
+          <a class="button-dark" href="#topologia">01 · Topología y engine <span aria-hidden="true">↓</span></a>
           <a class="control" href="#tesis">02 · Cuatro tesis <span aria-hidden="true">↓</span></a>
           <a class="control" href="#factory">03 · Software Factory <span aria-hidden="true">↓</span></a>
-          <a class="control" href="#prompts">04 · Prompts <span aria-hidden="true">↓</span></a>
+          <a class="control" href="#prompts">04 · Prompts ({promptCounts.all}) <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
     </header>
 
-    <!-- 01 · INTERACTIVE TOPOLOGY WORKBENCH & TASK ROUTER -->
+    <!-- 01 · INTERACTIVE T3 CODE TOPOLOGY WORKBENCH & TASK ROUTER -->
     <section id="topologia" aria-labelledby="ia-topology-title" class="ds-dark scroll-mt-6">
       <div class="ds-container">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="max-w-3xl">
-            <p class="section-kicker">01 · Topología remota · Setup interactivo</p>
-            <h2 id="ia-topology-title" class="ds-section-title mt-3">Harnesses en remoto, nunca vigilando clics</h2>
+        <div class="ia-section-head">
+          <div class="ia-section-bar">
+            <p class="section-kicker">01 · Topología remota · Backend de agentes</p>
+            <p class="ds-meta">6 NODOS · 3 ENTORNOS · 4 HARNESSES</p>
           </div>
-          <p class="ds-meta">SELECCIONA UN NODO · 01 → 04</p>
+          <h2 id="ia-topology-title" class="ds-section-title mt-3">T3 Code como backend de agentes</h2>
+          <p class="mt-3 max-w-3xl text-base font-light leading-relaxed text-[#cfcdc5]">
+            Todo converge en <strong class="font-medium text-[#f3f2ee]">T3 Code</strong>: le envío tareas personalmente o de forma autónoma mediante mi setup de <strong class="font-medium text-[#f3f2ee]">Grok Bot</strong> (PRs, correos, tareas periódicas, feedback), y desde ahí gestiono suscripciones y harnesses para decidir en qué entorno ejecutar cada modelo sobre <strong class="font-medium text-[#f3f2ee]">Tailscale</strong>.
+          </p>
         </div>
 
-        <!-- Schematic Signal Bus Visual -->
-        <div class="ia-bus-strip mt-8" aria-hidden="true">
-          <svg viewBox="0 0 960 66" class="ia-bus-svg" fill="none">
-            <line x1="12" y1="33" x2="948" y2="33" stroke="#2F2F2B" stroke-width="1.5" stroke-dasharray="4 4" />
-            <line x1="12" y1="33" x2="720" y2="33" stroke="#FF5A1F" stroke-width="2" opacity="0.65" />
-            <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.4">
-              <rect x="12" y="13" width="166" height="40" rx="10" fill="#1C1C1A" stroke="#FF5A1F" />
-              <circle cx="30" cy="33" r="4" fill="#FF5A1F" />
-              <text x="44" y="37" fill="#F3F2EE">01 · T3 CODE</text>
-
-              <rect x="236" y="13" width="196" height="40" rx="10" fill="#1C1C1A" stroke="#3E3E38" />
-              <circle cx="254" cy="33" r="4" fill="#FF8559" />
-              <text x="268" y="37" fill="#F3F2EE">02 · VM GCP / T3OS</text>
-
-              <rect x="490" y="13" width="212" height="40" rx="10" fill="#1C1C1A" stroke="#3E3E38" />
-              <circle cx="508" cy="33" r="4" fill="#FF8559" />
-              <text x="522" y="37" fill="#F3F2EE">03 · GUARDRAILS</text>
-
-              <rect x="760" y="13" width="188" height="40" rx="10" fill="#FAF9F5" stroke="#FAF9F5" />
-              <circle cx="778" cy="33" r="4" fill="#141414" />
-              <text x="792" y="37" fill="#141414">04 · PRODUCTO</text>
-            </g>
-          </svg>
-        </div>
-
-        <div class="ia-workbench mt-6" data-panel-group="topology">
-          <div class="ia-node-rack" role="group" aria-label="Nodos del entorno remoto de IA">
-            {aiPractice.topologyNodes.map((node, index) => (
-              <button
-                type="button"
-                class="ia-node-key"
-                data-panel-btn={node.id}
-                aria-pressed={index === 0 ? 'true' : 'false'}
-              >
-                <span class="ia-node-key-top">
-                  <span>{node.step}</span>
-                  <span class="ia-node-badge">{node.badge}</span>
-                </span>
-                <strong class="ia-node-name">{node.name}</strong>
-                <span class="ia-node-short">{node.shortRole}</span>
-              </button>
-            ))}
-          </div>
-
-          <div class="ia-console" aria-live="polite">
-            {aiPractice.topologyNodes.map((node, index) => (
-              <div
-                class="ia-console-pane"
-                data-panel-view={node.id}
-                data-active={index === 0 ? 'true' : 'false'}
-                aria-hidden={index !== 0 ? 'true' : undefined}
-                inert={index !== 0 ? true : undefined}
-              >
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <p class="ds-inspector-kicker">{node.step} · {node.name}</p>
-                  <span class="ia-console-chip">{node.badge}</span>
-                </div>
-                <h3 class="mt-3 text-2xl font-semibold leading-tight text-[#f3f2ee]">{node.headline}</h3>
-                <p class="mt-3 text-base font-light leading-relaxed text-[#d8d6ce]">{node.summary}</p>
-
-                <dl class="ia-console-specs mt-5">
-                  <div>
-                    <dt>Por qué en remoto</dt>
-                    <dd>{node.whyRemote}</dd>
-                  </div>
-                  <div>
-                    <dt>Modelos / harnesses</dt>
-                    <dd>{node.configNote}</dd>
-                  </div>
-                </dl>
-
-                <ul class="ds-inspector-tags mt-5" aria-label={`Claves de ${node.name}`}>
-                  {node.tags.map(tag => <li class="ds-inspector-tag">{tag}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Task Mode Router -->
-        <div class="ia-router mt-8" data-panel-group="task-router">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="ds-inspector-kicker">Rutado por tarea · Qué uso según el momento</p>
-            <p class="font-mono text-xs uppercase tracking-[.1em] text-[#b4b2a8]">Antigravity + Gemini Neon · Codex (Astra 6.3) · Claude Code (Opus)</p>
-          </div>
-
-          <div class="ia-router-tabs mt-4" role="group" aria-label="Elegir tipo de tarea">
-            {aiPractice.taskModes.map((mode, index) => (
-              <button
-                type="button"
-                class="ia-router-btn"
-                data-panel-btn={mode.id}
-                aria-pressed={index === 0 ? 'true' : 'false'}
-              >
-                {mode.label}
-              </button>
-            ))}
-          </div>
-
-          <div class="ia-router-panels mt-5" aria-live="polite">
-            {aiPractice.taskModes.map((mode, index) => (
-              <div
-                class="ia-router-pane"
-                data-panel-view={mode.id}
-                data-active={index === 0 ? 'true' : 'false'}
-                aria-hidden={index !== 0 ? 'true' : undefined}
-                inert={index !== 0 ? true : undefined}
-              >
-                <dl class="ia-router-grid">
-                  <div>
-                    <dt>Agente principal</dt>
-                    <dd class="is-highlight">{mode.primaryAgent}</dd>
-                  </div>
-                  <div>
-                    <dt>Delegación / harness</dt>
-                    <dd>{mode.delegated}</dd>
-                  </div>
-                  <div>
-                    <dt>Entorno</dt>
-                    <dd>{mode.environment}</dd>
-                  </div>
-                </dl>
-                <p class="mt-4 text-sm font-light leading-relaxed text-[#d4d3cb]">{mode.principle}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <AiTopologyBoard nodes={aiPractice.topologyNodes} harnesses={aiPractice.harnessPool} initialNode="t3code" />
 
         <p class="mt-6 font-mono text-xs leading-relaxed text-[#b4b2a8]">
           Nota: {aiPractice.separationNote}
@@ -204,12 +99,12 @@ const promptCategories = [
     <!-- 02 · FOUR REAL THESES (EDITORIAL MANIFESTO) -->
     <section id="tesis" aria-labelledby="ia-theses-title" class="ds-paper-plain scroll-mt-6">
       <div class="ds-container">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="max-w-3xl">
+        <div class="ia-section-head">
+          <div class="ia-section-bar">
             <p class="section-kicker">02 · Opiniones reales · Sin humo</p>
-            <h2 id="ia-theses-title" class="ds-section-title mt-3">Cuatro tesis sobre construir hoy</h2>
+            <p class="ds-meta">CRITERIO PROPIO · {aiPractice.rev}</p>
           </div>
-          <p class="ds-meta">CRITERIO PROPIO · {aiPractice.rev}</p>
+          <h2 id="ia-theses-title" class="ds-section-title mt-3">Cuatro tesis sobre construir hoy</h2>
         </div>
 
         <ol class="ia-manifesto mt-10">
@@ -231,18 +126,28 @@ const promptCategories = [
     <!-- 03 · SOFTWARE FACTORY SHOWCASE -->
     <section id="factory" aria-labelledby="ia-factory-title" class="ds-paper-subtle scroll-mt-6 border-t border-[#c8c5ba]">
       <div class="ds-container">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="max-w-3xl">
+        <div class="ia-section-head">
+          <div class="ia-section-bar">
             <p class="section-kicker">03 · Software Factory · Salidas reales</p>
-            <h2 id="ia-factory-title" class="ds-section-title mt-3">Qué sale de este entorno</h2>
-            <p class="mt-3 font-light leading-relaxed text-[#363632]">
-              De utilidades ya validadas con usuarios reales a experimentos donde fuerzo iniciativa, criterio visual y nuevos flujos (como 3D con Blender MCP).
-            </p>
+            <a class="control" href="/#projects">Ver sección de proyectos <span aria-hidden="true">↗</span></a>
           </div>
-          <a class="control" href="/#projects">Ver sección de proyectos <span aria-hidden="true">↗</span></a>
+          <h2 id="ia-factory-title" class="ds-section-title mt-3">Qué sale de este entorno</h2>
+          <p class="mt-3 max-w-3xl font-light leading-relaxed text-[#363632]">
+            De utilidades ya validadas con usuarios reales a automatizaciones propias sobre T3 Code y experimentos donde fuerzo iniciativa, criterio visual y nuevos flujos (como 3D con Blender MCP).
+          </p>
         </div>
 
-        <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <div class="ia-factory-note mt-7">
+          <div class="min-w-0 flex-1">
+            <p class="ds-meta ds-meta--signal">{aiPractice.factoryMethod.kicker}</p>
+            <p class="mt-2 text-sm font-light leading-relaxed text-[#2c2c28]">{aiPractice.factoryMethod.summary}</p>
+          </div>
+          <ul class="ds-chip-list shrink-0" aria-label="Claves de Software Factory">
+            {aiPractice.factoryMethod.tags.map(tag => <li class="ds-chip">{tag}</li>)}
+          </ul>
+        </div>
+
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
           {aiPractice.factoryItems.map(item => (
             <article class="ds-spec-card flex flex-col justify-between">
               <div>
@@ -254,7 +159,9 @@ const promptCategories = [
                 <p class="mt-3 text-sm font-light leading-relaxed text-[#363632]">{item.summary}</p>
               </div>
               {item.href && item.linkLabel && (
-                <a class="ds-text-link mt-5" href={item.href}>{item.linkLabel} <span aria-hidden="true">↗</span></a>
+                <a class="ds-text-link mt-5" href={item.href}>
+                  {item.linkLabel} <span aria-hidden="true">{item.href.startsWith('#') ? '↑' : '↗'}</span>
+                </a>
               )}
             </article>
           ))}
@@ -265,36 +172,38 @@ const promptCategories = [
     <!-- 04 · CONSOLE PROMPT DECK (FILTER + 1-CLICK COPY) -->
     <section id="prompts" aria-labelledby="ia-prompts-title" class="ds-dark scroll-mt-6" data-prompt-deck>
       <div class="ds-container">
-        <div class="flex flex-wrap items-end justify-between gap-6">
-          <div class="max-w-3xl">
+        <div class="ia-section-head">
+          <div class="ia-section-bar">
             <p class="section-kicker">04 · Prompts que de verdad reutilizo</p>
-            <h2 id="ia-prompts-title" class="ds-section-title mt-3">Caja de prompts · Copiar en 1 clic</h2>
-            <p class="mt-3 font-light leading-relaxed text-[#cfcdc5]">
+            <p class="ds-meta">{promptCounts.all} PIEZAS · FILTRABLES</p>
+          </div>
+          <h2 id="ia-prompts-title" class="ds-section-title mt-3">Caja de prompts · Copiar en 1 clic</h2>
+          <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <p class="max-w-2xl font-light leading-relaxed text-[#cfcdc5]">
               Pocas piezas, pensadas para trabajar con criterio: cada una indica por qué me funciona y dónde suele fallar si se usa en piloto automático.
             </p>
-          </div>
-
-          <div class="ia-filter-bar js-only" role="group" aria-label="Filtrar prompts por categoría">
-            {promptCategories.map((cat, index) => (
-              <button
-                type="button"
-                class="ia-filter-btn"
-                data-prompt-filter={cat.id}
-                aria-pressed={index === 0 ? 'true' : 'false'}
-              >
-                {cat.label}
-              </button>
-            ))}
+            <div class="ia-filter-bar js-only" role="group" aria-label="Filtrar prompts por categoría">
+              {promptCategories.map((cat, index) => (
+                <button
+                  type="button"
+                  class="ia-filter-btn"
+                  data-prompt-filter={cat.id}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                >
+                  {cat.label} <span class="ia-filter-count">{cat.count}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div class="mt-8 grid gap-6">
-          {aiPractice.prompts.map(item => (
+        <div class="ia-prompt-grid mt-8">
+          {aiPractice.prompts.map((item, idx) => (
             <article class="ia-prompt-card" data-prompt-item data-prompt-category={item.category}>
               <div class="ia-prompt-head">
-                <div class="min-w-0">
-                  <p class="ds-inspector-kicker">{item.categoryLabel}</p>
-                  <h3 class="mt-1 text-xl font-semibold text-[#f3f2ee]">{item.title}</h3>
+                <div class="min-w-0 flex-1">
+                  <p class="ds-inspector-kicker">P-0{idx + 1} · {item.categoryLabel}</p>
+                  <h3 class="mt-1 text-xl font-semibold leading-snug text-[#f3f2ee]">{item.title}</h3>
                 </div>
                 <button
                   type="button"
@@ -306,7 +215,11 @@ const promptCategories = [
                 </button>
               </div>
 
-              <pre class="ia-prompt-screen"><code>{item.prompt}</code></pre>
+              <pre
+                class="ia-prompt-screen"
+                tabindex="0"
+                aria-label={`Texto del prompt: ${item.title}`}
+              ><code>{item.prompt}</code></pre>
 
               <div class="ia-prompt-notes">
                 <div>

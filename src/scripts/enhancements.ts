@@ -216,9 +216,12 @@ if (bridge) {
 document.querySelectorAll<HTMLElement>('[data-panel-group]').forEach(group => {
   const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-panel-btn]')]
   const views = [...group.querySelectorAll<HTMLElement>('[data-panel-view]')]
+  const initialActive = buttons.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.panelBtn
+  if (initialActive) group.dataset.activePanel = initialActive
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.panelBtn
+      if (target) group.dataset.activePanel = target
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
       views.forEach(view => {
         const active = view.dataset.panelView === target
@@ -229,6 +232,59 @@ document.querySelectorAll<HTMLElement>('[data-panel-group]').forEach(group => {
       })
     })
   })
+})
+
+document.querySelectorAll<HTMLElement>('[data-dispatch-matrix]').forEach(matrix => {
+  const envBtns = [...matrix.querySelectorAll<HTMLButtonElement>('[data-dispatch-env]')]
+  const harnessBtns = [...matrix.querySelectorAll<HTMLButtonElement>('[data-dispatch-harness]')]
+  const envOut = matrix.querySelector<HTMLElement>('[data-dispatch-env-out]')
+  const harnessOut = matrix.querySelector<HTMLElement>('[data-dispatch-harness-out]')
+  const descOut = matrix.querySelector<HTMLElement>('[data-dispatch-desc]')
+  const topoGroup = matrix.closest<HTMLElement>('[data-panel-group="topology"]')
+
+  let activeEnv = envBtns.find(b => b.getAttribute('aria-pressed') === 'true') ?? envBtns[0]
+  let activeHarness = harnessBtns.find(b => b.getAttribute('aria-pressed') === 'true') ?? harnessBtns[0]
+
+  const renderDispatch = () => {
+    if (!activeEnv || !activeHarness) return
+    envBtns.forEach(b => b.setAttribute('aria-pressed', String(b === activeEnv)))
+    harnessBtns.forEach(b => b.setAttribute('aria-pressed', String(b === activeHarness)))
+    if (envOut) envOut.textContent = activeEnv.dataset.envLabel ?? ''
+    if (harnessOut) harnessOut.textContent = activeHarness.dataset.harnessLabel ?? ''
+    if (descOut) {
+      descOut.textContent = `${activeHarness.dataset.harnessSummary ?? ''} Destino: ${activeEnv.dataset.envRoute ?? ''}.`
+    }
+  }
+
+  envBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeEnv = btn
+      renderDispatch()
+      const envId = btn.dataset.dispatchEnv
+      if (topoGroup && envId) {
+        topoGroup.querySelector<HTMLButtonElement>(`[data-panel-btn="${envId}"]`)?.click()
+      }
+    })
+  })
+
+  harnessBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeHarness = btn
+      renderDispatch()
+    })
+  })
+
+  if (topoGroup) {
+    topoGroup.querySelectorAll<HTMLButtonElement>('[data-panel-btn]').forEach(nodeBtn => {
+      nodeBtn.addEventListener('click', () => {
+        const match = envBtns.find(b => b.dataset.dispatchEnv === nodeBtn.dataset.panelBtn)
+        if (match && match !== activeEnv) {
+          activeEnv = match
+          renderDispatch()
+        }
+      })
+    })
+  }
 })
 
 document.querySelectorAll<HTMLElement>('[data-prompt-deck]').forEach(deck => {

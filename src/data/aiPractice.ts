@@ -1,26 +1,46 @@
 export const AI_PRACTICE_REV = 'REV 2026-Q4' as const
 export const IA_ROUTE = '/ia/' as const
 
+export type TopologyNodeId = 't3code' | 'marc' | 'grok-bot' | 'gcp' | 't3os' | 'local'
+export type TopologyLayer = 'input' | 'engine' | 'environment'
+
+export type HeroSpec = {
+  label: string
+  value: string
+  detail: string
+}
+
+export type HarnessOption = {
+  id: 'antigravity' | 'codex' | 'opencode' | 'claude'
+  harness: string
+  model: string
+  role: string
+  summary: string
+}
+
 export type TopologyNode = {
-  id: 't3code' | 'gcp' | 't3os' | 'factory'
+  id: TopologyNodeId
+  layer: TopologyLayer
   step: string
   badge: string
   name: string
+  alias?: string
   shortRole: string
+  transport?: string
+  linkMeta?: string
+  online?: boolean
+  inputs?: string[]
   headline: string
   summary: string
-  whyRemote: string
-  configNote: string
+  flowNote: string
+  connectivityNote: string
   tags: string[]
 }
 
-export type TaskMode = {
-  id: 'spec' | 'build' | 'review' | 'factory'
-  label: string
-  primaryAgent: string
-  delegated: string
-  environment: string
-  principle: string
+export type FactoryMethod = {
+  kicker: string
+  summary: string
+  tags: string[]
 }
 
 export type RealThesis = {
@@ -57,109 +77,184 @@ export const aiPractice = {
   route: IA_ROUTE,
   title: 'Cómo trabajo con IA',
   subtitle:
-    'El código nunca ha sido el moat; el producto sí. Así monto mis entornos remotos con agentes, estas son mis opiniones sin humo, lo que construyo con este setup y los prompts que de verdad reutilizo.',
+    'El código nunca ha sido el moat; el producto sí. Uso T3 Code como backend de agentes —alimentado tanto por mí como de forma autónoma por mi setup de Grok Bot—, ejecuto los harnesses en entornos remotos aislados y mantengo el criterio de producto en el centro.',
   separationNote:
     'Setup personal y opiniones propias sobre mi forma de construir; no corresponde a la infraestructura ni a la operativa de ninguna de mis experiencias profesionales.',
+  heroSpecs: [
+    {
+      label: 'Entradas al sistema',
+      value: 'Manual + Grok Bot',
+      detail: 'Sesiones directas y triggers autónomos (PRs, correos, tareas periódicas y feedback)',
+    },
+    {
+      label: 'Backend / Engine',
+      value: 'T3 Code',
+      detail: 'Orquesta hilos, worktrees, entornos y suscripciones/harnesses desde un plano único',
+    },
+    {
+      label: 'Entornos enlazados',
+      value: 'coding-vps · t3os-agents · local-dev',
+      detail: 'Red privada Tailscale, fallback T3 Connect y enlaces Full access hacia t3os-agents',
+    },
+    {
+      label: 'Stack principal',
+      value: 'Gemini Neon · Astra 6.3 · Opus 5.6',
+      detail: 'Antigravity principal; Codex, OpenCode (reutilizando suscripción) y Claude Code',
+    },
+  ] satisfies HeroSpec[],
   topologyNodes: [
     {
       id: 't3code',
-      step: '01 · ORQUESTACIÓN',
-      badge: 'SWEET SPOT',
+      layer: 'engine',
+      step: '02 · BACKEND / ENGINE',
+      badge: 'ENGINE PRINCIPAL',
       name: 'T3 Code',
-      shortRole: 'Proyectos exploratorios y trabajo diario',
-      headline: 'El sweet spot para proyectos no tan definidos',
+      alias: 'Plano de control y ejecución',
+      shortRole: 'Backend único que recibe tareas manuales y autónomas y las enruta a los entornos',
+      transport: 'Tailscale · T3 Connect · Local',
+      online: true,
+      headline: 'El engine sobre el que pivota todo el setup de agentes',
       summary:
-        'Multiplica mi productividad en el día a día gracias a funciones muy prácticas (hilos en paralelo, worktrees aislados, vista previa con anotaciones y delegación entre modelos/harnesses) para iterar especificaciones, revisar y optimizar sin perder contexto.',
-      whyRemote:
-        'Por seguridad y fluidez: elimina el riesgo de lectura o ejecución indeseada en mi máquina principal y evita convertir el portátil en un cuello de botella de aprobaciones constantes.',
-      configNote:
-        'Agente principal: Antigravity con Gemini Neon · Delegación y harnesses: principalmente Codex con Astra 6.3 y, ocasionalmente, Claude Code con Opus.',
-      tags: ['Productividad diaria', 'Hilos paralelos', 'Delegación multi-harness'],
+        'En vez de tener chats sueltos y scripts aislados, T3 Code funciona como el backend central de mi entorno: recibe tanto mis encargos directos desde la app como las tareas que despacha Grok Bot, gestiona todas mis suscripciones y harnesses sobre los entornos conectados y me deja decidir por tarea qué entorno, qué harness y qué modelo usar.',
+      flowNote:
+        'Entrada dual: sesiones interactivas desde mi dispositivo + encargos autónomos de Grok Bot (PRs, correos, tareas periódicas, feedback de usuarios). Salida hacia coding-vps, t3os-agents y local-dev eligiendo harness y modelo por hilo.',
+      connectivityNote:
+        'Conecta cada entorno sobre red privada Tailscale, mantiene T3 Connect como canal alternativo en la nube, centraliza las suscripciones/harnesses en los entornos enlazados y expone enlaces Full access hacia t3os-agents.',
+      tags: ['Backend de agentes', 'Suscripciones y harnesses', 'Entrada dual', 'Entorno × Modelo por hilo'],
+    },
+    {
+      id: 'marc',
+      layer: 'input',
+      step: '01A · ENTRADA MANUAL',
+      badge: 'INTERACTIVO',
+      name: 'Sesión directa (Marc)',
+      alias: 'This app · Trabajo interactivo',
+      shortRole: 'Especificación, diseño, revisión de producto y exploración en primera persona',
+      inputs: ['Specs', 'Diseño', 'Revisiones', 'Decisiones'],
+      headline: 'Donde defino el problema, el criterio y los límites',
+      summary:
+        'Desde la app de T3 Code abro hilos directamente cuando trabajo en proyectos poco definidos, itero especificaciones, reviso cambios visuales o decido tradeoffs de producto que no quiero delegar en automático.',
+      flowNote:
+        'Lanza hilos interactivos hacia el engine T3 Code y supervisa resultados, vistas previas y ramas antes de integrar cualquier cambio.',
+      connectivityNote:
+        'Opera desde local-dev (This device) pero despacha la ejecución pesada y los harnesses hacia los entornos remotos conectados vía Tailscale.',
+      tags: ['Criterio de producto', 'Iteración rápida', 'Control de aprobaciones'],
+    },
+    {
+      id: 'grok-bot',
+      layer: 'input',
+      step: '01B · ENTRADA AUTÓNOMA',
+      badge: 'EVENTOS → ENGINE',
+      name: 'Grok Bot',
+      alias: 'Ingesta autónoma de inputs',
+      shortRole: 'Recibe PRs, correos, tareas periódicas y feedback y los manda como tareas a T3 Code',
+      inputs: ['PRs', 'Correos', 'Tareas periódicas', 'Feedback de usuarios'],
+      headline: 'La capa autónoma que convierte señales externas en encargos',
+      summary:
+        'Mi setup de Grok Bot escucha y recibe inputs de forma autónoma —PRs, correos, tareas periódicas, feedback de usuarios y otras entradas operativas— y los canaliza al mismo backend de T3 Code en lugar de ejecutar código fuera del sistema.',
+      flowNote:
+        'Transforma eventos asíncronos en tareas concretas para T3 Code; el engine las aísla en entornos remotos con las mismas reglas que una sesión manual.',
+      connectivityNote:
+        'Unificar Grok Bot con T3 Code evita duplicar permisos o harnesses: la ejecución sigue ocurriendo en remoto, con límites claros y revisión antes de acciones sensibles.',
+      tags: ['PRs y triaje', 'Correos y feedback', 'Tareas periódicas', 'Mismo engine T3 Code'],
     },
     {
       id: 'gcp',
-      step: '02 · CLOUD REMOTO',
-      badge: 'GUARDRAILS',
-      name: 'VM en GCP',
-      shortRole: 'Ejecución remota aislada bajo demanda',
-      headline: 'Rapidez y seguridad con permisos deterministas',
+      layer: 'environment',
+      step: '03A · ENTORNO CLOUD',
+      badge: 'VM EN GCP',
+      name: 'coding-vps',
+      alias: 'VM en GCP · Cloud remoto',
+      shortRole: 'Entorno Linux cloud aislado bajo demanda con salida Full access hacia t3os-agents',
+      transport: 'Tailscale · fallback T3 Connect',
+      linkMeta: '1 link out → t3os-agents (Full access)',
+      online: true,
+      headline: 'Rapidez y aislamiento en GCP con permisos deterministas',
       summary:
-        'Ejecuto los harnesses en una VM Linux remota con permisos acotados y guardrails deterministas: así el agente trabaja con autonomía real sin obligarme a vigilar cada aprobación en mi máquina.',
-      whyRemote:
-        'Resuelve el tradeoff clásico entre ir rápido y eliminar el riesgo de acceso o ejecución sobre el equipo principal, manteniendo reproducibilidad entre sesiones.',
-      configNote:
-        'Mismo stack: Antigravity con Gemini Neon como agente principal + Codex con Astra 6.3 y, ocasionalmente, Claude Code con Opus.',
-      tags: ['Entorno Linux remoto', 'Permisos deterministas', 'Reproducible'],
+        'VM Linux remota en GCP conectada al engine T3 Code para ejecutar harnesses con autonomía real y guardrails deterministas, sin exponer el portátil ni depender de aprobaciones constantes en local.',
+      flowNote:
+        'Recibe tareas manuales y autónomas desde T3 Code y dispone de un enlace saliente (Full access) hacia t3os-agents para delegar o coordinar trabajo entre entornos.',
+      connectivityNote:
+        'Ruta principal sobre Tailscale y canal secundario mediante T3 Connect para mantener disponibilidad incluso si cambia la red.',
+      tags: ['VM en GCP', 'Tailscale + T3 Connect', 'Permisos deterministas', '1 link out → t3os-agents'],
     },
     {
       id: 't3os',
-      step: '03 · HARDWARE DEDICADO',
-      badge: 'MÁQUINA RECICLADA',
-      name: 'Equipo con t3os',
-      shortRole: 'Runner dedicado fuera del portátil',
-      headline: 'Una máquina vieja convertida en puesto de agentes',
+      layer: 'environment',
+      step: '03B · HARDWARE DEDICADO',
+      badge: 'EQUIPO CON T3OS',
+      name: 't3os-agents',
+      alias: 'Equipo con t3os · Hardware reciclado',
+      shortRole: 'Nodo dedicado de agentes que recibe delegación Full access desde coding-vps y local-dev',
+      transport: 'Tailscale',
+      linkMeta: 'Sin enlaces salientes · Recibe Full access de coding-vps y local-dev',
+      online: true,
+      headline: 'Una máquina vieja convertida en nodo dedicado de agentes',
       summary:
-        'Hardware reutilizado con t3os como entorno remoto dedicado para ejecutar tareas largas, compilaciones y pruebas de agentes sin frenar ni exponer mi máquina principal.',
-      whyRemote:
-        'Mantiene el mismo aislamiento de seguridad y ejecución remota, pero sobre hardware propio ya amortizado.',
-      configNote:
-        'Mismo stack: Antigravity con Gemini Neon como agente principal + Codex con Astra 6.3 y, ocasionalmente, Claude Code con Opus.',
-      tags: ['Hardware reciclado', 'Aislamiento real', 'Sin exponer el portátil'],
+        'Hardware propio reciclado con t3os actuando como entorno remoto dedicado para tareas largas, compilaciones y ejecución aislada de agentes. Es el nodo destino al que enlazan tanto coding-vps como local-dev.',
+      flowNote:
+        'Ejecuta cargas delegadas desde la app vía Tailscale o directamente a través de los enlaces Full access entrantes desde coding-vps y local-dev, sin enlaces salientes propios.',
+      connectivityNote:
+        'Mismo aislamiento de seguridad que la nube pero sobre hardware ya amortizado, accesible por red privada Tailscale y sin exponer mi equipo personal.',
+      tags: ['Equipo con t3os', 'Hardware reciclado', 'Destino Full access', 'Tailscale'],
     },
     {
-      id: 'factory',
-      step: '04 · ESCALA',
-      badge: 'PROYECTOS LARGOS',
-      name: 'Software Factory',
-      shortRole: 'Flujos compartidos y verificación estricta',
-      headline: 'Cuando el proyecto crece, el proceso es el multiplicador',
+      id: 'local',
+      layer: 'environment',
+      step: '03C · EQUIPO LOCAL',
+      badge: 'THIS DEVICE',
+      name: 'local-dev',
+      alias: 'Equipo local · Punto de control',
+      shortRole: 'Máquina desde la que opero T3 Code y delego trabajo pesado hacia t3os-agents',
+      transport: 'This device (local)',
+      linkMeta: '1 link out → t3os-agents (Full access)',
+      online: true,
+      headline: 'Control local en la mano; ejecución arriesgada fuera del portátil',
       summary:
-        'Para proyectos largos, montar una software factory con metodologías definidas, permisos acotados, pasos de revisión/simulación y flujos compartidos entre desarrolladores aporta valor real.',
-      whyRemote:
-        'Combina autonomía en remoto con puertas deterministas de verificación antes de que nada llegue a producción.',
-      configNote:
-        'Optimizado para la tarea y el flujo en cuestión: crear benchmarks propios para decidir qué etapas aportan valor y qué combinación de modelo + harness rinde mejor en cada paso.',
-      tags: ['Benchmarks por etapa', 'Simulación y revisión', 'Flujos compartidos'],
+        'Mi equipo personal actúa como cliente de la app de T3 Code y entorno local ligero para inspección inmediata, pero mantiene un enlace saliente Full access hacia t3os-agents para sacar fuera del portátil el trabajo pesado o autónomo.',
+      flowNote:
+        'Sirve como interfaz directa (This device) para abrir hilos, revisar diffs o vistas previas y despachar ejecución aislada hacia t3os-agents o coding-vps.',
+      connectivityNote:
+        'Evita convertir el portátil en un cuello de botella de aprobaciones o en una superficie expuesta cuando un agente necesita autonomía real.',
+      tags: ['This device', 'Interfaz T3 Code', '1 link out → t3os-agents', 'Sin riesgo local'],
     },
   ] satisfies TopologyNode[],
-  taskModes: [
+  harnessPool: [
     {
-      id: 'spec',
-      label: 'Especificación y diseño',
-      primaryAgent: 'Antigravity · Gemini Neon',
-      delegated: 'Codex (Astra 6.3) · ocasionalmente Claude Code (Opus)',
-      environment: 'T3 Code + entorno remoto',
-      principle:
-        'Explicar bien el problema, pulir el diseño y desafiar supuestos antes de tocar código. Aquí es donde la comunicación clara con Gemini Neon marca más diferencia.',
+      id: 'antigravity',
+      harness: 'Antigravity',
+      model: 'Gemini Neon',
+      role: 'Principal',
+      summary: 'Especificación, diseño, iteración diaria y dirección general de tareas sin irse por las ramas.',
     },
     {
-      id: 'build',
-      label: 'Implementación aislada',
-      primaryAgent: 'Antigravity · Gemini Neon',
-      delegated: 'Codex (Astra 6.3) · ocasionalmente Claude Code (Opus)',
-      environment: 'VM en GCP o equipo con t3os',
-      principle:
-        'Ejecutar siempre en remoto con guardrails deterministas para iterar a alta velocidad sin riesgo sobre la máquina principal ni aprobar cada comando en local.',
+      id: 'codex',
+      harness: 'Codex',
+      model: 'Astra 6.3',
+      role: 'Delegación',
+      summary: 'Revisión crítica, detección de bordes y optimización técnica delegada desde el mismo plano T3 Code.',
     },
     {
-      id: 'review',
-      label: 'Revisión y optimización',
-      primaryAgent: 'Antigravity · Gemini Neon (orquestador)',
-      delegated: 'Codex (Astra 6.3) · ocasionalmente Claude Code (Opus)',
-      environment: 'Hilo independiente en T3 Code',
-      principle:
-        'Delegar la auditoría y optimización a Codex con Astra 6.3 (y ocasionalmente Claude Code con Opus) para romper sesgos y detectar fallos de producto, rendimiento o bordes.',
+      id: 'opencode',
+      harness: 'OpenCode',
+      model: 'Astra 6.3',
+      role: 'Suscripción',
+      summary: 'Harness alternativo conectado a suscripciones que ya tengo: desacopla qué harness ejecuto del modelo o suscripción.',
     },
     {
-      id: 'factory',
-      label: 'Proyecto largo (Factory)',
-      primaryAgent: 'Flujo compartido entre devs',
-      delegated: 'Benchmarks por etapa (combinación óptima modelo + harness)',
-      environment: 'Remoto + pasos de revisión y simulación',
-      principle:
-        'Optimizar cada flujo con datos: crear benchmarks propios para validar si una etapa extra o una combinación concreta de modelo y harness aporta valor real.',
+      id: 'claude',
+      harness: 'Claude Code',
+      model: 'Opus 5.6',
+      role: 'Ocasional',
+      summary: 'Segunda opinión puntual y contraste en decisiones o refactors delicados cuando conviene cambiar de modelo.',
     },
-  ] satisfies TaskMode[],
+  ] satisfies HarnessOption[],
+  factoryMethod: {
+    kicker: 'Cuándo escalar a Software Factory · Proyectos largos y en equipo',
+    summary:
+      'Cuando un proyecto crece o se comparte entre varios desarrolladores, añado metodologías definidas, pasos de revisión/simulación y benchmarks propios por etapa para validar con datos qué combinación de modelo y harness aporta valor real.',
+    tags: ['Benchmarks propios por etapa', 'Simulación y revisión', 'Flujos compartidos entre devs'],
+  } satisfies FactoryMethod,
   theses: [
     {
       number: '01',
@@ -173,15 +268,15 @@ export const aiPractice = {
       tag: 'REMOTO · GUARDRAILS DETERMINISTAS',
       title: 'Los harnesses deberían ejecutarse siempre en remoto.',
       body:
-        'Correr agentes en tu máquina te obliga a vigilar cada aprobación y expone tu equipo local a riesgos de lectura o ejecución. Llevarlos a un entorno remoto con permisos y guardrails deterministas ofrece el mejor equilibrio entre rapidez y seguridad. Para proyectos largos, una software factory con metodologías, revisión/simulación y flujos compartidos entre devs aporta valor; para proyectos menos definidos, un setup remoto con T3 Code es el sweet spot.',
+        'Correr agentes en tu máquina te obliga a vigilar cada aprobación y expone tu equipo local a riesgos de lectura o ejecución. Llevarlos a un entorno remoto con permisos y guardrails deterministas ofrece el mejor equilibrio entre rapidez y seguridad. Para proyectos largos, una software factory con metodologías, revisión/simulación y flujos compartidos entre devs aporta valor; en mi día a día, T3 Code como engine remoto alimentado por mí y por Grok Bot es el sweet spot.',
     },
     {
       number: '03',
       tag: 'MODELO PRINCIPAL · REV 2026-Q4',
       title: 'Gemini Neon es hoy el mejor modelo para trabajar día a día.',
       body:
-        'Puede haber alternativas más inteligentes en benchmarks, pero en mi experiencia es el modelo con el que resulta más fácil comunicarse, el que mejor ataca un problema sin distraerse ni irse por las ramas y con mejor capacidad de optimización. Lo uso en Antigravity como agente principal para explicar tareas e iterar especificaciones y diseño, y delego principalmente en Codex con Astra 6.3 (y ocasionalmente Claude Code con Opus) para revisar y optimizar.',
-      footnote: 'Stack actual (REV 2026-Q4): Antigravity + Gemini Neon · Codex + Astra 6.3 · ocasionalmente Claude Code + Opus.',
+        'Puede haber alternativas más inteligentes en benchmarks, pero en mi experiencia es el modelo con el que resulta más fácil comunicarse, el que mejor ataca un problema sin distraerse ni irse por las ramas y con mejor capacidad de optimización. Lo uso en Antigravity como agente principal para explicar tareas e iterar especificaciones y diseño, y delego principalmente en Codex con Astra 6.3 (también ejecutable vía OpenCode con la misma suscripción y, ocasionalmente, Claude Code con Opus 5.6) para revisar y optimizar.',
+      footnote: 'Stack actual (REV 2026-Q4): Antigravity + Gemini Neon · Codex / OpenCode + Astra 6.3 · ocasionalmente Claude Code + Opus 5.6.',
     },
     {
       number: '04',
@@ -224,15 +319,15 @@ export const aiPractice = {
         'Ejemplo práctico de salir de la zona de confort combinando criterio de producto, iniciativa y exploración de flujos 3D con MCP/skills de Blender. Todavía sin desplegar en producción ni incorporado al CV.',
     },
     {
-      id: 'lab-next',
-      name: 'Próximos experimentos',
-      status: '◌ En exploración',
+      id: 'grok-bot-pipeline',
+      name: 'Grok Bot → T3 Code',
+      status: '● Uso personal · Integrado con el engine',
       accent: false,
-      stack: 'Bot IA · Audio /genai/',
+      stack: 'Eventos · T3 Code · Entornos remotos',
       summary:
-        'Setup de bot operativo con IA (cuando tenga problema resuelto y controles verificables) y píldoras cortas explicando los fundamentos de LLMs del cuaderno /genai/.',
-      href: '/genai/',
-      linkLabel: 'Ver cuaderno /genai/',
+        'Flujo autónomo personal que recibe PRs, correos, tareas periódicas y feedback de usuarios y los despacha como encargos al backend de T3 Code sobre coding-vps y t3os-agents.',
+      href: '#topologia',
+      linkLabel: 'Inspeccionar flujo en la topología',
     },
   ] satisfies FactoryItem[],
   prompts: [

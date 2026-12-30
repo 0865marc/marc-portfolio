@@ -108,33 +108,39 @@ describe('professional profile source', () => {
 })
 
 describe('ai practice source', () => {
-  it('exposes interactive /ia/ topology, task router, 4 real theses, factory showcase and prompts', () => {
+  it('exposes interactive /ia/ T3 Code topology, Grok Bot input, task router, 4 real theses, factory showcase and prompts', () => {
     expect(aiPractice.rev).toBe(AI_PRACTICE_REV)
     expect(aiPractice.route).toBe(IA_ROUTE)
-    expect(aiPractice.topologyNodes.map(node => node.name)).toEqual([
-      'T3 Code',
-      'VM en GCP',
-      'Equipo con t3os',
-      'Software Factory',
+    expect(aiPractice.heroSpecs).toHaveLength(4)
+    expect(aiPractice.topologyNodes.map(node => [node.id, node.name])).toEqual([
+      ['t3code', 'T3 Code'],
+      ['marc', 'Sesión directa (Marc)'],
+      ['grok-bot', 'Grok Bot'],
+      ['gcp', 'coding-vps'],
+      ['t3os', 't3os-agents'],
+      ['local', 'local-dev'],
     ])
-    expect(aiPractice.taskModes).toHaveLength(4)
-    expect(aiPractice.taskModes[0].primaryAgent).toBe('Antigravity · Gemini Neon')
-    expect(aiPractice.taskModes[0].delegated).toContain('Codex (Astra 6.3)')
-    expect(aiPractice.taskModes[3].delegated).toContain('Benchmarks')
+    expect(aiPractice.harnessPool.map(item => [item.harness, item.model])).toEqual([
+      ['Antigravity', 'Gemini Neon'],
+      ['Codex', 'Astra 6.3'],
+      ['OpenCode', 'Astra 6.3'],
+      ['Claude Code', 'Opus 5.6'],
+    ])
+    expect(aiPractice.factoryMethod.summary).toContain('benchmarks propios')
     expect(aiPractice.separationNote).not.toContain('Taurus')
     expect(aiPractice.theses).toHaveLength(4)
     expect(aiPractice.factoryItems.map(item => item.name)).toEqual([
       'ButiPunt',
       'Ainkii',
       'my brawlio',
-      'Próximos experimentos',
+      'Grok Bot → T3 Code',
     ])
     expect(aiPractice.prompts).toHaveLength(6)
     for (const id of ['ci-speedup', 'cost-latency-hunt', 'pr-issue-triage', 'test-purge', 'slop-audit', 'ci-regression-guardrails']) {
       expect(aiPractice.prompts.some(prompt => prompt.id === id)).toBe(true)
     }
     const serialized = JSON.stringify(aiPractice)
-    for (const forbidden of ['Oliana', 'Hetzner', 'Telegram', '24/7', 'Hermes', 'ChatGPT', 'GPT-4', 'GPT-5', 'portfolio.mybrawl.io']) {
+    for (const forbidden of ['Oliana', 'Hetzner', 'Telegram', '24/7', 'Hermes', 'ChatGPT', 'GPT-4', 'GPT-5', 'portfolio.mybrawl.io', 'hp-victus']) {
       expect(serialized).not.toContain(forbidden)
     }
   })
