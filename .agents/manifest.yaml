@@ -4,7 +4,7 @@ project:
   root: .
   environment: production
   default_branch: main
-  public_target: portfolio.mybrawl.io
+  public_target: mteixido.dev
 identity:
   source: package.json
   package_name: marc-portfolio

@@ -17,8 +17,8 @@
     "measure:assets": "node scripts/measure-route-assets.mjs",
     "generate:motion": "node scripts/generate-project-motion.mjs",
     "benchmark:lighthouse": "node scripts/benchmark-lighthouse.mjs",
-    "verify:agents": "python3 .agents/scripts/validate_design.py .agents/DESIGN.md && python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
-    "verify": "npm run verify:agents && npm run check && npm run test:unit && npm run build && npm run test:static && npm run measure:assets"
+    "verify:agents": "python3 .agents/skills/design-principles/scripts/elemental.py check . && python3 .agents/scripts/validate_design.py .agents/DESIGN.md && python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
+    "verify": "npm run verify:agents && npm run check && npm run test:unit && npm run build && npm run test:static && node scripts/measure-profile.mjs && npm run measure:assets"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",
