@@ -1,0 +1,157 @@
+{
+  "id": "curso-5",
+  "expCode": "EXP-02",
+  "courseId": "curso-5",
+  "courseNumber": "05",
+  "courseLabel": "Curso 05 · SFT y Reward Modeling (M1)",
+  "sourceHref": "/genai/curso-5/",
+  "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 05 (M1) · SFT Y REWARD MODELING",
+  "title": "Enseñar a obedecer y a juzgar: Instruction Tuning y Reward Modeling",
+  "summary": "Animación Canvas 2.5D narrada desde los apuntes del Curso 5 (Módulo 1) en /genai/curso-5/: del modelo base a plantillas SFT, Instruction Masking y NLL, experimento CodeAlpaca-20k con OPT-350M + LoRA (0,4 → 14,7), juez escalar num_labels=1 en el ejemplo de la Antártida (0,89 vs 0,03) y curva Bradley-Terry con puente hacia M2 (PPO y DPO).",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-5/; no es mi voz personal.",
+  "voice": {
+    "provider": "ElevenLabs",
+    "modelId": "eleven_multilingual_v2",
+    "voiceId": "yv3vt90rgveHul7WsJb3",
+    "voiceLabel": "Ricky · Español (ElevenLabs)",
+    "languageCode": "es",
+    "voiceSettings": {
+      "stability": 0.52,
+      "similarity_boost": 0.78,
+      "style": 0.12,
+      "speed": 1.06,
+      "use_speaker_boost": true
+    }
+  },
+  "audioPath": "/media/ia/genai-curso-5-explainer.mp3",
+  "audioBitrateKbps": 32,
+  "scriptPrompt": "A partir de los apuntes verificados de /genai/curso-5/ (Módulo 1), redacta un guion educativo de ~96 s (~220 palabras) en 5 escenas y 10 cues separando notación técnica visible y lectura natural en español.",
+  "marcReview": [
+    "Debate editorial en 2 rondas: retirado GenaiWalkthrough.astro (que usaba prompt y Δ=1,5 ausentes del Cuaderno) en favor de animación Canvas 2.5D y bloques nativos fieles al Cuaderno.",
+    "Contraste 1:1 con /genai/curso-5/: ejemplo del océano más grande, CodeAlpaca-20k (~40% con input, 80/20), NLL (0,2→1,61 vs 0,7→0,36), OPT-350M + LoRA (0,4 → 14,7), GPT-2 num_labels=1 (Antártida 0,89 vs 0,03), Bradley-Terry Δ=0..3 y 60–70% humano real."
+  ],
+  "scenes": [
+    {
+      "id": "base-vs-sft",
+      "index": "01",
+      "label": "Base vs SFT",
+      "kicker": "ESCENA 01 · DE AUTOCOMPLETAR A OBEDECER",
+      "title": "De autocompletador descarrilado a asistente en plantilla",
+      "badge": "INSTRUCTION · INPUT (~40 %) · OUTPUT"
+    },
+    {
+      "id": "instruction-masking",
+      "index": "02",
+      "label": "Masking y NLL",
+      "kicker": "ESCENA 02 · INSTRUCTION MASKING Y NLL",
+      "title": "Lee la pregunta; calcula la pérdida solo en la respuesta",
+      "badge": "LOSS = −log P · SOLO RESPUESTA"
+    },
+    {
+      "id": "codealpaca-lab",
+      "index": "03",
+      "label": "Lab CodeAlpaca",
+      "kicker": "ESCENA 03 · EXPERIMENTO SFT + LORA",
+      "title": "CodeAlpaca-20k con OPT-350M + LoRA: de 0,4 a 14,7",
+      "badge": "SACREBLEU: 0,4 → 14,7 (>35×)"
+    },
+    {
+      "id": "reward-judge",
+      "index": "04",
+      "label": "Reward Model",
+      "kicker": "ESCENA 04 · ENTRENAR AL JUEZ AUTOMÁTICO",
+      "title": "Comparar pares frente a puntuar del 1 al 10",
+      "badge": "GPT-2 · num_labels = 1 · 0,89 vs 0,03"
+    },
+    {
+      "id": "bradley-terry-m2",
+      "index": "05",
+      "label": "Bradley-Terry → M2",
+      "kicker": "ESCENA 05 · BRADLEY-TERRY Y PASO A M2",
+      "title": "Curva de pérdida, trampa del 100 % y puente a PPO y DPO",
+      "badge": "REAL: 60–70 % · M2: PPO (KL) / DPO"
+    }
+  ],
+  "cues": [
+    {
+      "id": "c01",
+      "sceneId": "base-vs-sft",
+      "focus": "base-derail",
+      "tag": "MODELO BASE",
+      "display": "Un modelo base solo autocompleta: si preguntas «¿Cuál es el océano más grande?», puede seguir escribiendo un examen de geografía.",
+      "spoken": "Un modelo base solo autocompleta: si preguntas por el océano más grande, puede seguir escribiendo un examen de geografía."
+    },
+    {
+      "id": "c02",
+      "sceneId": "base-vs-sft",
+      "focus": "sft-template",
+      "tag": "PLANTILLA SFT",
+      "display": "Instruction Tuning (SFT) alinea instruction, input opcional (~40 % en CodeAlpaca) y output con saltos \\n y </s> para saber callarse.",
+      "spoken": "Instruction Tuning alinea orden, contexto opcional y respuesta en plantilla fija, con saltos de línea y marca de fin para saber callarse."
+    },
+    {
+      "id": "c03",
+      "sceneId": "instruction-masking",
+      "focus": "mask-laser",
+      "tag": "INSTRUCTION MASKING",
+      "display": "Con Instruction Masking (DataCollatorForCompletionOnlyLM), lee la pregunta como contexto pero calcula la pérdida solo sobre la respuesta.",
+      "spoken": "Con Instruction Masking, el collator de respuesta deja leer la pregunta como contexto, pero calcula la pérdida solo sobre la respuesta."
+    },
+    {
+      "id": "c04",
+      "sceneId": "instruction-masking",
+      "focus": "nll-meter",
+      "tag": "NLL · −log P",
+      "display": "Sobre cada token de respuesta aplica NLL (−log P): dar 0,2 a «Pacific» castiga 1,61; subir a 0,7 baja el error a 0,36.",
+      "spoken": "Dar cero coma dos a Pacific castiga uno sesenta y uno; subir a cero coma siete baja a cero treinta y seis."
+    },
+    {
+      "id": "c05",
+      "sceneId": "codealpaca-lab",
+      "focus": "sft-pipeline",
+      "tag": "OPT-350M + LORA",
+      "display": "En el lab con CodeAlpaca-20k (80/20, sin input), adaptamos facebook/opt-350m con LoRA (r=16, q_proj/v_proj) y SFTTrainer en fp16.",
+      "spoken": "En el laboratorio con CodeAlpaca, adaptamos OPT de trescientos cincuenta millones con Lora de rango dieciséis y SFT en media precisión."
+    },
+    {
+      "id": "c06",
+      "sceneId": "codealpaca-lab",
+      "focus": "sacrebleu-jump",
+      "tag": "0,4 → 14,7 (>35×)",
+      "display": "Con beam search (num_beams=5), SacreBLEU salta de 0,4 a 14,7 (>35×); aun así, obedecer la plantilla no evita alucinaciones ni mal tono.",
+      "spoken": "Con búsqueda en haz, Sacrebleu salta de cero coma cuatro a catorce coma siete; aun así, obedecer no evita alucinaciones ni mal tono."
+    },
+    {
+      "id": "c07",
+      "sceneId": "reward-judge",
+      "focus": "pairwise-scale",
+      "tag": "PARES VS NOTAS",
+      "display": "Puntuar del 1 al 10 varía según el humor del evaluador (82 vs 65); comparar pares (chosen vs rejected) es más rápido y consistente.",
+      "spoken": "Puntuar del uno al diez varía según el humor de cada persona; comparar dos respuestas lado a lado resulta mucho más consistente."
+    },
+    {
+      "id": "c08",
+      "sceneId": "reward-judge",
+      "focus": "antarctica-balance",
+      "tag": "JUEZ · num_labels=1",
+      "display": "GPT-2 (num_labels=1, pad_token = eos_token) puntúa 0,89 al Tratado Antártico frente a 0,03 a «Penguin overlords run the show».",
+      "spoken": "GPT dos con una sola neurona puntúa cero ochenta y nueve al Tratado Antártico frente a cero cero tres a los pingüinos."
+    },
+    {
+      "id": "c09",
+      "sceneId": "bradley-terry-m2",
+      "focus": "bt-curve",
+      "tag": "BRADLEY-TERRY",
+      "display": "L = −ln σ(Δ): empuja fuerte en empate (Δ=0 → 0,693) y calma el gradiente cuando la brecha llega a Δ=3 (95 % · 0,049).",
+      "spoken": "La pérdida Bradley Terry empuja fuerte en empate y calma el gradiente cuando la ventaja de la buena llega a tres."
+    },
+    {
+      "id": "c10",
+      "sceneId": "bradley-terry-m2",
+      "focus": "winrate-m2",
+      "tag": "60–70 % REAL · M2",
+      "display": "El 100 % del lab es sintético sobre train; en humanos reales, 60–70 % ya es buen juez. Siguiente en M2: PPO (penalización KL) y DPO.",
+      "spoken": "El cien por cien del laboratorio es sintético; en datos humanos, sesenta a setenta por ciento es un buen juez. Siguen PPO con freno KL y DPO."
+    }
+  ]
+}

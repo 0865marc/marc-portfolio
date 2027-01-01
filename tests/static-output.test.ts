@@ -230,7 +230,7 @@ describe('static output', () => {
     expect(sitemap).toContain('<loc>https://mteixido.dev/genai/</loc>')
     expect(sitemap).not.toContain('/aprendizaje/')
     expect(learningCourses).toHaveLength(7)
-    expect(publishedCourses.length).toBeGreaterThanOrEqual(1)
+    expect(publishedCourses).toHaveLength(5)
     expect(humanGlossary).toHaveLength(52)
     expect(trainingChecks).toHaveLength(11)
 

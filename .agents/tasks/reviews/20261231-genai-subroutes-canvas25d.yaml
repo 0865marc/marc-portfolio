@@ -1,0 +1,53 @@
+schema_version: 1
+task_id: "20261231-genai-subroutes-canvas25d"
+review_status: pending
+summary: "Split /genai/ into dedicated static subroutes (/genai/curso-1/..curso-5/) with bespoke narrative chapters grounded in the Cuaderno Humano, per-course glossaries and silent-pitfall checklists, and a live 60fps HiDPI Canvas 2.5D + ElevenLabs RMS-synced animation engine."
+knowledge_delta:
+  added_nodes:
+    - path: "src/pages/genai/[course].astro"
+      symbol: "getStaticPaths"
+      fact: "Emits static subroutes /genai/curso-1/ through /genai/curso-5/, pairing each course's bespoke content component with GenaiCanvasStage, its curated glossary (#glosario-curso), its silent pitfalls (#fallos-curso), and course quiz (#ponte-a-prueba)."
+      evidence: "src/pages/genai/[course].astro; src/pages/sitemap.xml.ts"
+    - path: "src/components/GenaiCanvasStage.astro"
+      fact: "Datasheet Industrial 16:9 Canvas 2.5D stage with preload=none ElevenLabs mono CBR audio, live caption bar, 5-scene jump controls, speed switcher, no-JS native audio + static scene summary + full collapsible transcript, and prefers-reduced-motion static keyframes."
+      evidence: "src/components/GenaiCanvasStage.astro; src/scripts/genaiCanvasStage.ts"
+    - path: "src/scripts/genaiCanvasStage.ts"
+      fact: "Live 60fps HiDPI Canvas 2.5D engine (DPR capped at 2, 3D perspective dot horizon, 15 Hz base36 RMS voice envelope, IntersectionObserver pause) rendering 25 bespoke scenes across Courses 01-05."
+      evidence: "src/scripts/genaiCanvasStage.ts; scripts/generate-genai-audio-explainer.mjs"
+    - path: "src/components/genai/"
+      fact: "Five bespoke course narrative components (Course1Content.astro through Course5Content.astro) grounded in Marc's IBM GenAI Cuaderno Humano without repeating a single uniform card template."
+      evidence: "src/components/genai/Course1Content.astro; Course2Content.astro; Course3Content.astro; Course4Content.astro; Course5Content.astro"
+  changed_nodes:
+    - path: "src/pages/genai/index.astro"
+      fact: "Acts as the /genai/ hub indexing all 7 courses (linking to the 5 published subroutes and disabling C6-C7), hosting the searchable 52-term human glossary and 11-item silent pitfalls museum, and forwarding legacy #curso-1..5 hashes to /genai/curso-X/."
+      evidence: "src/pages/genai/index.astro; src/scripts/learningLabs.ts"
+    - path: "scripts/generate-genai-audio-explainer.mjs"
+      fact: "Synthesizes Courses 01-05 via ElevenLabs /with-timestamps into compact 32 kbps 24 kHz mono CBR MP3s and extracts a 15 Hz base36 RMS speech envelope into src/data/genaiAudioExplainers.ts."
+      evidence: "scripts/generate-genai-audio-explainer.mjs; scripts/genai-explainers/curso-1..5.json"
+    - path: "src/data/learningCourses.ts"
+      symbol: "publishedCourses, courseChecks, getCourseGlossary, humanGlossary, trainingChecks"
+      fact: "Exports 52 glossary entries, 11 global silent pitfalls, per-course pitfall lists, curated per-course glossary helper with bridge cards, 27 quiz items, and subroute /genai/curso-X/ hrefs."
+      evidence: "src/data/learningCourses.ts; tests/static-output.test.ts"
+  deprecated_nodes:
+    - path: "src/components/GenaiAudioStage.astro"
+      fact: "Retired HTML/SVG slide player replaced across all 5 published courses by GenaiCanvasStage.astro + src/scripts/genaiCanvasStage.ts."
+      evidence: "src/components/GenaiCanvasStage.astro; src/pages/genai/[course].astro"
+    - path: "src/components/GenaiWalkthrough.astro"
+      fact: "Retired static Course 5 walkthrough (removed ungrounded prompt and delta example) in favor of Course5Content.astro and Canvas 2.5D."
+      evidence: "src/components/genai/Course5Content.astro; scripts/genai-explainers/curso-5.json"
+    - path: "src/components/LearningNotes.astro"
+      fact: "Retired monolithic deep-dive notes file replaced by bespoke per-course components under src/components/genai/."
+      evidence: "src/components/genai/; src/pages/aprendizaje/[id].astro"
+  adr_needed: false
+  adr_reason: ""
+  design_changed: false
+  design_notes: "Maintains Datasheet Industrial tokens, 44 px targets, no-JS readability, reduced-motion static poses, and G3 budgets."
+  stale_knowledge:
+    - path: ".agents/context/architecture.md"
+      fact: "Route summary still mentions GenaiAudioStage, GenaiWalkthrough, and 9-rule checklist instead of /genai/curso-1..5/ subroutes, GenaiCanvasStage, 52-term glossary, and 11-rule checklist."
+      evidence: ".agents/context/architecture.md:10,27"
+    - path: ".agents/DESIGN.md"
+      fact: "Components list still mentions GenaiWalkthrough and 9-rule checklist instead of /genai/ subroutes and GenaiCanvasStage."
+      evidence: ".agents/DESIGN.md:142"
+reviewed_by: ""
+reviewed_at: ""

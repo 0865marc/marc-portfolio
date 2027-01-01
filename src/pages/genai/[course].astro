@@ -8,6 +8,7 @@ import Course1Content from '../../components/genai/Course1Content.astro'
 import Course2Content from '../../components/genai/Course2Content.astro'
 import Course3Content from '../../components/genai/Course3Content.astro'
 import Course4Content from '../../components/genai/Course4Content.astro'
+import Course5Content from '../../components/genai/Course5Content.astro'
 import { genaiAudioExplainers } from '../../data/genaiAudioExplainers'
 import {
   learningCourses,
@@ -157,6 +158,7 @@ const nextCourse = currentIdx >= 0 && currentIdx < publishedCourses.length - 1 ?
           {courseId === 'curso-2' && <Course2Content />}
           {courseId === 'curso-3' && <Course3Content />}
           {courseId === 'curso-4' && <Course4Content />}
+          {courseId === 'curso-5' && <Course5Content />}
 
           {course.quiz.length > 0 && (
             <section id="ponte-a-prueba" class="course-quiz scroll-mt-6" aria-labelledby="quiz-title">

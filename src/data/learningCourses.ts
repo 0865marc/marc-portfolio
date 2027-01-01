@@ -287,7 +287,7 @@ export const learningCourses: readonly LearningCourse[] = [
     title: 'Enseñar a obedecer y a juzgar: Instruction Tuning y Reward Modeling',
     status: 'in-progress',
     statusLabel: 'Módulo 1 cubierto · M2 en curso',
-    available: false,
+    available: true,
     officialTitle: 'Generative AI Advanced Fine-Tuning for LLMs',
     url: 'https://www.coursera.org/learn/generative-ai-advanced-fine-tuning-for-llms',
     question: '¿Cómo deja un modelo de autocompletar sin rumbo para seguir instrucciones y aprender qué prefieren las personas?',

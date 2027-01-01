@@ -888,10 +888,120 @@ function renderSpec(e: Env, groups: readonly SpecGroup[]) {
   })
 }
 
+function renderC5(e: Env) {
+  const { c, t, p, op, amp, si, k } = e
+  head(e)
+  if (si === 0) {
+    node(c, 160, 412, k[3], k[4], WH, true, amp)
+    arc(c, 185, 400, 390, 276, 760, 276, eo(pr(p, 0.05, 0.4)), RL, 3, 12, 1)
+    tx(c, k[5], 420, 256, RL, 12)
+    tx(c, k[6], 455, 336, 'rgba(252,165,165,0.88)', 20, 0, 300)
+    const s2 = eo(pr(p, 0.4, 0.8))
+    fade(c, op * s2, () => {
+      arc(c, 185, 422, 460, 475, 1110, 475, s2, S, 3.8, 16, 0, t * 0.78)
+      tx(c, k[7], 420, 446, GL, 12)
+      tx(c, k[8], 420, 526, WH, 28, 0, 500)
+      node(c, 1125, 475, k[9], k[10], GL, true, amp)
+    })
+  } else if (si === 1) {
+    const lx = 110 + eio(pr(p, 0.08, 0.48)) * 575
+    c.save()
+    c.strokeStyle = S
+    c.lineWidth = 3
+    c.shadowColor = S
+    c.shadowBlur = 18
+    c.beginPath()
+    c.moveTo(lx, 255)
+    c.lineTo(lx, 452)
+    c.stroke()
+    c.restore()
+    k[3].split('|').forEach((w, i) => {
+      const m = i < 3
+      const x = 130 + i * 165
+      const mut = m && x <= lx + 20
+      word(c, x, 366, w, mut ? k[4] : m ? k[5] : k[6], mut ? FAIN : i === 4 ? GL : S, !m, 122)
+    })
+    fade(c, op * eo(pr(p, 0.46, 0.82)), () => {
+      tx(c, k[7], 130, 514, RL, 13)
+      tx(c, k[8], 130, 554, GL, 13)
+      tx(c, k[9], 130, 594, DIM, 12)
+    })
+  } else if (si === 2) {
+    chain(e, [[k[3], k[4], 165, BL], [k[5], k[6], 540, S, 1], [k[7], k[8], 930, GL]], 305, 265, 0)
+    const jp = eo(pr(p, 0.24, 0.52))
+    tx(c, k[9], 120, 446, RL, 13)
+    box(c, 120, 460, 26, 24, R)
+    tx(c, `${k[10]}${(0.4 + 14.3 * jp).toFixed(1).replace('.', ',')}${k[11]}`, 120, 524, GL, 13)
+    const gr = c.createLinearGradient(120, 0, 120 + 960 * jp, 0)
+    gr.addColorStop(0, S)
+    gr.addColorStop(1, GL)
+    c.fillStyle = gr
+    c.fillRect(120, 538, 960 * jp, 28)
+    tx(c, k[12], 120, 608, SL, 12.5)
+  } else if (si === 3) {
+    const tl = eio(pr(p, 0.34, 0.74))
+    const a = -0.22 * tl
+    const [dx, dy] = [Math.cos(a) * 330, Math.sin(a) * 330]
+    c.save()
+    c.strokeStyle = WH
+    c.lineWidth = 4
+    c.shadowColor = S
+    c.shadowBlur = 12
+    c.beginPath()
+    c.moveTo(640 - dx, 435 - dy)
+    c.lineTo(640 + dx, 435 + dy)
+    c.stroke()
+    c.restore()
+    node(c, 640, 435, k[3], k[4], S, true, amp)
+    node(c, 640 - dx, 425 - dy, k[5], k[6], GL, tl > 0.3, amp)
+    node(c, 640 + dx, 425 + dy, k[7], k[8], RL, false, amp)
+    tx(c, k[9], 140, 272, BL, 12.5)
+    tx(c, k[10], 140, 594, SL, 12.5)
+  } else {
+    const [ox, oy, gw] = [92, 540, 540]
+    c.strokeStyle = 'rgba(243,242,238,0.28)'
+    c.lineWidth = 1.5
+    c.beginPath()
+    c.moveTo(ox, 300)
+    c.lineTo(ox, oy)
+    c.lineTo(ox + gw, oy)
+    c.stroke()
+    const btX = (d: number) => ox + (d / 3) * gw
+    const btY = (d: number) => oy - Math.log(1 + Math.exp(-d)) * 285
+    c.save()
+    c.strokeStyle = S
+    c.lineWidth = 4
+    c.shadowColor = S
+    c.shadowBlur = 14
+    c.beginPath()
+    for (let i = 0; i <= 60; i += 1) {
+      const d = (i / 60) * 3
+      if (i === 0) c.moveTo(btX(d), btY(d))
+      else c.lineTo(btX(d), btY(d))
+    }
+    c.stroke()
+    c.restore()
+    const cd = eio(pr(p, 0.05, 0.6)) * 3
+    dot(c, btX(cd), btY(cd), 7 + amp * 3, WH, 18)
+    for (let d = 0; d <= 3; d += 1) tx(c, `Δ=${d}`, btX(d) - 10, oy + 22, d === 0 ? SL : d === 3 ? GL : DIM, 11.5)
+    tx(c, k[3], ox, 594, SL, 12)
+    const m2 = eo(pr(p, 0.45, 0.82))
+    fade(c, op * m2, () => {
+      tx(c, k[4], 715, 310, RL, 14)
+      tx(c, k[5], 715, 352, GL, 14)
+      arc(c, 715, 435, 920, 395, 1135, 412, m2, S, 3)
+      arc(c, 715, 435, 920, 485, 1135, 502, m2, B, 3)
+      tx(c, k[6], 820, 404, SL, 14)
+      tx(c, k[7], 820, 526, BL, 14)
+    })
+  }
+}
+
 const renderers: Record<string, (e: Env) => void> = {
   'curso-1': renderC1,
   'curso-3': renderCurso3,
   'curso-4': renderCurso4,
+  'curso-5': renderC5,
 }
 const bespokeCueCourses = new Set(['curso-3', 'curso-4'])
 
