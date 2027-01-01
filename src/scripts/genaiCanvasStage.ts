@@ -2,6 +2,7 @@
 // Driven by ElevenLabs character timestamps + compact 15 Hz base36 RMS speech envelope.
 // Course-specific copy is SSR-injected per subroute via <script type="application/json" data-gax-copy>.
 import { renderCurso3 } from './genaiScenes/curso3'
+import { renderCurso4 } from './genaiScenes/curso4'
 
 type SceneMeta = {
   id: string
@@ -890,8 +891,9 @@ function renderSpec(e: Env, groups: readonly SpecGroup[]) {
 const renderers: Record<string, (e: Env) => void> = {
   'curso-1': renderC1,
   'curso-3': renderCurso3,
+  'curso-4': renderCurso4,
 }
-const bespokeCueCourses = new Set(['curso-3'])
+const bespokeCueCourses = new Set(['curso-3', 'curso-4'])
 
 // ============================================================================
 // Stage Controller

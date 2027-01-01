@@ -227,7 +227,7 @@ export const learningCourses: readonly LearningCourse[] = [
     title: 'Fine-Tuning inteligente: PyTorch, Hugging Face, PEFT, LoRA y QLoRA',
     status: 'covered',
     statusLabel: 'Cubierto',
-    available: false,
+    available: true,
     officialTitle: 'Generative AI Engineering and Fine-Tuning Transformers',
     url: 'https://www.coursera.org/learn/generative-ai-engineering-and-fine-tuning-transformers',
     question: '¿Cómo especializas un modelo ya entrenado a tu problema sin romper la GPU ni destruir lo que ya sabía?',

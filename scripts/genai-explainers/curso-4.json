@@ -4,11 +4,11 @@
   "courseId": "curso-4",
   "courseNumber": "04",
   "courseLabel": "Curso 04 · Fine-Tuning, LoRA y QLoRA",
-  "sourceHref": "/genai/#curso-4",
-  "kicker": "DIAPOSITIVAS NARRADAS · CURSO 04 · PEFT, LORA Y QLORA",
+  "sourceHref": "/genai/curso-4/",
+  "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 04 · FINE-TUNING, PEFT, LORA Y QLORA",
   "title": "Fine-Tuning inteligente: PyTorch, Hugging Face, PEFT, LoRA y QLoRA",
-  "summary": "Diapositivas narradas generadas desde los apuntes del Curso 4 en /genai/: el muro de VRAM en Full Fine-Tuning, Adapters y Soft Prompts, descomposición de bajo rango LoRA (A·B), cuantización NF4 en QLoRA y guía de decisión.",
-  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como experimento de IA basado en mis apuntes reales de /genai/#curso-4; no es mi voz personal.",
+  "summary": "Animación Canvas 2.5D narrada paso a paso desde los apuntes del Curso 4 en /genai/curso-4/: Transfer Learning y ciclo de vida, PyTorch + Hugging Face, la trampa del spam y from_config vs from_pretrained, cirugía de cabeza (AG News → IMDB, BERT → Yelp), muro de VRAM, Freezing y dos ejes ortogonales, familia PEFT (enciclopedia de 10.000 páginas, Adapters 100→50→100, Soft Prompts), LoRA al desnudo (12.800 → 456, B=0 y fusión sin latencia), QLoRA NF4 + bfloat16 + Paged Optimizers + DistilBERT IMDB, consola de decisión y controles anti-fallos.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-4/; no es mi voz personal.",
   "voice": {
     "provider": "ElevenLabs",
     "modelId": "eleven_multilingual_v2",
@@ -19,138 +19,227 @@
       "stability": 0.52,
       "similarity_boost": 0.78,
       "style": 0.12,
-      "speed": 1.06,
+      "speed": 1.04,
       "use_speaker_boost": true
     }
   },
   "audioPath": "/media/ia/genai-curso-4-explainer.mp3",
-  "audioBitrateKbps": 40,
-  "scriptPrompt": "A partir de los apuntes verificados de /genai/#curso-4, redacta un guion educativo de ~90 s en 5 viñetas y 10 cues separando notación técnica visible y lectura fonética en español.",
+  "audioBitrateKbps": 48,
+  "scriptPrompt": "Síntesis pedagógica de 5 guiones elaborados con gpt-6.3-astra (medium) sobre /genai/curso-4/: recorrido completo de 6 escenas y 20 cues de foco único con analogías vivas, desmontaje de las 7 confusiones reales y fidelidad estricta al Cuaderno Humano.",
   "marcReview": [
-    "Contraste 1:1 con /genai/#curso-4: 56 GB vs 15 GB vs 4,5 GB VRAM, capa 100×128 de 12.800 a 456 pesos (r=2, B=0), NF4 14 GB → 3,5 GB con cómputo bfloat16 y checks from_pretrained / requires_grad / modules_to_save."
+    "Guion maestro integrado a partir de 5 borradores pedagógicos de gpt-6.3-astra (medium) con cierre circular sobre el periodista y las críticas de cine y 1 foco visual por cue.",
+    "Fidelidad P1 estricta al Cuaderno Humano: cero estimaciones externas de VRAM; solo cifras verificadas (AG News 4 → IMDB 2, BERT → Yelp 5 estrellas 0..4, OPT-350m + OpenAssistant + SFTTrainer, WikiText MLM 15 % vs SNLI, 10.000 páginas / 5 clientes, < 1 %, Adapter 100→50→100, LoRA 100×128 de 12.800 a 456 con r=2 y B=0, 7B solo pesos 14 GB → 3,5 GB en NF4 con cómputo bfloat16 y lab DistilBERT + IMDB con q_lin/k_lin/v_lin SEQ_CLS)."
   ],
   "scenes": [
     {
-      "id": "muro-vram",
+      "id": "transfer",
       "index": "01",
-      "label": "Muro de VRAM",
-      "kicker": "VIÑETA 01 · POR QUÉ EXISTE PEFT",
-      "title": "Full Fine-Tuning multiplica la memoria GPU",
-      "badge": "56 GB → 15 GB → 4,5 GB"
+      "label": "Stack",
+      "kicker": "ESCENA 01 · DE PREENTRENAR A ESPECIALIZAR",
+      "title": "Transfer Learning, PyTorch + Hugging Face, spam y carga de pesos",
+      "badge": "TRANSFER · PYTORCH + HF"
     },
     {
-      "id": "adapters-prompts",
+      "id": "cirugia",
       "index": "02",
-      "label": "Adapters y Prompts",
-      "kicker": "VIÑETA 02 · FAMILIA PEFT",
-      "title": "Adapters residuales y las tres variantes de Soft Prompts",
-      "badge": "PROMPT · PREFIX · P-TUNING"
+      "label": "Cirugía",
+      "kicker": "ESCENA 02 · ADAPTAR LA CABEZA Y SEPARAR EJES",
+      "title": "Cirugía de cabeza, muro de VRAM, Freezing y dos ejes ortogonales",
+      "badge": "AG NEWS → IMDB · 2 EJES"
     },
     {
-      "id": "lora-ab",
+      "id": "peft",
       "index": "03",
-      "label": "LoRA (A·B)",
-      "kicker": "VIÑETA 03 · LOW-RANK ADAPTATION",
-      "title": "Aproximar ΔW con dos matrices flacas y 0 latencia extra",
-      "badge": "12.800 → 456 PESOS (28×)"
+      "label": "PEFT",
+      "kicker": "ESCENA 03 · CAMBIAR MENOS DEL 1 %",
+      "title": "Enciclopedia congelada, Adapters residuales y Soft Prompts",
+      "badge": "< 1 % · ADAPTERS · SOFT PROMPTS"
     },
     {
-      "id": "qlora-nf4",
+      "id": "lora",
       "index": "04",
-      "label": "QLoRA NF4",
-      "kicker": "VIÑETA 04 · 4-BIT EN MEMORIA, 16-BIT EN CÁLCULO",
-      "title": "Un modelo de 7B baja de 14 GB a 3,5 GB en NF4",
-      "badge": "NF4 + BFLOAT16 (4× MENOS)"
+      "label": "LoRA",
+      "kicker": "ESCENA 04 · LOW-RANK ADAPTATION AL DESNUDO",
+      "title": "Deslizadores de rango r, 12.800 → 456, B = 0 y fusión sin latencia",
+      "badge": "ΔW ≈ A·B · 0 LATENCIA"
     },
     {
-      "id": "decision-trampas",
+      "id": "qlora",
       "index": "05",
-      "label": "Decisión y checks",
-      "kicker": "VIÑETA 05 · GUÍA PRÁCTICA EN PRODUCCIÓN",
-      "title": "Qué técnica elegir y tres checks contra fallos silenciosos",
-      "badge": "FROM_PRETRAINED · MODULES_TO_SAVE"
+      "label": "QLoRA",
+      "kicker": "ESCENA 05 · 4 BITS AL GUARDAR, 16 AL OPERAR",
+      "title": "NF4 (14 → 3,5 GB), bfloat16, Paged Optimizers y DistilBERT",
+      "badge": "NF4 4-BIT → BFLOAT16"
+    },
+    {
+      "id": "decision",
+      "index": "06",
+      "label": "Decisión",
+      "kicker": "ESCENA 06 · CRITERIO EN PRODUCCIÓN Y AUDITORÍA",
+      "title": "Consola de 5 decisiones, controles silenciosos y puente a Curso 05",
+      "badge": "5 RUTAS · AUDITORÍA → C05"
     }
   ],
   "cues": [
     {
       "id": "c01",
-      "sceneId": "muro-vram",
-      "focus": "full-ft",
-      "tag": "MURO DE VRAM",
-      "display": "Con PyTorch como motor y Hugging Face encima, un Full Fine-Tuning de un modelo 7B exige ~56 GB de VRAM entre pesos, gradientes y AdamW.",
-      "spoken": "Con PyTorch como motor y Hugging Face encima, un Full Fine Tuning de un modelo de siete mil millones exige unos cincuenta y seis gigas de memoria uve-ram entre pesos, gradientes y Adam uve doble."
+      "sceneId": "transfer",
+      "focus": "transfer-ciclo",
+      "tag": "TRANSFER LEARNING",
+      "display": "Transfer Learning: contratas a un periodista que ya sabe leer. 3 fases: Preentrenamiento → Fine-tuning → Inferencia (solo lectura), más preentrenamiento continuo opcional por dominio.",
+      "spoken": "Imagina que necesitas clasificar críticas de cine. ¿Empezarías enseñándole el abecedario a alguien, o contratarías a un periodista que ya sabe leer? En inteligencia artificial eso es aprendizaje por transferencia: primero preentrenamiento general, opcionalmente preentrenamiento continuo en medicina o derecho, luego ajuste fino en tu tarea y por fin inferencia sin tocar pesos."
     },
     {
       "id": "c02",
-      "sceneId": "muro-vram",
-      "focus": "peft",
-      "tag": "CONGELAR BASE (PEFT)",
-      "display": "PEFT congela la base preentrenada con requires_grad=False y adapta menos del 1 % de parámetros, ahorrando memoria y reduciendo el olvido catastrófico.",
-      "spoken": "PEFT congela la base preentrenada con requires grad igual a False y adapta menos del uno por ciento de parámetros, ahorrando memoria y reduciendo el olvido catastrófico."
+      "sceneId": "transfer",
+      "focus": "stack-hf",
+      "tag": "PYTORCH + HUGGING FACE",
+      "display": "No son rivales: PyTorch es el motor (tensores, GPU, backward(), optimizadores) y Hugging Face va encima con 4 librerías: transformers, datasets, peft y trl.",
+      "spoken": "¿Y con qué trabajamos: con PyTorch o con Hugging Face? No son rivales, trabajan juntos. PyTorch es el motor del taller con tensores, GPU, gradientes y optimizadores. Encima, Hugging Face aporta cuatro librerías: transformers para modelos y Trainer, datasets para datos sin ahogar la RAM, peft para adaptadores ligeros y trl para conversaciones."
     },
     {
       "id": "c03",
-      "sceneId": "adapters-prompts",
-      "focus": "adapters",
-      "tag": "ADAPTERS",
-      "display": "Los Adapters insertan mini-redes de cuello de botella con residual dentro del bloque; son ligeros, aunque añaden una pequeña latencia secuencial.",
-      "spoken": "Los Adapters insertan minirredes de cuello de botella con conexión residual dentro del bloque; son ligeros, aunque añaden una pequeña latencia secuencial."
+      "sceneId": "transfer",
+      "focus": "pipeline-spam",
+      "tag": "CONFIANZA ≠ VERDAD",
+      "display": "pipeline empaqueta 5 tareas en 3 líneas (DistilBERT, GPT-2, idioma, T5, BERT). Si pasas spam a un clasificador de sentimiento, responde «Positivo» con seguridad: softmax mide confianza, no verdad.",
+      "spoken": "Con pipeline pruebas en tres líneas cinco especialistas distintos: sentimiento, generación, idioma, traducción o rellenar huecos. Pero cuidado: si pasas un correo de spam a un clasificador de sentimiento, te responderá positivo con muchísima seguridad. Un modelo solo contesta la pregunta para la que fue entrenado: softmax mide confianza entre sus clases, nunca verdad."
     },
     {
       "id": "c04",
-      "sceneId": "adapters-prompts",
-      "focus": "soft-prompts",
-      "tag": "SOFT PROMPTS",
-      "display": "Los Soft Prompts ajustan vectores virtuales por gradiente: Prompt Tuning solo en la entrada, Prefix Tuning en K y V de todas las capas y P-Tuning con red auxiliar.",
-      "spoken": "Los Soft Prompts ajustan vectores virtuales por gradiente: Prompt Tuning solo en la entrada, Prefix Tuning en ka y uve de todas las capas y Pi Tuning con una red auxiliar."
+      "sceneId": "transfer",
+      "focus": "from-pretrained",
+      "tag": "FROM_PRETRAINED · DATOS",
+      "display": "BertForMaskedLM(config) crea un cascarón vacío con pesos aleatorios; .from_pretrained() carga el cerebro entrenado (casado con su tokenizador). WikiText MLM 15 % es autosupervisado; SNLI lleva etiquetas humanas (supervisado).",
+      "spoken": "Fíjate también al cargar un modelo. Crear Bert desde su configuración te da solo el plano de la biblioteca, con pesos aleatorios. Para traer el cerebro entrenado debes usar from pretrained junto al tokenizador que encaja con sus embeddings. Y recuerda: rellenar el quince por ciento en WikiText es autosupervisado; clasificar pares con etiquetas humanas en ese ene ele i, ya es supervisado."
     },
     {
       "id": "c05",
-      "sceneId": "lora-ab",
-      "focus": "decomp",
-      "tag": "LORA: ΔW ≈ A·B",
-      "display": "LoRA congela W y entrena dos matrices flacas A·B de rango r: una capa 100×128 pasa de 12.800 pesos a solo 456 con rango r = 2.",
-      "spoken": "Lora congela la matriz base y entrena dos matrices flacas A por B de rango erre: una capa de cien multiplicado por ciento veintiocho pasa de doce mil ochocientos pesos a solo cuatrocientos cincuenta y seis con rango dos."
+      "sceneId": "cirugia",
+      "focus": "cirugia-cabeza",
+      "tag": "CIRUGÍA DE CABEZA",
+      "display": "Cirugía de cabeza: conservas el cuerpo Transformer que ya lee texto y cambias solo la última capa. PyTorch: AG News (4) → IMDB (2). Hugging Face: BERT → Yelp (5 estrellas, 0..4).",
+      "spoken": "Ahora toca adaptar el modelo a nuestro trabajo con una cirugía muy limpia: conservamos el cuerpo Transformer que ya entiende el idioma y cambiamos solo la cabeza final. En el laboratorio de PyTorch pasamos de cuatro categorías de noticias a dos salidas para críticas de cine. En Hugging Face adaptamos BERT para predecir cinco estrellas en Yelp, codificadas de cero a cuatro."
     },
     {
       "id": "c06",
-      "sceneId": "lora-ab",
-      "focus": "fusion",
-      "tag": "B = 0 Y FUSIÓN",
-      "display": "A inicia con ruido y B en ceros para arrancar igual que la base sin matar gradientes; al terminar se fusiona en W + α·AB con 0 latencia extra.",
-      "spoken": "A inicia con ruido y B en ceros para arrancar igual que la base sin matar gradientes; al terminar se fusiona en el peso base con cero latencia extra."
+      "sceneId": "cirugia",
+      "focus": "muro-vram-freezing",
+      "tag": "VRAM · REQUIRES_GRAD",
+      "display": "Full Fine-Tuning multiplica memoria (pesos + gradientes + activaciones + optimizador) y arriesga olvido catastrófico. Congelar con requires_grad=False mantiene el forward y entrena solo la cabeza.",
+      "spoken": "Pero si descongelas todos los pesos, la memoria de la tarjeta gráfica se dispara porque además de los pesos guarda gradientes, activaciones y estado del optimizador, con riesgo de olvido catastrófico. Al congelar el cuerpo con requires grad igual a False, la base sigue ejecutando el paso hacia delante, pero solo actualizamos la cabeza nueva."
     },
     {
       "id": "c07",
-      "sceneId": "qlora-nf4",
-      "focus": "nf4",
-      "tag": "QLORA NF4 (4× MENOS)",
-      "display": "QLoRA guarda la base congelada en NF4 de 4 bits con doble cuantización y optimizadores paginados: un 7B baja de 14 GB a solo 3,5 GB.",
-      "spoken": "Cu-Lora guarda la base congelada en NF cuatro de cuatro bits con doble cuantización y optimizadores paginados: un modelo siete B baja de catorce gigas a solo tres coma cinco."
+      "sceneId": "cirugia",
+      "focus": "dos-ejes-sft",
+      "tag": "DOS EJES · SFT → C05",
+      "display": "Separa dos ejes ortogonales: Eje A qué tarea enseñas (clasificar, SFT conversacional con OPT-350m + OpenAssistant + SFTTrainer, o preferencias RLHF/DPO) × Eje B qué pesos dejas mover.",
+      "spoken": "Antes de seguir, separa dos decisiones independientes. Por un lado, qué tarea enseñas: clasificar reseñas, mantener conversaciones con OPT y OpenAssistant enfocando la pérdida en la respuesta, o alinear preferencias con RLHF y DPO en el próximo curso. Por otro lado, qué pesos permites mover. Al ser dos ejes independientes, puedes combinar cualquier tarea con cualquier técnica ligera."
     },
     {
       "id": "c08",
-      "sceneId": "qlora-nf4",
-      "focus": "bf16",
-      "tag": "CÓMPUTO BFLOAT16",
-      "display": "Pero no entrena en 4 bits: al operar descuantiza al vuelo a bfloat16 y mantiene las matrices LoRA y sus gradientes en 16 bits.",
-      "spoken": "Pero no entrena en cuatro bits: al operar descuantiza al vuelo a bfloat dieciséis y mantiene las matrices Lora y sus gradientes en dieciséis bits."
+      "sceneId": "peft",
+      "focus": "peft-enciclopedia",
+      "tag": "PEFT · < 1 %",
+      "display": "Una enciclopedia de 10.000 páginas para 5 clientes: en lugar de imprimir 5 copias, PEFT congela la base y entrena notas adhesivas diminutas (a veces < 1 % de parámetros).",
+      "spoken": "Imagina una enciclopedia de diez mil páginas que debes adaptar para cinco clientes distintos. ¿Imprimirías cinco enciclopedias completas? Mejor conserva una sola copia congelada y prepara un paquete de notas adhesivas para cada cliente. Esa es la filosofía PEFT: a veces basta entrenar menos del uno por ciento de los parámetros mediante tres grandes estrategias."
     },
     {
       "id": "c09",
-      "sceneId": "decision-trampas",
-      "focus": "guia",
-      "tag": "GUÍA DE DECISIÓN",
-      "display": "En práctica: cabeza congelada para baseline rápido, LoRA (r = 8–16) con GPU holgada, QLoRA si falta VRAM y Multi-LoRA para varios clientes.",
-      "spoken": "En práctica: cabeza congelada para un baseline rápido, Lora de rango ocho a dieciséis con GPU holgada, Cu-Lora si falta uve-ram y Multi-Lora para varios clientes."
+      "sceneId": "peft",
+      "focus": "adapters-cuello",
+      "tag": "ADAPTERS · 100→50→100",
+      "display": "Adapters (lab AG News → IMDB): reloj de arena residual (100 → 50 → activación → 100 + entrada original) enchufado dentro de capas congeladas. Peaje: ligera latencia secuencial en inferencia.",
+      "spoken": "Primera estrategia: los adaptadores. Enchufamos mini redes con forma de reloj de arena dentro de las capas congeladas: comprimen cien dimensiones a cincuenta, aplican una activación no lineal, vuelven a cien y suman la entrada original con una conexión residual para no romper nada al arrancar. Su único peaje es añadir una pequeña latencia extra al responder."
     },
     {
       "id": "c10",
-      "sceneId": "decision-trampas",
-      "focus": "checks-hf",
-      "tag": "3 CHECKS HUGGING FACE",
-      "display": "Tres checks clave: carga siempre con from_pretrained —nunca from_config—, audita requires_grad=True y guarda la nueva cabeza con modules_to_save.",
-      "spoken": "Tres checks clave: carga siempre con from pretrained, nunca from config, audita qué parámetros tienen requires grad activo y guarda la nueva cabeza con modules to save."
+      "sceneId": "peft",
+      "focus": "soft-prompts-entrenan",
+      "tag": "SOFT PROMPTS ≠ TEXTO",
+      "display": "Hard Prompt = texto escrito a mano. Soft Prompt = vectores numéricos virtuales (no palabras) que SÍ se entrenan con ejemplos etiquetados y backpropagation sobre base congelada.",
+      "spoken": "Segunda estrategia: los Soft Prompts, y ojo con una confusión clásica. Escribir a mano «resume este correo en tres puntos» es un prompt normal. Un Soft Prompt coloca delante vectores numéricos invisibles que no corresponden a ninguna palabra y sí se entrenan con ejemplos etiquetados y retropropagación mientras la base sigue congelada."
+    },
+    {
+      "id": "c11",
+      "sceneId": "peft",
+      "focus": "prompt-prefix-ptuning",
+      "tag": "PROMPT · PREFIX · P-TUNING",
+      "display": "Prompt Tuning: solo en embeddings de entrada. Prefix Tuning: en K y V de TODAS las capas de atención. P-Tuning: generados por una mini-red auxiliar. (También Multitask Prompt Tuning).",
+      "spoken": "Existen tres variantes clave según dónde inyectan esas pistas. Prompt Tuning las pega solo en los embeddings de entrada, como una nota en la portada. Prefix Tuning las introduce en las claves y valores de todas las capas de atención, en cada planta del edificio. Y Pi Tuning usa una pequeña red auxiliar para generarlas y facilitar su optimización."
+    },
+    {
+      "id": "c12",
+      "sceneId": "lora",
+      "focus": "lora-deslizadores",
+      "tag": "LORA · BAJO RANGO",
+      "display": "Analogía fotográfica: editar píxel a píxel (Full FT) frente a 8 deslizadores (LoRA, rango r). Congela la matriz original W y aproxima el cambio como ΔW ≈ A · B.",
+      "spoken": "Tercera estrategia y estándar actual: Lora. Piensa en editar una fotografía. Cambiar cada píxel uno a uno sería ajuste completo; mover ocho deslizadores de brillo, contraste o calidez transforma toda la imagen con poquísimos controles. Lora congela la matriz original y aprende una corrección de bajo rango multiplicando dos láminas delgadas, A por B."
+    },
+    {
+      "id": "c13",
+      "sceneId": "lora",
+      "focus": "lora-cuenta-456",
+      "tag": "12.800 → 456 (28×)",
+      "display": "Lab PyTorch (GloVe + lineales): capa W de 100×128 = 12.800 pesos congelados. Con rango r = 2, A(100×2) + B(2×128) = 200 + 256 = 456 pesos entrenables (~28× menos, sin sesgos).",
+      "spoken": "Mira los números reales del laboratorio en PyTorch con GloVe y capas lineales. Una matriz de cien filas por ciento veintiocho columnas tiene doce mil ochocientos pesos congelados. Con rango dos, la lámina A tiene doscientos pesos y la lámina B doscientos cincuenta y seis: solo cuatrocientos cincuenta y seis parámetros entrenables, casi veintiocho veces menos en esa capa."
+    },
+    {
+      "id": "c14",
+      "sceneId": "lora",
+      "focus": "lora-b-cero",
+      "tag": "A ALEATORIA · B = 0",
+      "display": "Inicialización crítica: A con ruido gaussiano y B = 0. En el paso 0, A·B = 0 → W(x) + 0 = W(x) (arranca intacto). Si ambas fueran cero, los gradientes morirían por simetría.",
+      "spoken": "Aquí hay un detalle genial. Inicializamos la matriz A con ruido aleatorio y la matriz B llena de ceros. Así en el paso cero el producto vale cero y el modelo arranca exactamente igual que el preentrenado. Si pusiéramos ambas a cero, los gradientes se anularían por simetría y nunca aprendería nada; dejando A aleatoria, B aprende desde el primer paso."
+    },
+    {
+      "id": "c15",
+      "sceneId": "lora",
+      "focus": "lora-config-fusion",
+      "tag": "FUSIÓN · 0 LATENCIA",
+      "display": "LoraConfig(r=16, lora_alpha=32, target_modules=[\"q_proj\",\"v_proj\"], lora_dropout=0.1, CAUSAL_LM). Al terminar se fusiona W_final = W + escala·(A·B) → 0 latencia extra. Variante DoRA: magnitud y dirección.",
+      "spoken": "En Hugging Face configuras rango, escala alfa, dropout y las proyecciones de atención objetivo en un modelo causal. Y al terminar llega su gran ventaja frente a los adaptadores: sumas literalmente la corrección escalada a la matriz original y obtienes una sola matriz final, con cero latencia extra en producción. Además, la variante Dora separa magnitud y dirección."
+    },
+    {
+      "id": "c16",
+      "sceneId": "qlora",
+      "focus": "qlora-nf4-7b",
+      "tag": "7B: 14 GB → 3,5 GB",
+      "display": "Cuantizar (redondear decimales): en un 7B, solo almacenar los pesos baja de ≈14 GB (16-bit) a ≈3,5 GB (4-bit, 4× menos). NF4 adapta 16 niveles a la campana normal + doble cuantización de escalas.",
+      "spoken": "Pero aún queda un obstáculo: cargar el libro entero en la GPU. Cuantizar es como redondear la lista de la compra a euros enteros en vez de seis decimales. Solo en almacenamiento de pesos, un modelo de siete mil millones baja de catorce gigabytes en dieciséis bits a tres coma cinco gigabytes en cuatro bits. Ene efe cuatro adapta dieciséis niveles a su campana normal y la doble cuantización comprime también las escalas."
+    },
+    {
+      "id": "c17",
+      "sceneId": "qlora",
+      "focus": "qlora-bfloat16-paged",
+      "tag": "4 BITS GUARDAR · 16 OPERAR",
+      "display": "Mito desmontado: QLoRA NO calcula en 4 bits. Almacena la base en NF4 y descuantiza al vuelo a bfloat16; LoRA y gradientes viven en 16 bits. Paged Optimizers mueve páginas a RAM ante picos.",
+      "spoken": "Cuidado con un mito muy repetido: Q Lora no entrena ni multiplica en cuatro bits. Los pesos congelados descansan comprimidos en cuatro bits, pero al operar se descuantizan al vuelo a bfloat dieciséis, mientras las matrices Lora y sus gradientes viven en dieciséis bits. Y si una secuencia larga provoca un pico de memoria, los optimizadores paginados mueven páginas a la RAM de la CPU para evitar quedarse sin memoria."
+    },
+    {
+      "id": "c18",
+      "sceneId": "qlora",
+      "focus": "qlora-distilbert-lab",
+      "tag": "LAB · DISTILBERT + IMDB",
+      "display": "Lab real QLoRA con HF: DistilBERT en 4-bit NF4 + bfloat16 + LoRA en q_lin, k_lin, v_lin (TaskType.SEQ_CLS, num_labels=2) para IMDB. Prueba que QLoRA sirve también para clasificadores.",
+      "spoken": "Y no pienses que Q, Lora sirve solo para grandes chats generativos. En el sexto laboratorio preparamos DistilBERT en cuatro bits con bfloat dieciséis, colocamos Lora en sus propias proyecciones de consulta, clave y valor para clasificación de secuencias, y clasificamos críticas de cine de IMDB. Misma filosofía eficiente, distinta arquitectura y tarea."
+    },
+    {
+      "id": "c19",
+      "sceneId": "decision",
+      "focus": "consola-decision",
+      "tag": "CONSOLA DE DECISIÓN",
+      "display": "5 rutas según tu restricción: clasificación rápida → solo cabeza; modelo pequeño + GPU sobrada → Full FT; GPU decente + 0 latencia → LoRA; falta VRAM → QLoRA; muchas tareas → Soft Prompts / Adapters / Multi-LoRA.",
+      "spoken": "Llegó el momento de elegir con criterio según tu restricción. Para validar una clasificación sencilla, empieza entrenando solo la cabeza. Con un modelo pequeño, mucha GPU y tarea muy distinta, usa ajuste completo. Con memoria decente y cero latencia extra, elige Lora. Si la base no cabe en memoria, Q Lora. Y para servir decenas de tareas sobre un solo cuerpo, Soft Prompts, adaptadores o Multi-Lora."
+    },
+    {
+      "id": "c20",
+      "sceneId": "decision",
+      "focus": "auditoria-cierre",
+      "tag": "AUDITORÍA Y CIERRE → C05",
+      "display": "Audita requires_grad=True (GloVe queda fijo en lab PyTorch), guarda Base + LoRA + cabeza fc2, vigila batch_first=True, padding y trainer.train(). PEFT también sobreajusta: evalúa en datos nuevos. Siguiente: Curso 05 (SFT + LoRA).",
+      "spoken": "Antes de celebrar, pasa tu lista de auditoría: comprueba qué parámetros tienen requires grad activo, revisa batch first, el relleno y que el entrenamiento realmente se ejecutó, y si cambiaste la cabeza, guarda base, Lora y cabeza juntas. Entrenar menos del uno por ciento tampoco te inmuniza frente al sobreajuste: dale a tu periodista una crítica nueva que nunca haya visto. En el Curso cinco uniremos SFT con Lora para enseñar a obedecer y a juzgar."
     }
   ]
 }
