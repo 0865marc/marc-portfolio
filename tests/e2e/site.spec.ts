@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { onProjects } from './projects'
 import AxeBuilder from '@axe-core/playwright'
 import { professionalProfile } from '../../src/data/portfolio'
-import { learningCourses, conceptCourseHref } from '../../src/data/learningCourses'
+import { learningCourses, publishedCourses, conceptCourseHref } from '../../src/data/learningCourses'
 
 const conceptIds = learningCourses.filter(course => course.available).flatMap(course => [...course.concepts])
 
@@ -45,19 +45,22 @@ const materialAxeViolations = async (page: Page) => {
 const selectLearningCourse = async (page: Page, id: string) => {
   const nav = page.getByRole('navigation', { name: 'Cursos de la especialización' })
   if (await nav.locator('details').getAttribute('open') === null) await nav.locator('summary').click()
-  await nav.locator(`a[href="#${id}"]`).click()
+  await nav.locator(`a[href="/genai/${id}/"]`).click()
 }
 
 test.beforeEach(async ({ page }, info) => {
   if (info.project.name === 'chromium-reduced-motion') await page.emulateMedia({ reducedMotion: 'reduce' })
 })
 
-test('portfolio links open the learning notebook', onProjects('firefox', 'webkit', 'chromium-768', 'chromium-1024'), async ({ page }) => {
+test('portfolio links open the learning notebook hub and first course subroute', onProjects('firefox', 'webkit', 'chromium-768', 'chromium-1024'), async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1, name: 'Marc Teixidó', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Ver cuaderno GenAI', exact: true }).click()
   await expect(page).toHaveURL(/\/genai\/$/)
-  await expect(page.locator('#curso-1')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Generative AI Engineering with LLMs' })).toBeVisible()
+  await page.getByRole('link', { name: 'Abrir Curso 01' }).click()
+  await expect(page).toHaveURL(/\/genai\/curso-1\/$/)
+  await expect(page.locator('[data-genai-canvas-stage]')).toBeVisible()
 })
 
 test('landing makes projects, formation and contact discoverable', onProjects('chromium', 'chromium-js-off', 'chromium-mobile-320', 'chromium-1440'), async ({ page }, info) => {
@@ -132,141 +135,136 @@ test('mobile navigation labels fit inside their own targets', onProjects('chromi
   }
 })
 
-test('learning follows the courses with inline explanations and stable earlier URLs', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
+test('learning follows dedicated course subroutes with per-course glossaries, pitfalls and stable earlier URLs', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
   await page.goto('/')
   await expect(page.locator('#formacion [data-education]')).toContainText(professionalProfile.education.qualification)
   await page.getByRole('link', { name: 'Ver cuaderno GenAI', exact: true }).click()
   await expect(page).toHaveURL(/\/genai\/$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Generative AI Engineering with LLMs' })).toBeVisible()
-  await expect(page.locator('.course-section')).toHaveCount(5)
-  await expect(page.locator('.course-section:visible')).toHaveCount(1)
-  await expect(page.locator('#curso-1')).toBeVisible()
+  await expect(page.locator('.hub-course-card')).toHaveCount(7)
+  await expect(page.locator('#glosario-humano [data-glossary-item]')).toHaveCount(52)
+  await expect(page.locator('#checklist-entrenamiento .check-card')).toHaveCount(11)
   await expect(page.locator('[data-reading-root], .concept-card')).toHaveCount(0)
-  const nav = page.getByRole('navigation', { name: 'Cursos de la especialización' })
-  await expect(nav).not.toContainText('Ejemplos desarrollados')
-  for (const course of learningCourses.filter(course => course.available)) {
-    await selectLearningCourse(page, course.id)
-    await expect(page).toHaveURL(new RegExp(`#${course.id}$`))
-    await expect(page.locator('.course-section:visible')).toHaveCount(1)
-    await expect(page.locator(`#${course.id}`)).toBeVisible()
-    await expect(page.locator(`#${course.id} h2`)).toHaveText(course.title)
-    if (info.project.name !== 'chromium-js-off') {
-      await expect(nav.locator('[aria-current="location"]')).toHaveAttribute('href', `#${course.id}`)
-      await expect(page.locator(`#${course.id} h2`)).toBeFocused()
+
+  await page.getByRole('link', { name: 'Abrir Curso 01' }).click()
+  await expect(page).toHaveURL(/\/genai\/curso-1\/$/)
+
+  for (const course of publishedCourses) {
+    if (!page.url().endsWith(course.href)) {
+      await selectLearningCourse(page, course.id)
     }
-    for (const id of course.concepts) {
-      const explanation = page.locator(`[data-concept="${id}"]`)
-      await explanation.locator('summary').click()
-      await expect(explanation.locator('.concept-explanation')).toBeVisible()
-      await expect(explanation.locator('h3').first()).toBeVisible()
-      await explanation.locator('summary').click()
+    await expect(page).toHaveURL(new RegExp(`${course.href.replaceAll('/', '\\/')}$`))
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(course.title)
+    await expect(page.locator('#glosario-curso')).toBeVisible()
+    await expect(page.locator('#fallos-curso')).toBeVisible()
+    await expect(page.locator('#ponte-a-prueba details')).toHaveCount(course.quiz.length)
+    if (info.project.name !== 'chromium-js-off') {
+      const nav = page.getByRole('navigation', { name: 'Cursos de la especialización' })
+      await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href', course.href)
     }
   }
-  await page.goBack()
-  await expect(page.locator('#curso-4')).toBeVisible()
-  await page.goForward()
-  await expect(page.locator('#curso-5')).toBeVisible()
-  await page.reload()
-  await expect(page.locator('#curso-5')).toBeVisible()
-  await expect(page.locator('.course-section:visible')).toHaveCount(1)
+
   await page.goto('/aprendizaje/')
   await expect(page).toHaveURL(/\/genai\/$/)
   for (const id of conceptIds) {
     await page.goto(`/aprendizaje/${id}/`)
-    await expect(page).toHaveURL(new RegExp(conceptCourseHref(id).replace('/', '\\/') + '$'))
-    await expect(page.locator('.course-section:visible')).toHaveAttribute('id', conceptCourseHref(id).split('#')[1])
+    await expect(page).toHaveURL(new RegExp(`${conceptCourseHref(id).replaceAll('/', '\\/')}$`))
+  }
+
+  if (info.project.name !== 'chromium-js-off' && publishedCourses.some(c => c.id === 'curso-3')) {
+    await page.goto('/genai/#curso-3')
+    await expect(page).toHaveURL(/\/genai\/curso-3\/$/)
   }
 })
 
-test('pending courses remain visible but cannot be opened, including by direct hash', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
-  await page.goto('/genai/#curso-5')
+test('pending courses remain visible but cannot be opened, including direct non-existent subroutes', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
+  const lastPublished = publishedCourses.at(-1)!
+  await page.goto(lastPublished.href)
   const nav = page.getByRole('navigation', { name: 'Cursos de la especialización' })
   if (await nav.locator('details').getAttribute('open') === null) await nav.locator('summary').click()
-  await expect(nav.locator('a')).toHaveCount(5)
-  await expect(nav.getByRole('button', { disabled: true })).toHaveCount(2)
-  for (const course of learningCourses.filter(course => !course.available)) {
+  await expect(nav.locator('a[data-course-link]')).toHaveCount(publishedCourses.length)
+  const pendingCourses = learningCourses.filter(course => !course.available)
+  await expect(nav.getByRole('button', { disabled: true })).toHaveCount(pendingCourses.length)
+  for (const course of pendingCourses) {
     const pending = nav.getByRole('button', { name: course.shortTitle })
     await expect(pending).toBeVisible()
     await expect(pending).toBeDisabled()
     await expect(pending).toContainText('Contenido no publicado')
-    await pending.click({ force: true })
-    await expect(page).toHaveURL(/#curso-5$/)
-    await expect(page.locator('.course-section:visible')).toHaveAttribute('id', 'curso-5')
   }
   if (info.project.name === 'chromium-mobile-320') await page.screenshot({ path: info.outputPath('pending-courses.png') })
-  for (const id of ['curso-6', 'curso-7']) {
-    await page.goto(`/genai/#${id}`)
-    await expect(page.locator(`#${id}, a[href="#${id}"]`)).toHaveCount(0)
-    await expect(page.locator('.course-section:visible')).toHaveAttribute('id', 'curso-1')
-    if (info.project.name !== 'chromium-js-off') await expect(nav.locator('[aria-current="location"]')).toHaveAttribute('href', '#curso-1')
+  for (const course of pendingCourses.slice(-2)) {
+    const res = await page.goto(`/genai/${course.id}/`)
+    expect(res?.status()).toBe(404)
   }
 })
 
-test('genai courses expose synchronized narrated slide decks (C1–C4), Curso 5 walkthrough and glossary search without legacy labs', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off'), async ({ page }, info) => {
-  await page.goto('/genai/')
-  await expect(page.locator('.learning-lab')).toHaveCount(0)
-  if (info.project.name === 'chromium-js-off') {
-    await expect(page.locator('#curso-1 audio[data-gax-audio]')).toBeVisible()
-    await expect(page.locator('#curso-1 [data-gax-scene]')).toHaveCount(5)
-    return
-  }
+test('genai course subroutes expose Canvas 2.5D narrated stages (C1–C5), no-JS fallback, reduced motion and glossary search', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off', 'chromium-reduced-motion'), async ({ page }, info) => {
+  const publishedIds = new Set(publishedCourses.map(c => c.id))
+  const courseStageChecks = ([
+    { id: 'curso-1', jumpLabel: '04 · Lotes [B, S]', expectedScene: 'lotes-tensor', expectedTag: 'TRÍO PYTORCH', glossaryTerm: 'DataLoader' },
+    { id: 'curso-2', jumpLabel: '05 · Métricas', expectedScene: 'tribunal-metricas', expectedTag: 'PPL · BLEU · ROUGE · METEOR', glossaryTerm: 'Perplejidad' },
+    { id: 'curso-3', jumpLabel: '04 · 3 familias', expectedScene: 'familias', expectedTag: 'CAUSAL vs BIDIRECCIONAL', glossaryTerm: 'Multi-Head' },
+    { id: 'curso-4', jumpLabel: '03 · LoRA (A·B)', expectedScene: 'lora-ab', expectedTag: 'LORA · ΔW ≈ A·B', glossaryTerm: 'QLoRA' },
+    { id: 'curso-5', jumpLabel: '04 · Reward Model', expectedScene: 'reward-judge', expectedTag: 'PARES VS NOTAS', glossaryTerm: 'Bradley-Terry' },
+  ] as const).filter(c => publishedIds.has(c.id))
 
-  const courseSlideChecks = [
-    { id: 'curso-1', jumpLabel: '04 · Lotes y padding', expectedScene: 'lotes-padding', expectedTag: 'PIPELINE PYTORCH' },
-    { id: 'curso-2', jumpLabel: '05 · Métricas', expectedScene: 'metricas', expectedTag: 'PPL · BLEU · ROUGE' },
-    { id: 'curso-3', jumpLabel: '03 · Máscaras', expectedScene: 'mascaras', expectedTag: 'MÁSCARA CAUSAL' },
-    { id: 'curso-4', jumpLabel: '03 · LoRA (A·B)', expectedScene: 'lora-ab', expectedTag: 'LORA: ΔW ≈ A·B' },
-  ] as const
-
-  for (const check of courseSlideChecks) {
-    await selectLearningCourse(page, check.id)
-    const stage = page.locator(`#${check.id} [data-genai-audio-stage]`)
+  for (const check of courseStageChecks) {
+    await page.goto(`/genai/${check.id}/`)
+    await expect(page.locator('.learning-lab, [data-walkthrough]')).toHaveCount(0)
+    const stage = page.locator('[data-genai-canvas-stage]')
+    await expect(stage).toBeVisible()
     await expect(stage.locator('audio[data-gax-audio]')).toHaveAttribute('preload', 'none')
+
+    if (info.project.name === 'chromium-js-off') {
+      await expect(stage.locator('audio[data-gax-audio]')).toBeVisible()
+      await expect(stage.locator('.gax-nojs-summary')).toBeVisible()
+      continue
+    }
+
+    await expect(stage).toHaveAttribute('data-canvas-ready', 'true')
     await expect(stage).toHaveAttribute('data-playing', 'false')
+    await expect(stage.locator('canvas[data-gax-canvas]')).toBeVisible()
     await stage.getByRole('button', { name: check.jumpLabel, exact: true }).click()
     await expect(stage).toHaveAttribute('data-active-scene', check.expectedScene)
     await expect(stage.locator('[data-gax-caption-tag]')).toContainText(check.expectedTag)
     await stage.locator('[data-gax-rate]').click()
     await expect(stage.locator('[data-gax-rate]')).toContainText('1,25×')
+
+    await page.locator('#glosario-curso [data-glossary-search]').fill(check.glossaryTerm)
+    await expect(page.locator('#glosario-curso [data-glossary-item]:visible')).toHaveCount(1)
   }
 
-  await selectLearningCourse(page, 'curso-5')
-  const alignWalkthrough = page.locator('[data-walkthrough="alignment-sft-rm"]')
-  await alignWalkthrough.getByRole('button', { name: '02 · Masking' }).click()
-  await expect(alignWalkthrough.locator('[data-gw-counter]')).toHaveText('02 / 04')
-  await expect(alignWalkthrough.locator('[data-gw-panel="1"]')).toBeVisible()
-
-  await page.locator('[data-glossary-search]').fill('Bradley')
-  await expect(page.locator('[data-glossary-item]:visible')).toHaveCount(1)
+  if (info.project.name !== 'chromium-js-off') {
+    await page.goto('/genai/')
+    await page.locator('#glosario-humano [data-glossary-search]').fill('Bradley')
+    await expect(page.locator('#glosario-humano [data-glossary-item]:visible')).toHaveCount(1)
+  }
 })
 
-test('learning course navigation stays visible while reading and supports keyboard selection', onProjects('chromium', 'chromium-mobile-320', 'chromium-1440', 'chromium-js-off'), async ({ page }, info) => {
-  await page.goto('/genai/')
+test('learning course navigation stays visible while reading and supports keyboard selection', onProjects('chromium', 'chromium-mobile-320', 'chromium-1440', 'chromium-js-off'), async ({ page }) => {
+  await page.goto('/genai/curso-1/')
   const nav = page.getByRole('navigation', { name: 'Cursos de la especialización' })
   const header = await page.locator('.learning-header').boundingBox()
   const initialNav = await nav.boundingBox()
   expect(initialNav!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 6)
-  await selectLearningCourse(page, 'curso-1')
-  await page.locator('#curso-1 summary').last().click()
-  await page.locator('#glosario-humano').scrollIntoViewIfNeeded()
+  await page.locator('#glosario-curso').scrollIntoViewIfNeeded()
   if (await nav.locator('details').getAttribute('open') === null) {
     await nav.locator('summary').focus()
     await page.keyboard.press('Enter')
   }
-  const thirdCourse = nav.locator('a[href="#curso-3"]')
-  await thirdCourse.focus()
-  await page.keyboard.press('Enter')
-  await expect(page.locator('#curso-3')).toBeVisible()
-  await expect(page.locator('.course-section:visible')).toHaveCount(1)
-  if (info.project.name !== 'chromium-js-off') await expect(page.locator('#curso-3 h2')).toBeFocused()
+  const targetCourse = publishedCourses.find(c => c.id === 'curso-3') ?? publishedCourses.at(-1)!
+  const targetLink = nav.locator(`a[href="${targetCourse.href}"]`)
+  await targetLink.focus()
   if (page.viewportSize()!.width < 1024) {
-    await expect(nav.locator('details')).not.toHaveAttribute('open')
-    await nav.locator('summary').click()
-    await thirdCourse.focus()
     await page.keyboard.press('Escape')
     await expect(nav.locator('details')).not.toHaveAttribute('open')
     await expect(nav.locator('summary')).toBeFocused()
+    await nav.locator('summary').click()
+    await targetLink.focus()
   }
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(new RegExp(`${targetCourse.href.replaceAll('/', '\\/')}$`))
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(targetCourse.title)
 })
 
 test('profile facts stack cleanly on mobile and span three equal columns on desktop', onProjects('chromium'), async ({ page }) => {
@@ -383,7 +381,15 @@ test('Ainkii model labels fit their cards at each layout width', onProjects('chr
   }
 })
 
-const publicRoutes = ['/', '/ia/', '/genai/', '/genai/#curso-3', '/proyectos/ainkii/', '/proyectos/butipunt/', '/colophon/']
+const publicRoutes = [
+  '/',
+  '/ia/',
+  '/genai/',
+  ...publishedCourses.map(course => course.href),
+  '/proyectos/ainkii/',
+  '/proyectos/butipunt/',
+  '/colophon/',
+]
 
 for (const route of publicRoutes) {
   test(`layout and first-party requests on ${route}`, onProjects('chromium', 'chromium-mobile-320', 'chromium-mobile-375', 'chromium-1440'), async ({ page }, info) => {
@@ -439,7 +445,10 @@ test('portfolio and learning remain usable without JavaScript', onProjects('chro
   await expect(page.getByRole('heading', { level: 1, name: 'Cómo trabajo con IA', exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   await page.goto('/genai/')
-  await expect(page.locator('.course-section:visible')).toHaveCount(1)
+  await expect(page.locator('.hub-course-card')).toHaveCount(7)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  await page.goto('/genai/curso-1/')
+  await expect(page.locator('.gax-nojs-summary')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
 })
 
@@ -503,7 +512,7 @@ test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real 
   await expect(page.locator('#tesis')).toContainText('El código nunca ha sido el moat; el producto sí.')
   await expect(page.locator('#experimentos')).toContainText('Experimentos divertidos con IA')
   await expect(page.locator('#experimentos')).toContainText('MCP de Blender')
-  await expect(page.locator('#experimentos')).toContainText('EXP-02 · PIPELINE TRANSCRIPT + ELEVENLABS + SVG')
+  await expect(page.locator('#experimentos')).toContainText('EXP-02 · PIPELINE GUION + ELEVENLABS + CANVAS 2.5D')
   await expect(page.locator('#experimentos')).toContainText('API ElevenLabs')
   await expect(page.locator('#experimentos .ia-factory-note')).toHaveCount(0)
   await expect(page.locator('#experimentos article')).toHaveCount(2)
@@ -594,8 +603,9 @@ test('/ia/ exposes interactive T3 Code + Grok Bot topology, task router, 4 real 
       await expect(pipeToggle).toHaveAttribute('aria-pressed', 'true')
       expect(await pipeVideo.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true)
     }
-    await expect(pipelineCard.getByRole('link', { name: 'Curso 01' })).toHaveAttribute('href', '/genai/#curso-1')
-    await expect(pipelineCard.getByRole('link', { name: 'Curso 04' })).toHaveAttribute('href', '/genai/#curso-4')
+    const lastCourse = publishedCourses.at(-1)!
+    await expect(pipelineCard.getByRole('link', { name: 'Curso 01' })).toHaveAttribute('href', '/genai/curso-1/')
+    await expect(pipelineCard.getByRole('link', { name: `Curso ${lastCourse.number}` })).toHaveAttribute('href', lastCourse.href)
 
     await page.locator('[data-prompt-filter="calidad"]').click()
     await expect(page.locator('[data-prompt-item]:visible')).toHaveCount(1)

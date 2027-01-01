@@ -36,7 +36,7 @@ const { contacts } = professionalProfile
             <p class="ds-meta">STACK ESTÁTICO</p>
             <h3 class="mt-2 text-2xl font-semibold">Astro 7 sin framework cliente</h3>
             <p class="mt-3 font-light leading-relaxed text-[#363632]">
-              Todo el contenido principal se renderiza como HTML estático con mejoras progresivas en TypeScript nativo: selector de perspectiva en el Hero, mapa interactivo de recorrido, paleta de comandos sobre <code class="article-inline-code">&lt;dialog&gt;</code> y diapositivas HTML sincronizadas con voz en <code class="article-inline-code">/genai/</code>.
+              Todo el contenido principal se renderiza como HTML estático con mejoras progresivas en TypeScript nativo: selector de perspectiva en el Hero, mapa interactivo de recorrido, paleta de comandos sobre <code class="article-inline-code">&lt;dialog&gt;</code> y animaciones Canvas 2.5D sincronizadas con voz en <code class="article-inline-code">/genai/</code>.
             </p>
           </article>
 
@@ -97,7 +97,7 @@ const { contacts } = professionalProfile
             <ul class="mt-4 space-y-2.5 text-sm font-light leading-relaxed text-[#d4d3cb]">
               <li>· Generados en local fotograma a fotograma para ButiPunt y Ainkii (Playwright + FFmpeg VP9 modo pantalla, 1920×1080, 14 s) y para <code class="article-inline-code">/ia/#experimentos</code>: sesión real de Blender 5.0.1 vía MCP (Xvfb + socket MCP + VP9, 1280×720, 28 s) y demostración Canvas 2.5D del pipeline genérico aplicado a <code class="article-inline-code">/genai/</code> (VP9 + narración Opus de ElevenLabs bajo reproducción manual con volumen al pulsar Play, 1280×720, 40 s), siempre con póster estático WebP.</li>
               <li>· Carga diferida mediante <code class="article-inline-code">preload="none"</code> e <code class="article-inline-code">IntersectionObserver</code>: cero impacto en el presupuesto inicial de la portada.</li>
-              <li>· En <code class="article-inline-code">/genai/</code> los Cursos 01–04 combinan viñetas HTML/CSS/SVG nativas sincronizadas con audio mono CBR de ElevenLabs (<code class="article-inline-code">/with-timestamps</code>, voz sintética declarada, <code class="article-inline-code">preload="none"</code>), cuyo pipeline está documentado en <code class="article-inline-code">/ia/#experimentos</code>.</li>
+              <li>· En <code class="article-inline-code">/genai/curso-1/</code>…<code class="article-inline-code">/genai/curso-5/</code> los 5 cursos publicados combinan un motor Canvas 2.5D en vivo a 60 fps (reactivo a una envolvente RMS de 15 Hz) sincronizado con audio mono CBR de ElevenLabs (<code class="article-inline-code">/with-timestamps</code>, voz sintética declarada, <code class="article-inline-code">preload="none"</code>), cuyo pipeline está documentado en <code class="article-inline-code">/ia/#experimentos</code>.</li>
               <li>· Control accesible de pausa/reproducción, salto por escenas y fallback estático automático sin JS o bajo <code class="article-inline-code">prefers-reduced-motion</code>.</li>
             </ul>
           </article>

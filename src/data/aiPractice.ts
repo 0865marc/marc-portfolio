@@ -344,16 +344,16 @@ export const aiPractice = {
     ] satisfies BlenderStep[],
   },
   genaiPipelineShowcase: {
-    title: 'Generar explicaciones animadas y narradas desde texto técnico',
+    title: 'Generar animaciones Canvas 2.5D narradas desde texto técnico',
     summary:
-      'Flujo local para convertir cualquier documentación o apunte en viñetas vectoriales narradas sin editar vídeo a mano: un LLM separa notación visible y fonética en español, la API de ElevenLabs sintetiza la voz con timestamps por carácter y el audio dirige escenas HTML/SVG ligeras. Como caso real, ya genera los 4 cursos de /genai/.',
+      'Flujo local para convertir apuntes técnicos en animaciones narradas sin editar vídeo a mano: un LLM separa notación visible y fonética en español, la API de ElevenLabs sintetiza la voz con timestamps por carácter + envolvente RMS de 15 Hz y el audio dirige un motor Canvas 2.5D a 60 fps en vivo. Como caso real, ya genera las 5 subrutas publicadas de /genai/.',
     footnote:
-      'Pulsa Play para reproducir la demostración con voz (40 s, Canvas 2.5D → VP9 + Opus). La propia API de ElevenLabs (eleven_multilingual_v2, Ricky; voz sintética declarada) narra primero el enfoque general y después su aplicación real a los Cursos 01–04 de /genai/.',
+      'Pulsa Play para reproducir la demostración con voz (40 s, Canvas 2.5D → VP9 + Opus). La propia API de ElevenLabs (eleven_multilingual_v2, Ricky; voz sintética declarada) narra el enfoque general (nacido en la primera versión con diapositivas SVG) y su aplicación en /genai/, ahora evolucionada a Canvas 2.5D en vivo en los Cursos 01–05.',
     video: '/media/ia/genai-pipeline-demo.webm',
     poster: '/media/ia/genai-pipeline-poster.webp',
     durationSeconds: 40,
     videoSummary:
-      'Demostración animada y narrada en cuatro fases: primero explica de forma genérica cómo transformar documentación técnica en guion doble, voz en español con timestamps mediante la API de ElevenLabs y viñetas vectoriales HTML/SVG sincronizadas; después muestra el caso real aplicado a los Cursos 01 a 04 de /genai/.',
+      'Demostración animada y narrada en cuatro fases: explica de forma genérica cómo transformar documentación técnica en guion doble, voz en español con timestamps mediante la API de ElevenLabs y animaciones sincronizadas, y muestra su aplicación real al cuaderno técnico /genai/.',
     steps: [
       {
         id: 'transcript',
@@ -373,20 +373,20 @@ export const aiPractice = {
         label: 'API ElevenLabs',
         stageMode: 'TTS + TIMESTAMPS · ES',
         command: 'POST /v1/text-to-speech/{voice_id}/with-timestamps (eleven_multilingual_v2)',
-        output: 'Voz en español (Ricky) + tiempos por carácter → FFmpeg audio ligero CBR',
+        output: 'Voz en español (Ricky) + tiempos por carácter → FFmpeg CBR + RMS 15 Hz',
         description:
-          'Una sola llamada local a la API de ElevenLabs sintetiza la pista fonética en voz natural en español y devuelve el segundo exacto de cada carácter, listo para sincronizar sin cuadrar tiempos a mano.',
+          'Una sola llamada local a la API de ElevenLabs sintetiza la pista fonética en voz natural en español y devuelve el segundo exacto de cada carácter, junto con la envolvente de voz RMS para mover la escena sin cuadrar tiempos a mano.',
       },
       {
         id: 'slides',
         index: '03',
         time: 19.76,
-        label: 'Animación SVG',
+        label: 'Animación 2.5D',
         stageMode: 'SYNC · AUDIO.CURRENTTIME',
-        command: 'syncSlides(audio.currentTime, scenes[], cues[]) // preload="none"',
-        output: '0 bytes de vídeo por temario · viñetas HTML/SVG nítidas de 320px a 4K',
+        command: 'renderCanvas25D(audio.currentTime, rmsEnvelope, scenes[], cues[]) // preload="none"',
+        output: '0 bytes de vídeo por temario · Canvas 2.5D HiDPI a 60 fps + fallback sin JS',
         description:
-          'En lugar de exportar vídeos pesados, las marcas temporales mueven escenas HTML/SVG nativas, resaltan cada foco visual y actualizan subtítulos en vivo con lectura accesible sin JavaScript.',
+          'En lugar de exportar vídeos pesados, las marcas temporales y la envolvente RMS dirigen escenas Canvas 2.5D en vivo (60 fps HiDPI), actualizan subtítulos sincronizados y mantienen guion + audio nativo accesibles sin JavaScript.',
       },
       {
         id: 'published',
@@ -394,10 +394,10 @@ export const aiPractice = {
         time: 29.81,
         label: 'Aplicado a /genai/',
         stageMode: 'CASO REAL · /GENAI/',
-        command: 'node scripts/generate-genai-audio-explainer.mjs curso-1 curso-2 curso-3 curso-4',
-        output: '4 cursos narrados (547–690 KB) · 20 viñetas activas en /genai/#curso-1..4',
+        command: 'node scripts/generate-genai-audio-explainer.mjs curso-1 curso-2 curso-3 curso-4 curso-5',
+        output: '5 cursos narrados (MP3 CBR ligeros) · 25 escenas Canvas 2.5D en /genai/curso-1..5/',
         description:
-          'Aplicado como caso real a mis apuntes de IA Generativa: el mismo pipeline ya alimenta los Cursos 01 a 04 de /genai/ con velocidad ajustable y pausa automática al cambiar de temario.',
+          'Aplicado como caso real a mis apuntes de IA Generativa: el mismo pipeline ya alimenta las 5 subrutas de /genai/ (Cursos 01 a 05) con velocidad ajustable, salto por escenas y respeto a prefers-reduced-motion.',
       },
     ] satisfies PipelineShowcaseStep[],
   },

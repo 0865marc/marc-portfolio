@@ -4,11 +4,11 @@
   "courseId": "curso-1",
   "courseNumber": "01",
   "courseLabel": "Curso 01 · De texto a números",
-  "sourceHref": "/genai/#curso-1",
-  "kicker": "DIAPOSITIVAS NARRADAS · CURSO 01 · ARQUITECTURAS Y DATOS",
+  "sourceHref": "/genai/curso-1/",
+  "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 01 · ARQUITECTURAS Y DATOS",
   "title": "Cómo lee una máquina: arquitecturas y preparación de datos",
-  "summary": "Diapositivas narradas generadas desde los apuntes del Curso 1 en /genai/: cinco familias generativas, inferencia frente a entrenamiento, subwords, vocabulario e IDs, lotes con padding y la trampa de <pad> en PyTorch.",
-  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como experimento de IA basado en mis apuntes reales de /genai/#curso-1; no es mi voz personal.",
+  "summary": "Animación Canvas 2.5D narrada desde los apuntes del Curso 1 en /genai/curso-1/: cinco familias generativas, inferencia congelada con FLAN-T5, subpalabras frente a palabras y caracteres, vocabulario e IDs como taquillas, empaquetado PyTorch [B, S] y la trampa silenciosa de <pad> en torchtext.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-1/; no es mi voz personal.",
   "voice": {
     "provider": "ElevenLabs",
     "modelId": "eleven_multilingual_v2",
@@ -19,139 +19,139 @@
       "stability": 0.52,
       "similarity_boost": 0.78,
       "style": 0.12,
-      "speed": 1.06,
+      "speed": 1.05,
       "use_speaker_boost": true
     }
   },
   "audioPath": "/media/ia/genai-curso-1-explainer.mp3",
-  "audioBitrateKbps": 40,
-  "scriptPrompt": "A partir de los apuntes verificados de /genai/#curso-1, redacta un guion educativo de ~90 s en 5 viñetas y 10 cues separando notación técnica visible y lectura fonética en español.",
+  "audioBitrateKbps": 32,
+  "scriptPrompt": "A partir de los apuntes verificados de /genai/curso-1/, redacta un guion educativo de ~96 s (~202 palabras) en 5 escenas y 10 cues separando notación técnica visible y lectura fonética natural en español, sin adelantar conceptos de Cursos 2–3.",
   "marcReview": [
-    "Contraste 1:1 con /genai/#curso-1: 5 familias generativas, inferencia sin memoria propia, subwords, ID como taquilla y PAD_IDX = vocab[\"<pad>\"].",
-    "Ajuste fonético para FLAN-T5, collate_fn, pad_sequence, torchtext, <unk> y <pad>."
+    "Debate editorial en 2 rondas: eliminado el spoiler prematuro de Curso 3 (mean pooling, máscara de atención, CrossEntropyLoss) y el salto a GPU (P1); FLAN-T5-small actúa como bisagra hacia el tokenizador.",
+    "Calibración fonética en español para Ricky: FLAN T cinco, subpalabras, collate function, pad sequence, torch text, desconocido, pad y B por S."
   ],
   "scenes": [
     {
-      "id": "familias-ia",
+      "id": "mapa-inferencia",
       "index": "01",
-      "label": "5 familias",
-      "kicker": "VIÑETA 01 · PANORAMA E INFERENCIA",
-      "title": "Cinco familias generativas e inferencia con pesos congelados",
+      "label": "Mapa e inferencia",
+      "kicker": "ESCENA 01 · DEL MAPA AL CHAT",
+      "title": "Cinco familias generativas y el espejismo del chat",
       "badge": "INFERENCIA ≠ ENTRENO"
     },
     {
-      "id": "subwords",
+      "id": "subpalabras",
       "index": "02",
-      "label": "Subwords",
-      "kicker": "VIÑETA 02 · TOKENIZACIÓN",
-      "title": "Por qué los subwords son el punto dulce",
-      "badge": "PALABRA · SUBWORD · CHAR"
+      "label": "Subpalabras",
+      "kicker": "ESCENA 02 · DENTRO DEL TOKENIZADOR",
+      "title": "Cortar la frase sin romperla: por qué ganan las subpalabras",
+      "badge": "PALABRA · CARÁCTER · SUBWORD"
     },
     {
-      "id": "vocab-ids",
+      "id": "vocab-taquillas",
       "index": "03",
-      "label": "Vocabulario e IDs",
-      "kicker": "VIÑETA 03 · TABLA DE TAQUILLAS",
-      "title": "Un ID localiza el embedding, no ordena ni valora palabras",
+      "label": "Taquillas e IDs",
+      "kicker": "ESCENA 03 · VOCABULARIO E IDS",
+      "title": "Un ID es un número de taquilla, nunca una magnitud",
       "badge": "TOKEN → ID → EMBEDDING"
     },
     {
-      "id": "lotes-padding",
+      "id": "lotes-tensor",
       "index": "04",
-      "label": "Lotes y padding",
-      "kicker": "VIÑETA 04 · EMPAQUETADO EN PYTORCH",
-      "title": "De frases variables a tensores rectangulares [B, S]",
+      "label": "Lotes [B, S]",
+      "kicker": "ESCENA 04 · EMPAQUETADO EN PYTORCH",
+      "title": "De una frase aislada a un tensor rectangular [B, S]",
       "badge": "DATASET · DATALOADER · COLLATE"
     },
     {
       "id": "trampa-pad",
       "index": "05",
       "label": "Trampa <pad>",
-      "kicker": "VIÑETA 05 · ERROR SILENCIOSO",
-      "title": "Nunca asumas <pad> == 0 y exclúyelo en todo el pipeline",
+      "kicker": "ESCENA 05 · FALLO SILENCIOSO",
+      "title": "Nunca asumas <pad> == 0 y entrega pad_mask lista",
       "badge": "PAD_IDX = vocab[\"<pad>\"]"
     }
   ],
   "cues": [
     {
       "id": "c01",
-      "sceneId": "familias-ia",
-      "focus": "texto-num",
+      "sceneId": "mapa-inferencia",
+      "focus": "cinco-familias",
       "tag": "CINCO FAMILIAS",
-      "display": "Una red neuronal no sabe qué es «perro»: solo multiplica números. Este curso mapea las cinco familias generativas: RNN, Transformer, GAN, VAE y Difusión.",
-      "spoken": "Una red neuronal no sabe qué es perro: solo multiplica números. Este curso mapea las cinco familias generativas: redes recurrentes, Transformer, GAN, VAE y Difusión."
+      "display": "Una red no sabe qué es «perro»: solo multiplica números. De cinco familias generativas (RNN, Transformer, GAN, VAE, Difusión), los LLMs viven en el Transformer.",
+      "spoken": "Una red no sabe qué es perro: solo multiplica números. De cinco familias generativas, los modelos de lenguaje viven en el Transformer."
     },
     {
       "id": "c02",
-      "sceneId": "familias-ia",
-      "focus": "inferencia",
+      "sceneId": "mapa-inferencia",
+      "focus": "flan-t5-inferencia",
       "tag": "INFERENCIA ≠ ENTRENO",
-      "display": "Pedir una respuesta a un modelo como FLAN-T5 es solo inferencia con pesos congelados: no aprende en el chat ni recuerda nada si no reenvías el historial.",
-      "spoken": "Pedir una respuesta a un modelo como FLAN T cinco es solo inferencia con pesos congelados: no aprende en el chat ni recuerda nada si no reenvías el historial."
+      "display": "Chatear con FLAN-T5 es inferencia con pesos congelados: no aprende ni recuerda nada si tu código no reenvía el historial.",
+      "spoken": "Chatear con FLAN T cinco es inferencia con pesos congelados: no aprende ni recuerda nada si no reenvías el historial."
     },
     {
       "id": "c03",
-      "sceneId": "subwords",
-      "focus": "extremos",
+      "sceneId": "subpalabras",
+      "focus": "extremos-corte",
       "tag": "DOS EXTREMOS",
-      "display": "Al trocear texto, hacerlo por palabras dispara el vocabulario con cada variante, y hacerlo por caracteres alarga demasiado las frases.",
-      "spoken": "Al trocear texto, hacerlo por palabras dispara el vocabulario con cada variante, y hacerlo por caracteres alarga demasiado las frases."
+      "display": "Al abrir el tokenizador, cortar por palabras dispara el vocabulario con variantes y erratas; por caracteres alarga demasiado las frases.",
+      "spoken": "Al abrir el tokenizador, cortar por palabras dispara el vocabulario con variantes y erratas; por caracteres alarga demasiado las frases."
     },
     {
       "id": "c04",
-      "sceneId": "subwords",
-      "focus": "punto-dulce",
-      "tag": "SUBWORDS",
-      "display": "Los subwords son el punto dulce: descomponen palabras raras en piezas frecuentes reutilizables, manteniendo un vocabulario compacto.",
-      "spoken": "Los subwords son el punto dulce: descomponen palabras raras en piezas frecuentes reutilizables, manteniendo un vocabulario compacto."
+      "sceneId": "subpalabras",
+      "focus": "subwords-lego",
+      "tag": "SUBPALABRAS",
+      "display": "Las subpalabras (subwords) son el punto dulce: por estadística, dejan enteras las palabras comunes y arman las raras como piezas de Lego.",
+      "spoken": "Las subpalabras son el punto dulce: por estadística, dejan enteras las palabras comunes y arman las raras como piezas de Lego."
     },
     {
       "id": "c05",
-      "sceneId": "vocab-ids",
-      "focus": "dorsal",
+      "sceneId": "vocab-taquillas",
+      "focus": "dorsal-embedding",
       "tag": "ID = TAQUILLA",
-      "display": "El vocabulario asigna un ID entero a cada token. Es solo un dorsal para localizar su embedding: el ID 300 no vale el triple que el 100.",
-      "spoken": "El vocabulario asigna un ID entero a cada token. Es solo un dorsal para localizar su embedding: el ID trescientos no vale el triple que el cien."
+      "display": "El vocabulario asigna un dorsal entero a cada token. El ID 300 no triplica al 100: solo señala la taquilla de su embedding.",
+      "spoken": "El vocabulario asigna un dorsal a cada token. Trescientos no triplica a cien: solo señala la taquilla de su embedding."
     },
     {
       "id": "c06",
-      "sceneId": "vocab-ids",
-      "focus": "emparejar",
+      "sceneId": "vocab-taquillas",
+      "focus": "matrimonio-vocab",
       "tag": "INSEPARABLES",
-      "display": "Tokenizador y modelo son inseparables: pasar IDs de otro vocabulario corre sin errores, pero hace que el modelo lea palabras equivocadas.",
-      "spoken": "Tokenizador y modelo son inseparables: pasar IDs de otro vocabulario corre sin errores, pero hace que el modelo lea palabras equivocadas."
+      "display": "Tokenizador y modelo son inseparables: mezclar vocabularios corre sin error, pero entrega sinsentido. Un vocabulario propio se congela solo con train.",
+      "spoken": "Tokenizador y modelo son inseparables: mezclar vocabularios corre sin error, pero entrega sinsentido. Tu vocabulario propio, congélalo solo con entrenamiento."
     },
     {
       "id": "c07",
-      "sceneId": "lotes-padding",
-      "focus": "dataloader",
-      "tag": "PIPELINE PYTORCH",
-      "display": "En PyTorch, Dataset expone ejemplos, DataLoader agrupa lotes barajando frases —nunca sus palabras— y collate_fn aplica pad_sequence.",
-      "spoken": "En PyTorch, Dataset expone ejemplos, DataLoader agrupa lotes barajando frases, nunca sus palabras, y collate function aplica pad sequence."
+      "sceneId": "lotes-tensor",
+      "focus": "pytorch-trio",
+      "tag": "TRÍO PYTORCH",
+      "display": "En PyTorch, Dataset guarda ejemplos, DataLoader agrupa lotes barajando frases —nunca sus palabras— y collate_fn aplica pad_sequence.",
+      "spoken": "En PyTorch, Dataset guarda ejemplos, DataLoader agrupa lotes barajando frases, nunca sus palabras, y collate function aplica pad sequence."
     },
     {
       "id": "c08",
-      "sceneId": "lotes-padding",
-      "focus": "rectangulo",
+      "sceneId": "lotes-tensor",
+      "focus": "tensor-bs",
       "tag": "TENSOR [B, S]",
-      "display": "Así frases de distinta longitud se igualan con <pad> hasta la más larga del lote, formando tensores rectangulares listos para GPU.",
-      "spoken": "Así frases de distinta longitud se igualan con el token pad hasta la más larga del lote, formando tensores rectangulares listos para GPU."
+      "display": "Cada lote iguala sus frases con <pad> hasta la más larga, formando un tensor rectangular [B, S] listo para procesarse en paralelo.",
+      "spoken": "Cada lote iguala sus frases con pad hasta la más larga, formando un tensor rectangular B por S en paralelo."
     },
     {
       "id": "c09",
       "sceneId": "trampa-pad",
-      "focus": "pad-idx",
+      "focus": "torchtext-cero",
       "tag": "NUNCA ASUMAS 0",
-      "display": "Nunca asumas que <pad> vale 0: en librerías como torchtext, 0 es <unk> y <pad> es 1. Léelo siempre con vocab[\"<pad>\"].",
-      "spoken": "Nunca asumas que pad vale cero: en librerías como torchtext, cero es desconocido y pad es uno. Léelo siempre desde el vocabulario."
+      "display": "Nunca asumas que <pad> vale 0: en torchtext, 0 es <unk> y 1 es <pad>. Léelo siempre con vocab[\"<pad>\"].",
+      "spoken": "Nunca asumas que pad vale cero: en torch text, cero es desconocido y uno es pad. Léelo siempre del vocabulario."
     },
     {
       "id": "c10",
       "sceneId": "trampa-pad",
-      "focus": "doble-filtro",
-      "tag": "EXCLUIR RELLENO",
-      "display": "Propaga ese PAD_IDX a la máscara de atención, a ignore_index de la pérdida y al mean pooling final para no diluir la representación.",
-      "spoken": "Propaga ese índice de relleno a la máscara de atención, al ignore index de la pérdida y al mean pooling final para no diluir la representación."
+      "focus": "pad-mask-entrega",
+      "tag": "ENTREGA PAD_MASK",
+      "display": "Pasa ese PAD_IDX a pad_sequence y entrega pad_mask = (padded == PAD_IDX): así el modelo ignorará esos huecos más adelante.",
+      "spoken": "Pasa ese índice a pad sequence y entrega la máscara de relleno: así el modelo ignorará esos huecos más adelante."
     }
   ]
 }

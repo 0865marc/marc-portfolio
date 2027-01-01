@@ -1,5 +1,6 @@
 ---
 import { professionalProfile } from '../data/portfolio'
+import { publishedCourses } from '../data/learningCourses'
 
 const { contacts } = professionalProfile
 ---
@@ -35,9 +36,14 @@ const { contacts } = professionalProfile
       <li data-cmdk-item data-keywords="formacion universidad lleida ibm coursera">
         <a href="/#formacion" data-cmdk-action="close"><span>Ir a Formación</span><kbd>#formacion</kbd></a>
       </li>
-      <li data-cmdk-item data-keywords="genai cuaderno aprendizaje llms tokens atencion lora qlora sft reward diapositivas glosario">
+      <li data-cmdk-item data-keywords="genai cuaderno aprendizaje llms tokens atencion lora qlora sft reward canvas glosario">
         <a href="/genai/"><span>Abrir Cuaderno GenAI (/genai/)</span><kbd>↗</kbd></a>
       </li>
+      {publishedCourses.map(course => (
+        <li data-cmdk-item data-keywords={`genai curso ${course.number} ${course.shortTitle.toLowerCase()} ${course.title.toLowerCase()}`}>
+          <a href={course.href}><span>GenAI {course.number} · {course.shortTitle}</span><kbd>↗</kbd></a>
+        </li>
+      ))}
       <li data-cmdk-item data-keywords="ainkii proyecto educativo ia fastapi astro">
         <a href="/proyectos/ainkii/"><span>Abrir ficha de Ainkii</span><kbd>↗</kbd></a>
       </li>

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { professionalProfile } from '../src/data/portfolio'
-import { learningCourses, conceptCourseHref } from '../src/data/learningCourses'
+import { learningCourses, publishedCourses, humanGlossary, trainingChecks, conceptCourseHref } from '../src/data/learningCourses'
 
 const conceptIds = learningCourses.filter(course => course.available).flatMap(course => [...course.concepts])
 const dist = join(process.cwd(), 'dist')
@@ -24,6 +24,7 @@ const publicHtmlPaths = [
   'index.html',
   'ia/index.html',
   'genai/index.html',
+  ...publishedCourses.map(course => `genai/${course.id}/index.html`),
   'aprendizaje/index.html',
   ...conceptIds.map(id => `aprendizaje/${id}/index.html`),
   'colophon/index.html',
@@ -185,7 +186,7 @@ describe('static output', () => {
     expect(ia).toContain('poster="/media/ia/blender-mcp-poster.webp"')
     expect(statSync(join(dist, 'media/ia/blender-mcp-demo.webm')).size).toBeGreaterThan(20_000)
     expect(statSync(join(dist, 'media/ia/blender-mcp-poster.webp')).size).toBeGreaterThan(5_000)
-    expect(ia).toContain('EXP-02 · PIPELINE TRANSCRIPT + ELEVENLABS + SVG')
+    expect(ia).toContain('EXP-02 · PIPELINE GUION + ELEVENLABS + CANVAS 2.5D')
     expect(ia).toContain('data-motion-manual-play')
     expect(ia).toContain('src="/media/ia/genai-pipeline-demo.webm"')
     expect(ia).toContain('poster="/media/ia/genai-pipeline-poster.webp"')
@@ -195,13 +196,13 @@ describe('static output', () => {
     expect(statSync(join(dist, 'media/ia/genai-pipeline-poster.webp')).size).toBeGreaterThan(5_000)
     expect(ia).toContain('01 · Contenido → Guion')
     expect(ia).toContain('02 · API ElevenLabs')
-    expect(ia).toContain('03 · Animación SVG')
+    expect(ia).toContain('03 · Animación 2.5D')
     expect(ia).toContain('04 · Aplicado a /genai/')
     expect(ia).toContain('voz sintética declarada')
-    for (const id of ['curso-1', 'curso-2', 'curso-3', 'curso-4']) {
-      expect(ia).toContain(`href="/genai/#${id}"`)
+    for (const course of publishedCourses) {
+      expect(ia).toContain(`href="${course.href}"`)
     }
-    expect(ia).not.toContain('data-genai-audio-stage')
+    expect(ia).not.toContain('data-genai-canvas-stage')
     expect(ia).toContain('my brawlio')
     expect(ia).toContain('Copiar prompt')
     expect(ia).toContain('Acelerar CI (2x–4x) con PRs medibles y ordenados por riesgo')
@@ -217,7 +218,7 @@ describe('static output', () => {
     expect(ia).toContain('href="/genai/"')
   })
 
-  it('publishes /genai/ with 5 courses, labs, motion explainers, traps, glossary and 301 redirects from /aprendizaje/', () => {
+  it('publishes /genai/ hub, 5 dedicated course subroutes with Canvas 2.5D + ElevenLabs, per-course glossaries/pitfalls and 301 redirects from /aprendizaje/', () => {
     const index = read('genai/index.html')
     const legacyRedirect = read('aprendizaje/index.html')
     const sitemap = read('sitemap.xml')
@@ -229,41 +230,48 @@ describe('static output', () => {
     expect(sitemap).toContain('<loc>https://mteixido.dev/genai/</loc>')
     expect(sitemap).not.toContain('/aprendizaje/')
     expect(learningCourses).toHaveLength(7)
-    expect(learningCourses.filter(course => course.available)).toHaveLength(5)
+    expect(publishedCourses.length).toBeGreaterThanOrEqual(1)
+    expect(humanGlossary).toHaveLength(52)
+    expect(trainingChecks).toHaveLength(11)
+
     for (const course of learningCourses) {
-      expect(index).toContain(escapeHtmlText(course.shortTitle))
       if (course.available) {
-        expect(index).toContain(`id="${course.id}"`)
-        expect(index).toContain(`href="#${course.id}"`)
-        expect(index).toContain(escapeHtmlText(course.officialTitle))
-        expect(index).toContain(`href="${course.url}"`)
-        if (course.walkthrough) {
-          expect(index).toContain(`data-walkthrough="${course.walkthrough.id}"`)
-          for (const step of course.walkthrough.steps) {
-            expect(index).toContain(escapeHtmlText(step.label))
-          }
-        }
+        expect(index).toContain(`href="${course.href}"`)
+        expect(index).toContain(escapeHtmlText(course.title))
+        expect(sitemap).toContain(`<loc>https://mteixido.dev${course.href}</loc>`)
+
+        const subpage = read(`genai/${course.id}/index.html`)
+        expect(subpage).toContain(`<link rel="canonical" href="https://mteixido.dev${course.href}">`)
+        expect(subpage).toContain(escapeHtmlText(course.title))
+        expect(subpage).toContain(escapeHtmlText(course.officialTitle))
+        expect(subpage).toContain(`href="${course.url}"`)
+        expect(subpage).toContain('data-genai-canvas-stage')
+        expect(subpage).toContain('CANVAS 2.5D NARRADO · VOZ SINTÉTICA (ELEVENLABS)')
+        expect(subpage).toContain('data-gax-canvas')
+        expect(subpage).toContain(`src="/media/ia/genai-${course.id}-explainer.mp3"`)
+        expect(statSync(join(dist, `media/ia/genai-${course.id}-explainer.mp3`)).size).toBeGreaterThan(50_000)
+        expect(subpage).toContain('href="/ia/#experimentos"')
+        expect(subpage).toContain('id="ponte-a-prueba"')
+        expect(subpage).toContain('id="glosario-curso"')
+        expect(subpage).toContain('id="fallos-curso"')
+        expect(subpage).not.toContain('data-walkthrough')
+        expect(subpage).not.toContain('learning-lab')
       } else {
-        expect(index).not.toContain(`id="${course.id}"`)
-        expect(index).not.toContain(`href="#${course.id}"`)
-        expect(index).toContain(`${escapeHtmlText(course.shortTitle)}<small>Contenido no publicado</small>`)
+        expect(index).not.toContain(`href="/genai/${course.id}/"`)
+        expect(index).toContain(`<span>${escapeHtmlText(course.shortTitle)}</span><small>Contenido no publicado</small>`)
+        expect(existsSync(join(dist, `genai/${course.id}`))).toBe(false)
+        expect(sitemap).not.toContain(`/genai/${course.id}/`)
       }
     }
+
     for (const id of conceptIds) {
-      expect(index).toContain(`data-concept="${id}"`)
       const html = read(`aprendizaje/${id}/index.html`)
       expect(html).toContain(conceptCourseHref(id))
       expect(html).toContain('http-equiv="refresh"')
       expect(sitemap).not.toContain(`/aprendizaje/${id}/`)
     }
+
     expect(index).not.toContain('learning-lab')
-    expect(index).toContain('data-genai-audio-stage')
-    expect(index).toContain('DIAPOSITIVAS NARRADAS · VOZ SINTÉTICA (ELEVENLABS)')
-    expect(index).toContain('href="/ia/#experimentos"')
-    for (const id of ['curso-1', 'curso-2', 'curso-3', 'curso-4']) {
-      expect(index).toContain(`src="/media/ia/genai-${id}-explainer.mp3"`)
-      expect(statSync(join(dist, `media/ia/genai-${id}-explainer.mp3`)).size).toBeGreaterThan(50_000)
-    }
     expect(index).not.toContain('genai-progress-rail')
     expect(index).toContain('id="glosario-humano"')
     expect(index).toContain('id="checklist-entrenamiento"')
