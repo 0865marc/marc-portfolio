@@ -198,6 +198,37 @@ test('pending courses remain visible but cannot be opened, including direct non-
   }
 })
 
+test('genai course 5 draws the matching example after seeking between lessons', onProjects('chromium', 'chromium-reduced-motion'), async ({ page }) => {
+  await page.goto('/genai/curso-5/')
+  const stage = page.locator('[data-genai-canvas-stage]')
+  await expect(stage).toHaveAttribute('data-canvas-ready', 'true')
+  const frames = await stage.evaluate(el => {
+    const player = el as HTMLElement & { __renderAt: (time: number) => void }
+    const cues: { tag: string, start: number, end: number }[] = JSON.parse(player.dataset.audioCues!)
+    const ctx = player.querySelector<HTMLCanvasElement>('[data-gax-canvas]')!.getContext('2d')!
+    const original = ctx.fillText
+    const frames: Record<string, string[]> = {}
+    try {
+      for (const { tag, start, end } of cues.reverse()) {
+        const words: string[] = []
+        ctx.fillText = (...args) => {
+          words.push(args[0])
+          original.apply(ctx, args)
+        }
+        player.__renderAt(start + 0.88 * (end - start))
+        frames[tag] = words
+      }
+    } finally {
+      ctx.fillText = original
+    }
+    return frames
+  })
+  expect(frames['PÉRDIDA POR TOKEN']).toEqual(expect.arrayContaining(['70 %', '0,36']))
+  expect(frames['REWARD MODEL']).toEqual(expect.arrayContaining(['0,89', '0,03']))
+  expect(frames['MARGEN']).toContain('0,89 − 0,03 = 0,86')
+  expect(frames['EL 100 %']).toContain('YA VISTOS')
+})
+
 test('genai course subroutes expose Canvas 2.5D narrated stages (C1–C5), no-JS fallback, reduced motion and glossary search', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off', 'chromium-reduced-motion'), async ({ page }, info) => {
   const publishedIds = new Set(publishedCourses.map(c => c.id))
   const courseStageChecks = ([

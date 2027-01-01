@@ -7,7 +7,7 @@
   "sourceHref": "/genai/curso-5/",
   "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 05 (M1) · SFT Y REWARD MODELING",
   "title": "Enseñar a obedecer y a juzgar: Instruction Tuning y Reward Modeling",
-  "summary": "Animación Canvas 2.5D narrada desde los apuntes del Curso 5 (Módulo 1) en /genai/curso-5/: del modelo base a plantillas SFT, Instruction Masking y NLL, experimento CodeAlpaca-20k con OPT-350M + LoRA (0,4 → 14,7), juez escalar num_labels=1 en el ejemplo de la Antártida (0,89 vs 0,03) y curva Bradley-Terry con puente hacia M2 (PPO y DPO).",
+  "summary": "Del examen de geografía al juez de preferencias. Sigue una respuesta token a token, mide el efecto de LoRA en CodeAlpaca y descubre qué demuestra el 100 % del segundo laboratorio.",
   "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-5/; no es mi voz personal.",
   "voice": {
     "provider": "ElevenLabs",
@@ -16,15 +16,14 @@
     "voiceLabel": "Ricky · Español (ElevenLabs)"
   },
   "audio": "/media/ia/genai-curso-5-explainer.mp3",
-  "audioBitrateKbps": 32,
-  "audioBytes": 384620,
-  "durationSeconds": 96.04,
+  "audioBitrateKbps": 48,
+  "audioBytes": 2204876,
+  "durationSeconds": 367.39,
   "envelopeFps": 15,
-  "envelope": "cwvqpqvshzr4foh69zxzzvjbsjwblo4ea4000011047yisivvcof58jhgf2pykgehgajvqprp91221bzop4mervl3emmuomyrupb7bulkihh7iiicdyrc6100000000000ure3ewgbnqdvzvphe7000001kqrszwstvlfheb20009mjeqa4lk3fnuvoc00100006zowk4hzj3qpfnmfgnnm5lv7be500000aljahoh6pfelvzumja111221myuzqaortccvje810000kii6hitfaolyg5ah4000000009zxzo3mz5aultm6czph1011221ywgzuw2vxlzdm93zt2optn7vqtziuobmguzw7zgqwqarl7t88df61000100nzqhlbczzxsfnpktnvg6bzzyj6tispjhg4lxb4jb400000000jrkc2pypj8wpmjqzt65550llbk3yr6v98100000000ov71vkzswzttdkhirgqkvsic81000000016uoroj2ppl9ztwk60144oz7svon7af720df4vwyn7000msofml8yj64100000000fwwxzhqx5tqtrcyrdzrvmaolavq80011cvzg0zutn7sslq7zwqx4kk84vxinh6flg4zzuhpkfmzvsja4mpkgddmvzvsilfnjjqdigdqwj53112221arzv44zv3m8jzr900injnwnucjghcjuic600000007yofov7eolignr220111105ep8nrnzzxeazmnsmahro8ypuma1002dxwidop9jeze2nrd700qzmh5kx9dd4001116tuqk7ksi10111wvsx8sv981111vzyqpm3swpp7jjc2uwrndhmhnj9rzng71000000002sxikxzgloqzxqonfezwb1girjoup5gexxrolyzjcn3lkh9fc9ilha300000000utcwprjrwdlh4ewd2mf6nvirkvhwk61222awgkzeryojszd9qjsm97oi8f85nh6c72000004ipflbzn701111cxxc5stzunbczvlijjvzorp8amj8pzzwj712zxvwpc8libkfvzlrb01222rteuttzpwp9zo5l5tq2gqjdelk32tqme2orhe50001000lpzfjqt95qlorec8530000000dzqlukqqzdss7ik5sujnd3000007xnrx7zd3uzj2nklh9raae5100000dh7nnklomgpriysq8xcawkimmekiauv5jrnnhqzrrja20edczwgvxo6ji7440000000000001vodzpoq8qysmlijge9ezjjuussc4imcrfe8dg820000009mkv8m7ipvsrf612114km4vugqql5bbxuiicf3mzrattzn6upgwnc4ml7210000000005qurto5zeerzzs7mg4mskk9sprzuspmbtdglhb700000",
-  "scriptPrompt": "A partir de los apuntes verificados de /genai/curso-5/ (Módulo 1), redacta un guion educativo de ~96 s (~220 palabras) en 5 escenas y 10 cues separando notación técnica visible y lectura natural en español.",
+  "envelope": "0fzxvemvt3tyutyudpnddf810000000000000dnng7put9oa7irjd6zmalg5000009vzpuszpkd60000000rwnflzzzpi810aspvalggogoh8gb300000000000jzq7uszyvvwjhokgfb300000000006szt5qszzm6rymnb1vw7em71000000tzclzrx8wkp3hqstsl55rrqppq7ojn6elfa81000000024qm7zp92o8ioz73llb5hjakjxwl4msyth7kzqsmi400000duqtjwve10tz7mhbmhvxkjzqif804gtvpdfjbqmla5000000000xuuuwm6eltsk9hel9h6ite201109up5o7kp5jazu100000000000pxul3oxmup5hpzt7ldnznsolb6pmghd2rq4ieii7lqlgg85300000000000ty82307qml6nzf2sgqdsmofiofe600000euph2jzc4zx8kene200000000000jzppmimnzjvuujfocpzvrilmcenea5100000000qwdznsenzchxtlg27xtro7ivnfptm4lzvnmqsl4dh43mzvpqoijnsmi9fjf5zugc2000000000000jpzy3pqc43jqnuxcoa3ri4ryn7je20110gxtjvpgog2011110zzokzu3kgiexqqfxq7o9krulhf5angi7kh520000000000krrh7m7j8g3uzvsj0aiuu81ubuywtqkfifd9100000000kqmlktlul40foq3unwrrri7xzwlejpwqlkbjg92d8400000002nrbr5uqpj7gskbmihspmmmjiqmhl9aigjpmvjtkfvpjceb61000110szhtnysln6rohwkfviflg4qdwtjhogjggzpd211100tnz9srlo8oujja1qr74jhfhme7eb5000000009ljyi9t4hmztlvulcddzobque5111110nzxkgynpp5expnmgfjld410000000avzkzrql7mlc5lifed710000003mhonh6upszj1011118uztjduuwyjbzoqk9sjd7200000tmg5xzz3pqdrzund4401110fzm9quuc3gwt3vxutnqfiib4000000000001ujhwyv4rtojktjodile2000000000eljsa7sqlok7dj3bzxvm942001100kz9uwqjvjzzfvyroem81gg600000fzsr8yqytrtw3up6sijnaj83zj2df6000000008uifmzvxo7fpvlc200000000oztvvshl93sk4nkkjlc64100000000hu94ztdtm92000cczzi20000005zndoe50000000pcdr4hf55000000000035tztrpzuxwxrb3ugtpj84zzwnvyvao8fe4hzvfhhsflsqniijdtzhc1111110mzokzmirtztpadyvybezqtrj4j9irlcqizxhe70000000000009mltzhgepzskffg2qzt6zr801110ahwxb7wyo4fzteqshe73000009tpkcndcqf8430000000000mv4vy7oz6kvu5olysuqlqfjqxjrnmgerzneb3000x8usmxzsiszsg4nqgkg91000000000000czzztwmogxrwtm67rp6mzzoqjjfdpezxj1azoiog3p9m6uugb54000000000003pphnohumfmowuk2ooj6rxnmg1wo8vr9012115xpttytso8ztghipdeh63000000000eudknjnaoqn7lmbl6j6fzxjslmmjfj94iazo820123429zjv7xjzssq7ltxwdvrxwjp9ie2uzs3uw3pmilcesncda20000000005zxvuwptkrzwrfctlkjtpkkioc4b831000000000lutedugdvqeorzyfztrri48zrwqz90jzutstrozqzr9evldnbvzl90uyfng56m81omcd964000000000dw5ps6yuafrofgf7430000szeizg9i710000bsqlqf3xqgy9ftgfzyfvsphqykid8q8kkjjdcgc54000000000fzpdy9zvrup628chzw8mms23oizvzr65bjvxjd920000dwijzz8xpubmfavkd710000000001suienllyxl101110zpmk3vp53xvrm2pe4vojrqbefrpre9mljdk9my9ag7410000000ar9kcooldpfizwo8101121q9zobwvrrm7pj3yd93n6swophwh11111czzuqbbqn5mzprhctjkcone5je61000000003pm9uknkfzsia066nm7jseyztc00000up6psl7tfb5000000zqm820000cxlbotak8zk3oyh21110vzzpb011134zx3sdqqrfcshb610000000000yzcxtrpfqw4tdnlg7mfbzs7ql6zqqf1000000000og9dfzpszn6007zwsyymrj7tsai9ievjbczpcc95400000000000vzlxchpuzqqkk8qll4mqga60000000003zwwzmztjtwzvtgob5jdfa300000000008wztikc2wz8dzj511110hqa5tx7zx9njjrlumcoe3e8da30000000dzikzx9leutzfjmqminimb4njzyhd642000000000qwbzu4ovhys5cuqlh20in6mjgewkfdd70000000015zlzy5ondo9vmredzzso9000004szmrxsbpzftvikk9dh6fb71000000003zvskr5usbvmu7kowla003kvscnpvzfoa1zt6hwg1211bturzd3yyvlaavo4fb20000azvrszgagd500000000000ozt7ttunjxreezu9lmdnqc4he4lbea500000000000kzgupqn5mzi4qs8he5kjaeb641000000002h5hcyzizm50000000hkef65zw6drc10000007sjt5ryysia5400000cwxr8rpm9fhbmhd8530000000000006ztzzbojjxl2rzqpcbi6epopnldmkqji6jh5zm2200000000000hnlovzzsxlq9thlj99a500000000004somicvslmz6lgrzphzm4fnj8klouwpei76zg2phlileh52100000000000hz8wsyqwp6lmf3zunutqxmrsmbosmackkdhb5000000000nwvv8zrblf50000fsbqjutzir5ezozwd3exrwffzuoolj6ikbmlrwgg71000000vzu4qvszsmk86011023owrxg300axvrvl9413bwqxm930qre643000000001zzyzwvj7qkja101210nm4tqeeqw7suwjjm6czf2tq83kpzoprmrnngdwg4gg5ag5100000007qksgjghdsybwt5412322zzziut6u6phe4xzd21010003znvtzhmqaoqumc301nvq3hqizthe741000000000015y7vxbxenystp3rv7uzhelarzlkppankjqcic6100000005zrizsz7vu9vucosi55035pvwm4hsrpxqa00zw5jl8nprfa600000000zyzkrvpj6umhddk6im92100000000fsioqye01222fwfdzysoubvw3xo6gmwyxxkjkeokpsgac70000000cn8il6jzowub0000ajvzrpoajznn8nchl9a7100000000hwvycezgxs7hf60000012lwoti0kzjf940000006u5ineijozto9100000000rxrl84xxfb40000002ysrh3soelzk33000000hxiywtvywf6figl4pleb40000000qzhe50000000ewaxpqr6mk9430000000004cs4wwniihcsztzc000002xo2zw8wmryzulnc7wlppundhd9300000000wwztsg8qzzzrhutplbkdac5100000001fl4rvsognzsd7iskpzidxmhsvi6mqlj90bjizyst5ryzoqmhjhc33000000000lvf4znlb111110nzotkl6czk3rajxtwpkbkvclkm9j74ytie74000000004mszz9kypenjihbuv8nrd01113vrjzxursuwzdrsne5vsdmkhyghnshwp701111045yzpzyn6lcrngnbkvq7cqc8vlbhg50000000cpo6zzlyw4kvxskivaqwoymg9ee84200000000azzuzszzmdk6szqvrcgop5rnsghmhzzdrre7nf5tloj1pkb41000000000izc2xznfuj9xnqszipgppcel5wzef9200000000000ozqpkczijzj3000002zzmqz6svmvs7o7jluippcgzy6quh4rg6jue5jb20000000007zsivo69zydpbwro7zn6ozpij2vxspi48rml8ki9puib1000000000duyq6tozszuipjcmzppyn4qnfjrsroe2uzbnob8xrpnbrlhkxhkpenjn99g4tkc400000000000fskjzgluzrxjqocwtvq6lrn8lokcdgbkezzqqapol4pmaiea5300000000dzzyrszn4muxenhg59wxuzti98wi93enklfkklrge820000000004izz72uuzqtusf53tpobmhjnfrdc71000000004ovo5jrkck4zthb4000000008uj2jmzvk22knqg0tskib53000016dzzg3000009yhemqj65400000000rqpvxttvhjylhscfvi9510000000000owrjptql5axz91nvih81fd3umgfa4001106ywaywzzrqfoykfnfxxp8xk3hrvx79gcyphg9541000000000006qs6ph420000007xvws5ixqan3uvlmoczdipm6gluvppornde7nv7ldpzord47pk9lrvhkqjifrogsp822yzgjc9jnhna320000000000000axq3zv6r7rj2vzpa011101pl3ywkjg2tzrpg209htoh35zylm6kjqmmsfe75430000001211kuhoiljcokozqugk7ocxxvrc01000jzvwwqivoli7hlmefc510000000hzztkexom6fodznmdguifod7vr3mnjbilllrladd81000000001ltbozwjofgnwwrk69ynqrkkrkiatscjja1hofog6c943000000000otms5rmjtq9okf8qo8knalqj9b644000000000000cgxpcqywql95ppe8f4mxqdkaicjeazi44rogpzxb4rzq22fw2orgilea92000000000lzxyu8jzurm83knna7d5fvmbghie8iha730000000000000000hz9rgzzyoziolf710001mgjgurled7vm8mse1221hu85mzrwovs99lkkea63200000000al8mkeliapyogrfhkc3us41iie6pk4tw9000000006zzq920011111czzesvquphssn1rkssjorqqc1txol78okoj9tqif99510000",
+  "scriptPrompt": "Explica el módulo 1 con el examen de geografía como hilo conductor. Separa la señal por token de la preferencia por pares y explica qué mide cada laboratorio. Deja PPO y DPO como avance del módulo 2.",
   "marcReview": [
-    "Debate editorial en 2 rondas: retirado GenaiWalkthrough.astro (que usaba prompt y Δ=1,5 ausentes del Cuaderno) en favor de animación Canvas 2.5D y bloques nativos fieles al Cuaderno.",
-    "Contraste 1:1 con /genai/curso-5/: ejemplo del océano más grande, CodeAlpaca-20k (~40% con input, 80/20), NLL (0,2→1,61 vs 0,7→0,36), OPT-350M + LoRA (0,4 → 14,7), GPT-2 num_labels=1 (Antártida 0,89 vs 0,03), Bradley-Terry Δ=0..3 y 60–70% humano real."
+    "Debate editorial en 2 rondas: retirado GenaiWalkthrough.astro (que usaba prompt y Δ=1,5 ausentes del Cuaderno) en favor de animación Canvas 2.5D y bloques nativos fieles al Cuaderno."
   ],
   "scenes": [
     {
@@ -32,20 +31,20 @@
       "index": "01",
       "label": "Base vs SFT",
       "kicker": "ESCENA 01 · DE AUTOCOMPLETAR A OBEDECER",
-      "title": "De autocompletador descarrilado a asistente en plantilla",
+      "title": "Cómo enseñar al modelo a contestar y detenerse",
       "badge": "INSTRUCTION · INPUT (~40 %) · OUTPUT",
       "start": 0,
-      "end": 19.35
+      "end": 66
     },
     {
       "id": "instruction-masking",
       "index": "02",
       "label": "Masking y NLL",
       "kicker": "ESCENA 02 · INSTRUCTION MASKING Y NLL",
-      "title": "Lee la pregunta; calcula la pérdida solo en la respuesta",
+      "title": "Qué parte de la respuesta cuenta para la pérdida",
       "badge": "LOSS = −log P · SOLO RESPUESTA",
-      "start": 19.71,
-      "end": 37.55
+      "start": 66.37,
+      "end": 107.46
     },
     {
       "id": "codealpaca-lab",
@@ -53,9 +52,9 @@
       "label": "Lab CodeAlpaca",
       "kicker": "ESCENA 03 · EXPERIMENTO SFT + LORA",
       "title": "CodeAlpaca-20k con OPT-350M + LoRA: de 0,4 a 14,7",
-      "badge": "SACREBLEU: 0,4 → 14,7 (>35×)",
-      "start": 37.95,
-      "end": 58.2
+      "badge": "SACREBLEU · 0,4 → 14,7",
+      "start": 108.04,
+      "end": 165.5
     },
     {
       "id": "reward-judge",
@@ -64,8 +63,8 @@
       "kicker": "ESCENA 04 · ENTRENAR AL JUEZ AUTOMÁTICO",
       "title": "Comparar pares frente a puntuar del 1 al 10",
       "badge": "GPT-2 · num_labels = 1 · 0,89 vs 0,03",
-      "start": 58.62,
-      "end": 76.68
+      "start": 166.07,
+      "end": 237.54
     },
     {
       "id": "bradley-terry-m2",
@@ -73,101 +72,191 @@
       "label": "Bradley-Terry → M2",
       "kicker": "ESCENA 05 · BRADLEY-TERRY Y PASO A M2",
       "title": "Curva de pérdida, trampa del 100 % y puente a PPO y DPO",
-      "badge": "REAL: 60–70 % · M2: PPO (KL) / DPO",
-      "start": 77.04,
-      "end": 96.04
+      "badge": "PARES DE ENTRENAMIENTO · M2 EN CURSO",
+      "start": 237.74,
+      "end": 367.39
     }
   ],
   "cues": [
     {
       "id": "c01",
       "sceneId": "base-vs-sft",
-      "focus": "base-derail",
+      "focus": "base",
       "tag": "MODELO BASE",
-      "display": "Un modelo base solo autocompleta: si preguntas «¿Cuál es el océano más grande?», puede seguir escribiendo un examen de geografía.",
+      "display": "¿Cuál es el océano más grande? Imagina que escribes eso y el modelo continúa con otra pregunta. ¿Y el segundo más grande? Tú esperabas una respuesta y acabas de recibir un examen de geografía.",
       "start": 0,
-      "end": 8.07
+      "end": 14.77
     },
     {
       "id": "c02",
       "sceneId": "base-vs-sft",
-      "focus": "sft-template",
-      "tag": "PLANTILLA SFT",
-      "display": "Instruction Tuning (SFT) alinea instruction, input opcional (~40 % en CodeAlpaca) y output con saltos \\n y </s> para saber callarse.",
-      "start": 8.64,
-      "end": 19.35
+      "focus": "examples",
+      "tag": "AJUSTE SUPERVISADO",
+      "display": "Si el texto parece el comienzo de un examen, añadir otra pregunta tiene sentido. ¿Cómo le enseñamos a contestar «El Pacífico»? Le mostramos muchas órdenes con la respuesta que esperamos. Es el ajuste supervisado, o SFT.",
+      "start": 15.08,
+      "end": 32.45
     },
     {
       "id": "c03",
-      "sceneId": "instruction-masking",
-      "focus": "mask-laser",
-      "tag": "INSTRUCTION MASKING",
-      "display": "Con Instruction Masking (DataCollatorForCompletionOnlyLM), lee la pregunta como contexto pero calcula la pérdida solo sobre la respuesta.",
-      "start": 19.71,
-      "end": 28.26
+      "sceneId": "base-vs-sft",
+      "focus": "format",
+      "tag": "PLANTILLA",
+      "display": "Vamos a pedirle una función de Python. En CodeAlpaca, cada ejemplo trae una instrucción y una solución. A veces hay un tercer campo, por ejemplo, un trozo de código que queremos corregir. En nuestra petición basta con la orden.",
+      "start": 33.03,
+      "end": 49.68
     },
     {
       "id": "c04",
-      "sceneId": "instruction-masking",
-      "focus": "nll-meter",
-      "tag": "NLL · −log P",
-      "display": "Sobre cada token de respuesta aplica NLL (−log P): dar 0,2 a «Pacific» castiga 1,61; subir a 0,7 baja el error a 0,36.",
-      "start": 28.68,
-      "end": 37.55
+      "sceneId": "base-vs-sft",
+      "focus": "stop",
+      "tag": "FIN DE TURNO",
+      "display": "El modelo recibe una sola cadena de texto. Fíjate en el salto de línea y en la sangría del código. Conservamos la misma plantilla al preguntar y dejamos la respuesta en blanco. La marca final de los ejemplos le enseña cuándo parar.",
+      "start": 50.05,
+      "end": 66
     },
     {
       "id": "c05",
-      "sceneId": "codealpaca-lab",
-      "focus": "sft-pipeline",
-      "tag": "OPT-350M + LORA",
-      "display": "En el lab con CodeAlpaca-20k (80/20, sin input), adaptamos facebook/opt-350m con LoRA (r=16, q_proj/v_proj) y SFTTrainer en fp16.",
-      "start": 37.95,
-      "end": 47.9
+      "sceneId": "instruction-masking",
+      "focus": "mask",
+      "tag": "MÁSCARA",
+      "display": "Volvamos al examen. Al corregirlo, lees el enunciado entero, pero solo puntúas lo que ha escrito el alumno. Aquí hacemos lo mismo. La máscara de instrucciones deja la pregunta a la vista y reserva la nota para la respuesta, incluido el final.",
+      "start": 66.37,
+      "end": 84.56
     },
     {
       "id": "c06",
-      "sceneId": "codealpaca-lab",
-      "focus": "sacrebleu-jump",
-      "tag": "0,4 → 14,7 (>35×)",
-      "display": "Con beam search (num_beams=5), SacreBLEU salta de 0,4 a 14,7 (>35×); aun así, obedecer la plantilla no evita alucinaciones ni mal tono.",
-      "start": 48.25,
-      "end": 58.2
+      "sceneId": "instruction-masking",
+      "focus": "loss",
+      "tag": "PÉRDIDA POR TOKEN",
+      "display": "Mira la respuesta en inglés. Después de «The» toca «Pacific». Si el modelo le asigna un 20 % de probabilidad, la pérdida es 1,61. Con un 70 %, baja a 0,36. Es el efecto de tomar el logaritmo natural y cambiarle el signo.",
+      "start": 84.87,
+      "end": 107.46
     },
     {
       "id": "c07",
-      "sceneId": "reward-judge",
-      "focus": "pairwise-scale",
-      "tag": "PARES VS NOTAS",
-      "display": "Puntuar del 1 al 10 varía según el humor del evaluador (82 vs 65); comparar pares (chosen vs rejected) es más rápido y consistente.",
-      "start": 58.62,
-      "end": 67.35
+      "sceneId": "codealpaca-lab",
+      "focus": "split",
+      "tag": "LAB 1 · DATOS",
+      "display": "¿Cómo averiguamos si aprende a resolver otras peticiones? Antes de entrenar con CodeAlpaca, separamos los ejemplos. Usamos el 80 % para practicar y reservamos el otro 20 % para la prueba. Primero medimos el modelo base.",
+      "start": 108.04,
+      "end": 125.53
     },
     {
       "id": "c08",
-      "sceneId": "reward-judge",
-      "focus": "antarctica-balance",
-      "tag": "JUEZ · num_labels=1",
-      "display": "GPT-2 (num_labels=1, pad_token = eos_token) puntúa 0,89 al Tratado Antártico frente a 0,03 a «Penguin overlords run the show».",
-      "start": 67.65,
-      "end": 76.68
+      "sceneId": "codealpaca-lab",
+      "focus": "lora",
+      "tag": "SFT + LoRA",
+      "display": "En el curso anterior vimos cómo adaptar un modelo sin tocar todos sus pesos. Aquí congelamos OPT-350M y acoplamos dos adaptadores LoRA por bloque de atención. El entrenador los ajusta a partir de los errores en las respuestas.",
+      "start": 126.02,
+      "end": 146.05
     },
     {
       "id": "c09",
-      "sceneId": "bradley-terry-m2",
-      "focus": "bt-curve",
-      "tag": "BRADLEY-TERRY",
-      "display": "L = −ln σ(Δ): empuja fuerte en empate (Δ=0 → 0,693) y calma el gradiente cuando la brecha llega a Δ=3 (95 % · 0,049).",
-      "start": 77.04,
-      "end": 84.91
+      "sceneId": "codealpaca-lab",
+      "focus": "metric",
+      "tag": "SACREBLEU",
+      "display": "Repetimos la prueba y comparamos el texto generado con las soluciones de referencia. La puntuación SacreBLEU pasa de 0,4 a 14,7 sobre cien. ¿Eso garantiza que la función funciona? Para saberlo, tendríamos que ejecutar pruebas.",
+      "start": 146.51,
+      "end": 165.5
     },
     {
       "id": "c10",
+      "sceneId": "reward-judge",
+      "focus": "choice",
+      "tag": "PARES VS NOTAS",
+      "display": "Otra pregunta de geografía. ¿Quién gobierna la Antártida? Una respuesta explica el Tratado Antártico. Otra asegura que mandan los pingüinos. Las dos contestan y se detienen. Si buscas información, ¿cuál te resulta más útil?",
+      "start": 166.07,
+      "end": 182.84
+    },
+    {
+      "id": "c11",
+      "sceneId": "reward-judge",
+      "focus": "pair",
+      "tag": "PREFERENCIAS",
+      "display": "Puede costarte decidir si la primera respuesta merece un siete o un ocho. Elegir entre las dos es más sencillo. Guardamos tres cosas juntas. La pregunta, la respuesta que preferimos y la que descartamos.",
+      "start": 183.26,
+      "end": 199.29
+    },
+    {
+      "id": "c12",
+      "sceneId": "reward-judge",
+      "focus": "score",
+      "tag": "REWARD MODEL",
+      "display": "Con muchas elecciones así entrenamos un juez, el modelo de recompensa. Le pasamos la pregunta junto a una respuesta cada vez. Al final del Transformer hay una sola salida. En el ejemplo, el tratado recibe 0,89 y los pingüinos, 0,03.",
+      "start": 199.95,
+      "end": 220.07
+    },
+    {
+      "id": "c13",
+      "sceneId": "reward-judge",
+      "focus": "bias",
+      "tag": "EL CRITERIO",
+      "display": "Ahora imagina que quienes eligen las respuestas premian el mejor chiste. Con esos ejemplos, el mismo tipo de juez podría preferir a los pingüinos. Su puntuación refleja el criterio aprendido. Comprobar los hechos sigue siendo otra tarea.",
+      "start": 220.5,
+      "end": 237.54
+    },
+    {
+      "id": "c14",
       "sceneId": "bradley-terry-m2",
-      "focus": "winrate-m2",
-      "tag": "60–70 % REAL · M2",
-      "display": "El 100 % del lab es sintético sobre train; en humanos reales, 60–70 % ya es buen juez. Siguiente en M2: PPO (penalización KL) y DPO.",
-      "start": 85.57,
-      "end": 96.04
+      "focus": "margin",
+      "tag": "MARGEN",
+      "display": "¿Cómo corregimos al juez? Primero restamos las notas en un orden concreto. La preferida menos la descartada. En nuestro ejemplo, 0,89 menos 0,03 nos da un margen de 0,86. Si fuera negativo, el juez habría invertido el orden.",
+      "start": 237.74,
+      "end": 260.43
+    },
+    {
+      "id": "c15",
+      "sceneId": "bradley-terry-m2",
+      "focus": "sigmoid",
+      "tag": "SIGMOIDE",
+      "display": "Probemos ahora con un empate. La curva que ves convierte el margen en una probabilidad. En cero, cada respuesta tiene la mitad de las opciones. Con un punto de ventaja, la probabilidad de elegir la preferida sube al 73 %.",
+      "start": 260.79,
+      "end": 277.38
+    },
+    {
+      "id": "c16",
+      "sceneId": "bradley-terry-m2",
+      "focus": "spring",
+      "tag": "BRADLEY-TERRY",
+      "display": "¿Recuerdas el logaritmo de antes? Ahora lo aplicamos a la probabilidad de acertar el par. Esta es la pérdida de Bradley-Terry. En el empate, el empuje para separar las notas es fuerte. Con tres puntos de ventaja apenas queda tensión.",
+      "start": 277.61,
+      "end": 294.37
+    },
+    {
+      "id": "c17",
+      "sceneId": "bradley-terry-m2",
+      "focus": "columns",
+      "tag": "LAB 2 · PARES",
+      "display": "En el segundo laboratorio preparamos dos versiones de la misma conversación. En cada una guardamos los identificadores de los tokens y una máscara que distingue el texto del relleno. Dos columnas por alternativa. Cuatro en total.",
+      "start": 294.86,
+      "end": 310.92
+    },
+    {
+      "id": "c18",
+      "sceneId": "bradley-terry-m2",
+      "focus": "trainer",
+      "tag": "REWARDTRAINER",
+      "display": "Esta vez adaptamos GPT-2 para dar una puntuación. Procesamos tres pares por tanda y acumulamos los gradientes de ocho tandas. Así, cada actualización recoge la señal de veinticuatro pares sin tener que cargarlos todos a la vez.",
+      "start": 311.35,
+      "end": 329.38
+    },
+    {
+      "id": "c19",
+      "sceneId": "bradley-terry-m2",
+      "focus": "audit",
+      "tag": "EL 100 %",
+      "display": "El juez acertó el 100 % de los pares evaluados. Antes de celebrar el resultado, mira de dónde salieron. Eran pares sintéticos del propio entrenamiento. Es como repetir el examen con las mismas preguntas. ¿Qué pasaría con ejemplos nuevos?",
+      "start": 330.05,
+      "end": 347.62
+    },
+    {
+      "id": "c20",
+      "sceneId": "bradley-terry-m2",
+      "focus": "next",
+      "tag": "M2 · EN CURSO",
+      "display": "Ya tenemos un asistente que contesta y un juez que puntúa. ¿Cómo hacemos que el asistente mejore? El segundo módulo, todavía en curso, explora dos caminos. Usar las notas del juez con PPO o aprender directamente de los pares con DPO.",
+      "start": 348.29,
+      "end": 367.39
     }
   ]
 }
