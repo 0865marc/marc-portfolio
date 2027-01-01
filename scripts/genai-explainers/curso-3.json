@@ -4,11 +4,11 @@
   "courseId": "curso-3",
   "courseNumber": "03",
   "courseLabel": "Curso 03 · Transformers y familias",
-  "sourceHref": "/genai/#curso-3",
-  "kicker": "EXP-02 · APUNTES /GENAI/ → GUION IA + VOZ ELEVENLABS + ANIMACIÓN SVG",
-  "title": "Convertir apuntes técnicos de /genai/ en píldora narrada y animada",
-  "summary": "Experimento reproducible a partir de mis apuntes del Curso 3 en /genai/: genero con IA un guion estructurado que separa notación técnica de texto fonético para TTS, sintetizo la locución en español con timestamps por carácter mediante ElevenLabs y sincronizo un escenario vectorial HTML/SVG con transcripción clicable.",
-  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como experimento de IA basado en mis apuntes reales de /genai/#curso-3; no es mi voz personal.",
+  "sourceHref": "/genai/curso-3/",
+  "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 03 · EL CORAZÓN DEL TRANSFORMER",
+  "title": "El corazón del Transformer y las tres grandes familias",
+  "summary": "Animación Canvas 2.5D narrada paso a paso desde los apuntes del Curso 3 en /genai/curso-3/: de vectores estáticos de «banco» y el problema del orden a Positional Encoding, atención Q·K·V con √d_k, dim=-1 y O(S²), Multi-Head, bloque apilable [B, S, D], doble máscara de padding en AG News, las tres familias (GPT causal, BERT bidireccional con MLM 80/10/10 + NSP, traductor Encoder-Decoder Multi30K con hasta 4 máscaras), Decoding sin tocar pesos, batch_first=True y entrenamiento a escala en GPU.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-3/; no es mi voz personal.",
   "voice": {
     "provider": "ElevenLabs",
     "modelId": "eleven_multilingual_v2",
@@ -25,134 +25,221 @@
   },
   "audioPath": "/media/ia/genai-curso-3-explainer.mp3",
   "audioBitrateKbps": 48,
-  "scriptPrompt": "A partir de los apuntes verificados de /genai/#curso-3 (learningCourses.ts + LearningNotes.astro), redacta un guion educativo de ~90 s en español dividido en 5 escenas y 10 cues. Para cada cue devuelve: sceneId, focus visual, display (notación real: Q·Kᵀ/√d_k, O(S²), −∞, batch_first=True, <pad>) y spoken (versión fonética natural para TTS en español, cuidando acentuación técnica). No añadas afirmaciones fuera del temario.",
+  "scriptPrompt": "Síntesis pedagógica de 5 guiones elaborados con gpt-6.3-astra (medium) sobre /genai/curso-3/: recorrido completo de 6 escenas y 20 cues de foco único con ejemplos vivos y encadenamiento causal sin límite de peso G3.",
   "marcReview": [
-    "Separación entre notación visible y texto fonético TTS tras revisar el audio: ajusté «cu, ka y uve», «encóder/decóder», Q·Kᵀ / √d_k, O(S²), batch_first=True y <pad> con la voz Ricky de ElevenLabs.",
-    "Contraste 1:1 con /genai/#curso-3: ejemplo «La película no es buena» (68 % en «no»), regla MLM 80/10/10 de BERT y doble máscara de <pad> en PyTorch.",
-    "Audio mono CBR 48 kbps con carga diferida (preload=\"none\") + escenario vectorial SVG en lugar de vídeo para mantener nitidez en 320 px y respetar G3."
+    "Guion maestro integrado a partir de 5 borradores pedagógicos de gpt-6.3-astra (medium) con cierre circular sobre «banco» (parque vs hipoteca) y 1 foco visual por cue.",
+    "Contraste 1:1 con /genai/curso-3/ y Cuaderno Humano: Positional Encoding (sinusoidal/aprendido, 512 vs 10.000), Q·K·V en «La película no es buena» (65/25/10 ilustrativo), 40 vs 2 → >99,999 % y ÷√d_k, dim=-1, O(S²), Multi-Head, bloque [B,S,D] × 12–96, AG News doble <pad> (10 vs 60), GPT causal + autorregresivo + lm_head, BERT bidireccional + MLM 15 % (80/10/10, -100) + NSP, Multi30K Cross-Attention + 4 máscaras, Decoding, batch_first=True y Gradient Accumulation 8×2=16 + fp16/bf16."
   ],
   "scenes": [
     {
-      "id": "paralelo",
+      "id": "posicion",
       "index": "01",
-      "label": "Paralelo + Posición",
+      "label": "Posición",
       "kicker": "ESCENA 01 · DE SECUENCIAL A PARALELO",
-      "title": "Romper el cuello de botella RNN con Positional Encoding",
-      "badge": "TENSOR [B=1, S=5, D]"
+      "title": "De «banco» estático a leer en paralelo con Positional Encoding",
+      "badge": "EMBEDDING + POSICIÓN"
     },
     {
       "id": "atencion",
       "index": "02",
-      "label": "Atención Q·K·V",
-      "kicker": "ESCENA 02 · SCALED DOT-PRODUCT ATTENTION",
-      "title": "«buena» atiende un 68 % a «no» y escala por √d_k",
-      "badge": "softmax(Q·Kᵀ / √d_k) · V"
+      "label": "Atención",
+      "kicker": "ESCENA 02 · EL MECANISMO Q·K·V POR DENTRO",
+      "title": "Biblioteca Q·K·V, escalado √d_k, mezcla dim=-1, O(S²) y Multi-Head",
+      "badge": "softmax(Q·Kᵀ/√d_k)·V"
     },
     {
-      "id": "mascaras",
+      "id": "bloque",
       "index": "03",
-      "label": "Máscaras",
-      "kicker": "ESCENA 03 · REGLAS DE VISIBILIDAD",
-      "title": "Misma fórmula: −∞ en el futuro vs visión bidireccional",
-      "badge": "CAUSAL vs MLM 80/10/10"
+      "label": "Bloque",
+      "kicker": "ESCENA 03 · APILAR PROFUNDIDAD Y CLASIFICAR",
+      "title": "Anatomía del bloque [B, S, D] × N y doble máscara <pad> en AG News",
+      "badge": "[B, S, D] · AG NEWS"
     },
     {
-      "id": "familias",
+      "id": "gpt-bert",
       "index": "04",
-      "label": "Tres familias",
-      "kicker": "ESCENA 04 · BLOQUES APILABLES",
-      "title": "GPT, BERT y Encoder-Decoder con los mismos bloques",
-      "badge": "x + f(x) · LayerNorm"
+      "label": "GPT y BERT",
+      "kicker": "ESCENA 04 · MISMA FÓRMULA, DISTINTA MÁSCARA",
+      "title": "GPT causal (generar) frente a BERT bidireccional (MLM + NSP)",
+      "badge": "CAUSAL vs BIDIRECCIONAL"
     },
     {
-      "id": "decoding",
+      "id": "traductor",
       "index": "05",
-      "label": "Decoding y PyTorch",
-      "kicker": "ESCENA 05 · INFERENCIA Y ERRORES SILENCIOSOS",
-      "title": "Muestrear sin tocar pesos y blindar batch_first + <pad>",
-      "badge": "TEMP · TOP-P · PYTORCH"
+      "label": "Traductor",
+      "kicker": "ESCENA 05 · ENCODER-DECODER EN MULTI30K",
+      "title": "Cross-Attention sobre memoria reutilizable y hasta 4 máscaras",
+      "badge": "CROSS-ATTENTION · 4 MÁSCARAS"
+    },
+    {
+      "id": "operacion",
+      "index": "06",
+      "label": "Operación",
+      "kicker": "ESCENA 06 · DECODING, PYTORCH Y ESCALA",
+      "title": "Perillas de Decoding, batch_first=True y entrenar cuando no cabe",
+      "badge": "DECODING · [B,S,D] · GPU"
     }
   ],
   "cues": [
     {
       "id": "c01",
-      "sceneId": "paralelo",
-      "focus": "rnn",
-      "tag": "CUELLO DE BOTELLA",
-      "display": "Las RNN leían palabra a palabra comprimiendo toda la frase en un solo vector; en textos largos olvidaban el principio.",
-      "spoken": "Las redes recurrentes leían palabra a palabra comprimiendo toda la frase en un solo vector; en textos largos olvidaban el principio."
+      "sceneId": "posicion",
+      "focus": "banco-contextual",
+      "tag": "CONTEXTO · BANCO",
+      "display": "En Curso 02, las RNN olvidaban el inicio y Word2Vec daba un único vector fijo a «banco». El Transformer lee la frase en paralelo y separa «banco del parque» de «banco de hipoteca».",
+      "spoken": "En el curso anterior nos quedamos ante dos muros: las redes recurrentes olvidaban el inicio y Word to Vec daba a banco un único vector fijo. ¿Te sentarías en el mismo banco al que le pides una hipoteca? El Transformer lee la frase en paralelo y separa ambos significados con el contexto."
     },
     {
       "id": "c02",
-      "sceneId": "paralelo",
-      "focus": "position",
-      "tag": "POSITIONAL ENCODING",
-      "display": "El Transformer lee todos los tokens en paralelo y suma Positional Encoding al embedding para distinguir «perro persigue gato» de «gato persigue perro».",
-      "spoken": "El Transformer lee todos los tokens en paralelo y suma codificación posicional al embedding, para distinguir perro persigue gato de gato persigue perro."
+      "sceneId": "posicion",
+      "focus": "perro-gato",
+      "tag": "ORDEN EN PARALELO",
+      "display": "«El perro persigue al gato» ≠ «El gato persigue al perro». Si todas las palabras entran juntas sin señal de orden, la atención ve exactamente la misma bolsa de palabras.",
+      "spoken": "Pero leer todo a la vez trae un problema nuevo. Escucha: el perro persigue al gato. Ahora intercambia dos palabras: el gato persigue al perro. Son exactamente las mismas palabras y la historia ha cambiado por completo. Si entran juntas, ¿cómo sabe la atención quién llegó primero?"
     },
     {
       "id": "c03",
-      "sceneId": "atencion",
-      "focus": "qkv",
-      "tag": "QUERY · KEY · VALUE",
-      "display": "Con la atención Q·K·V, Query busca, Key etiqueta y Value aporta contenido: en «La película no es buena», «buena» concentra un 68 % en «no» e invierte su sentido.",
-      "spoken": "Con la atención cu, ka y uve, Query busca, Key etiqueta y Value aporta contenido: en la película no es buena, buena concentra un sesenta y ocho por ciento en no e invierte su sentido."
+      "sceneId": "posicion",
+      "focus": "relojes-posicion",
+      "tag": "POSITIONAL ENCODING",
+      "display": "Entrada = Embedding + Positional Encoding (ondas sinusoidales fijas o tabla aprendida nn.Embedding). Calcular la posición 10.000 no garantiza generalizar tras entrenar con 512 tokens.",
+      "spoken": "Imagina varios relojes girando a distintas velocidades: juntos dejan una huella única en cada asiento. Sumamos esa huella a cada palabra; se llama codificación posicional, y puede ser una fórmula sinusoidal o una tabla aprendida. Eso sí, calcular la posición diez mil no significa saber manejarla si solo entrenaste con quinientos doce tokens."
     },
     {
       "id": "c04",
       "sceneId": "atencion",
-      "focus": "scale",
-      "tag": "ESCALA √d_k · O(S²)",
-      "display": "Dividir Q·Kᵀ entre √d_k antes del softmax evita saturar gradientes; la contrapartida es un coste cuadrático O(S²).",
-      "spoken": "Dividir cu por ka traspuesta entre la raíz de d sub ka antes del softmax evita saturar gradientes; la contrapartida es un coste cuadrático O de S al cuadrado."
+      "focus": "biblioteca-qkv",
+      "tag": "QUERY · KEY · VALUE",
+      "display": "«La película no es buena». Como en una biblioteca: Query (Q) pregunta qué busca «buena», Key (K) etiqueta qué ofrece cada palabra y Value (V) aporta el contenido real.",
+      "spoken": "Mira esta frase: la película no es buena. Si solo lees buena, parece una crítica positiva; ese pequeño no lo cambia todo. Imagina una biblioteca: buena lleva una pregunta llamada Query, revisa la etiqueta Key de cada libro y recoge el contenido Value de los que mejor encajan."
     },
     {
       "id": "c05",
-      "sceneId": "mascaras",
-      "focus": "causal",
-      "tag": "MÁSCARA CAUSAL",
-      "display": "Una sola máscara define la personalidad del modelo: con −∞ en el futuro, el decoder solo ve el pasado y genera texto.",
-      "spoken": "Una sola máscara define la personalidad del modelo: con menos infinito en el futuro, el decóder solo ve el pasado y genera texto."
+      "sceneId": "atencion",
+      "focus": "escalado-raiz",
+      "tag": "ESCALA ÷ √d_k",
+      "display": "Sin escalar, puntuaciones como 40 frente a 2 saturan softmax por encima del 99,999 % y casi anulan los gradientes. Dividir Q·Kᵀ entre √d_k mantiene el aprendizaje vivo.",
+      "spoken": "Primero comparamos cada consulta con las claves. Pero imagina dos puntuaciones muy separadas: cuarenta frente a dos. Al pasar por softmax, la ganadora supera el noventa y nueve coma nueve nueve nueve por ciento y casi desaparece el gradiente para aprender. Por eso dividimos entre la raíz cuadrada del tamaño de las claves."
     },
     {
       "id": "c06",
-      "sceneId": "mascaras",
-      "focus": "bidirectional",
-      "tag": "BIDIRECCIONAL · MLM",
-      "display": "Sin esa barrera, el encoder lee en ambos sentidos: así entrena BERT con MLM (15 % enmascarado: 80 % [MASK], 10 % azar, 10 % igual).",
-      "spoken": "Sin esa barrera, el encóder lee en ambos sentidos: así entrena BERT con MLM, ocultando un quince por ciento de tokens: ochenta por ciento máscara, diez al azar y diez igual."
+      "sceneId": "atencion",
+      "focus": "mezcla-suave",
+      "tag": "DIM=-1 · PESOS @ V",
+      "display": "Attention(Q, K, V) = softmax(Q·Kᵀ / √d_k, dim=-1) · V. Normalizamos cada fila (nunca dim=0). Ejemplo ilustrativo: 65 % «no», 25 % «buena» y 10 % repartido.",
+      "spoken": "Luego convertimos cada fila en porcentajes que suman uno, siempre en la dimensión menos uno para no mezclar preguntas distintas. Por ejemplo, buena podría tomar un sesenta y cinco por ciento de no, un veinticinco de sí misma y un diez repartido. Mezclando esos valores, su significado se invierte."
     },
     {
       "id": "c07",
-      "sceneId": "familias",
-      "focus": "blocks",
-      "tag": "BLOQUE [B, S, D]",
-      "display": "Multi-Head Attention, Feed-Forward, conexiones residuales x + f(x) y LayerNorm mantienen la forma [B, S, D] para apilar capas.",
-      "spoken": "Atención multicabeza, Feed Forward, conexiones residuales x más f de x y LayerNorm mantienen la forma B, S, D para apilar capas."
+      "sceneId": "atencion",
+      "focus": "coste-cuadratico",
+      "tag": "COSTE O(S²)",
+      "display": "En Self-Attention cada token consulta a todos los demás (matriz S × S por cabeza). Duplicar la longitud S pasa a 2S × 2S: coste cuadrático O(S²), cuatro veces más.",
+      "spoken": "Hasta ahora seguimos solo a buena, pero cada palabra hace lo mismo con todas las demás dentro de la frase. Eso es autoatención, y tiene un precio: si duplicas la longitud del texto, duplicas filas y columnas. La matriz crece cuatro veces más; ese es el coste cuadrático."
     },
     {
       "id": "c08",
-      "sceneId": "familias",
-      "focus": "families",
-      "tag": "TRES FAMILIAS",
-      "display": "Así nacen tres familias: Decoder-only (GPT) para generar, Encoder-only (BERT) para clasificar y Encoder-Decoder (T5/BART) con Cross-Attention.",
-      "spoken": "Así nacen tres familias: solo decóder como GPT para generar, solo encóder como BERT para clasificar, y encóder decóder como T cinco o BART con atención cruzada."
+      "sceneId": "atencion",
+      "focus": "multi-head",
+      "tag": "MULTI-HEAD ATTENTION",
+      "display": "Multi-Head Attention ejecuta varias atenciones en paralelo en subespacios (d_model / num_heads) y concatena sus salidas. Cada cabeza ve todas las posiciones permitidas.",
+      "spoken": "¿Y si miramos la frase con varios pares de gafas a la vez? Con atención multicabeza lanzamos varias atenciones en paralelo sobre subespacios más pequeños. Cada cabeza observa todas las posiciones permitidas, descubre relaciones distintas por sí sola y al final concatenamos sus resultados."
     },
     {
       "id": "c09",
-      "sceneId": "decoding",
-      "focus": "decoding",
-      "tag": "DECODING",
-      "display": "Sin tocar los pesos, el decoding equilibra precisión y variedad mediante Greedy, Beam Search, Temperatura, Top-k y Top-p.",
-      "spoken": "Sin tocar los pesos, el decoding equilibra precisión y variedad mediante Greedy, Beam Search, temperatura, Top k y Top p."
+      "sceneId": "bloque",
+      "focus": "bloque-torre",
+      "tag": "BLOQUE [B, S, D] × N",
+      "display": "[B, S, D] → Multi-Head + Dropout → Suma residual (x + f(x)) + LayerNorm → FFN por token → Suma + LayerNorm → [B, S, D]. Misma forma para apilar 12 a 96 bloques.",
+      "spoken": "Para construir redes profundas, rodeamos la atención con una red Feed Forward para cada palabra, LayerNorm para estabilizar números, Dropout al entrenar y conexiones residuales como autopistas de seguridad para la señal y los gradientes. Como entra y sale exactamente la misma forma, podemos apilar doce o incluso noventa y seis bloques."
     },
     {
       "id": "c10",
-      "sceneId": "decoding",
-      "focus": "pytorch",
-      "tag": "CHECK PYTORCH",
-      "display": "En PyTorch, dos reglas evitan fallos silenciosos: fijar batch_first=True y enmascarar <pad> tanto en la atención como en el pooling final.",
-      "spoken": "En PyTorch, dos reglas evitan fallos silenciosos: fijar batch first igual a True y enmascarar el token pad tanto en la atención como en el pooling final."
+      "sceneId": "bloque",
+      "focus": "agnews-pad",
+      "tag": "AG NEWS · DOBLE <pad>",
+      "display": "Clasificar noticias (AG News: 4 clases). Con 10 palabras reales y 50 <pad>, ignoramos el relleno dos veces: −∞ en la atención y Mean Pooling dividiendo solo entre 10 (no 60).",
+      "spoken": "Pongamos un codificador a clasificar noticias en cuatro categorías. Imagina una noticia de diez palabras acompañada de cincuenta huecos de relleno. Hay que ignorar ese relleno dos veces: primero con menos infinito dentro de la atención, y después al promediar los vectores dividiendo entre diez, nunca entre sesenta, para no diluir la señal."
+    },
+    {
+      "id": "c11",
+      "sceneId": "gpt-bert",
+      "focus": "gpt-causal",
+      "tag": "GPT · MÁSCARA CAUSAL",
+      "display": "Misma fórmula, distinta máscara. GPT (Decoder-only) tapa el futuro con −∞ en escalera triangular y desplaza el objetivo +1: [Hoy, voy, al, parque] → [voy, al, parque, <|endoftext|>].",
+      "spoken": "¿Y si la fórmula no cambia, por qué GPT y BERT son tan distintos? Todo depende de qué dejamos ver. Para entrenar a GPT con la frase: hoy voy al parque, desplazamos el objetivo una posición y tapamos el futuro con una escalera triangular de menos infinito. Así entrenamos todas las predicciones en paralelo."
+    },
+    {
+      "id": "c12",
+      "sceneId": "gpt-bert",
+      "focus": "gpt-generar",
+      "tag": "AUTORREGRESIVO · LM_HEAD",
+      "display": "Al generar, el futuro aún no existe: «Hoy voy» → «al» → «parque» → <|endoftext|>. Control crítico: conectar lm_head a la salida del Transformer y añadir <|endoftext|> antes de recortar ventanas.",
+      "spoken": "Pero al generar texto nuevo, el futuro todavía no existe: le pasas hoy voy, propone al, lo añades y devuelve parque, paso a paso hasta la marca de fin. Dos controles vitales en código: añade esa marca al final de cada reseña antes de cortar ventanas, y conecta la cabeza final a la salida del Transformer, nunca a los embeddings directos."
+    },
+    {
+      "id": "c13",
+      "sceneId": "gpt-bert",
+      "focus": "bert-hueco",
+      "tag": "BERT · BIDIRECCIONAL",
+      "display": "BERT (Encoder-only) abre ambos lados: en «Fui a la [MASK] a comprar pan», la pista a la derecha convierte una duda («playa / escuela / oficina») en «panadería».",
+      "spoken": "Cambiemos de familia. Completa esta frase: fui a la… ¿playa, escuela, oficina? Con la izquierda no basta. Ahora abre la persiana derecha: a comprar pan. Al instante sabes que es panadería. Al leer en ambas direcciones, BERT entiende el contexto completo de cada palabra."
+    },
+    {
+      "id": "c14",
+      "sceneId": "gpt-bert",
+      "focus": "bert-mlm",
+      "tag": "MLM · 15 % → 80/10/10",
+      "display": "MLM elige el 15 % de los tokens (el 85 % restante lleva −100 en CrossEntropyLoss). Dentro de ese 15 %: 80 % [MASK], 10 % aleatorio («bicicleta») y 10 % intacto, prediciendo siempre el original.",
+      "spoken": "En la vida real nunca aparece el símbolo de hueco. Por eso BERT selecciona un quince por ciento de los tokens y deja el resto fuera del error con menos cien. De ese quince por ciento, tapa el ochenta, sustituye un diez por una palabra aleatoria como bicicleta y deja intacto el otro diez, pidiendo siempre recuperar el original."
+    },
+    {
+      "id": "c15",
+      "sceneId": "gpt-bert",
+      "focus": "bert-nsp",
+      "tag": "NSP · UN TRONCO, DOS CABEZAS",
+      "display": "BERT original añade NSP: [CLS] Frase A [SEP] Frase B [SEP] con Segment IDs 0/1 (50 % consecutivas, 50 % aleatoria). Un único encoder alimenta las cabezas MLM y NSP.",
+      "spoken": "El BERT original entrenaba además una segunda pregunta: ¿iban seguidas estas dos frases? Separaba ambas con tokens especiales y etiquetas de segmento cero y uno, mitad parejas reales y mitad al azar. Un único codificador alimentaba tanto la cabeza de palabras como el resumen del primer token para decidir sí o no."
+    },
+    {
+      "id": "c16",
+      "sceneId": "traductor",
+      "focus": "cross-attention",
+      "tag": "ENCODER-DECODER · MULTI30K",
+      "display": "Traducción alemán → inglés (Multi30K) con vocabularios separados (spaCy de/en, ID 45 DE ≠ EN). El Encoder lee el alemán 1 vez (memoria K, V); el Decoder consulta con Cross-Attention (Q).",
+      "spoken": "Tercera familia: traducir del alemán al inglés con vocabularios separados por idioma. Aquí unimos ambos mundos. El codificador lee la frase alemana completa una sola vez y guarda su memoria contextual. Después, mientras escribe en inglés, el decodificador consulta esa memoria en cada paso mediante atención cruzada."
+    },
+    {
+      "id": "c17",
+      "sceneId": "traductor",
+      "focus": "cuatro-mascaras",
+      "tag": "HASTA 4 MÁSCARAS",
+      "display": "Hasta 4 máscaras: ① padding en encoder, ② causal y ③ padding en decoder, y ④ memory_key_padding_mask en Cross-Attention para bloquear el relleno alemán al consultar la memoria.",
+      "spoken": "En un traductor pueden intervenir hasta cuatro máscaras: una oculta el relleno alemán al leerlo, dos protegen el inglés del futuro y de su propio relleno, y una cuarta, muy fácil de olvidar, impide que la atención cruzada vuelva a mirar posiciones vacías dentro de la memoria alemana."
+    },
+    {
+      "id": "c18",
+      "sceneId": "operacion",
+      "focus": "decoding-perillas",
+      "tag": "DECODING · PESOS FIJOS",
+      "display": "Sin tocar pesos: Greedy (favorita #1), Beam Search (k caminos), Temperatura (softmax(logits / T)), Top-k (k mejores) y Top-p (grupo mínimo que suma p, ej. 90 %).",
+      "spoken": "Cuando el modelo devuelve probabilidades, podemos regular su respuesta como las perillas de una radio, sin tocar ni un peso. Greedy elige siempre la favorita; Beam Search conserva varios caminos; la temperatura concentra o aplana el reparto; Top ka fija un cupo y Top pe toma el grupo mínimo que suma, por ejemplo, el noventa por ciento."
+    },
+    {
+      "id": "c19",
+      "sceneId": "operacion",
+      "focus": "pytorch-ejes",
+      "tag": "BATCH_FIRST=TRUE",
+      "display": "B = lote, S = secuencia, D = dimensión. Hugging Face usa [B, S, D], pero nn.Transformer espera [S, B, D] por defecto: sin batch_first=True, la atención mezcla frases distintas.",
+      "spoken": "Una trampa silenciosa en PyTorch. Imagina tus datos como un cubo con lote, secuencia y dimensión. Por defecto, el Transformer espera la secuencia primero; si le pasas el lote primero sin activar batch first igual a True, las palabras de una frase empezarán a atender a frases distintas sin lanzar ningún error."
+    },
+    {
+      "id": "c20",
+      "sceneId": "operacion",
+      "focus": "escala-banco-cierre",
+      "tag": "ESCALA GPU · CIERRE",
+      "display": "Si no cabe en GPU: Gradient Accumulation (8 × batch 2 = 16 efectivo, 1 optimizer.step()), Mixed Precision (fp16/bf16) y distribuido. Ahora «banco» vive en dos contextos distintos.",
+      "spoken": "Y si un lote grande no cabe en tu tarjeta gráfica, acumula los gradientes de ocho lotes de dos antes de actualizar una sola vez, usa precisión mixta en dieciséis bits o reparte el trabajo entre varias tarjetas. Así cerramos el círculo: con un mismo bloque y sus máscaras, el banco del parque y el de la hipoteca viven al fin en coordenadas distintas."
     }
   ]
 }

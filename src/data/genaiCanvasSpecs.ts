@@ -1,7 +1,7 @@
 import type { PublishedCourseId } from './learningCourses'
 
-// Compact declarative 2.5D beat specifications rendered by renderSpec() in genaiCanvasStage.ts.
-// Emitted strictly on the matching /genai/curso-X/ subroute so client JS stays safely under the 25 KiB G3 cap.
+// Declarative 2.5D beat specifications rendered by renderSpec() in genaiCanvasStage.ts.
+// Emitted per /genai/curso-X/ subroute via <script type="application/json" data-gax-spec>.
 
 export type ColKey =
   | 'S' | 'SL' | 'B' | 'BL' | 'G' | 'GL' | 'R' | 'RL'

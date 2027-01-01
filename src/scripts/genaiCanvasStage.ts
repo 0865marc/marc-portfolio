@@ -1,7 +1,7 @@
 // Live 60fps HiDPI Canvas 2.5D kinetic engine for /genai/curso-1/ .. /genai/curso-5/
 // Driven by ElevenLabs character timestamps + compact 15 Hz base36 RMS speech envelope.
 // Course-specific copy is SSR-injected per subroute via <script type="application/json" data-gax-copy>.
-export {}
+import { renderCurso3 } from './genaiScenes/curso3'
 
 type SceneMeta = {
   id: string
@@ -889,7 +889,9 @@ function renderSpec(e: Env, groups: readonly SpecGroup[]) {
 
 const renderers: Record<string, (e: Env) => void> = {
   'curso-1': renderC1,
+  'curso-3': renderCurso3,
 }
+const bespokeCueCourses = new Set(['curso-3'])
 
 // ============================================================================
 // Stage Controller
@@ -965,7 +967,7 @@ document.querySelectorAll<HTMLElement>('[data-genai-canvas-stage]').forEach(stag
     const d = dur()
     const t = cl(time, 0, d)
     const hasSpec = spec.length === cues.length
-    const byCue = hasSpec || copy.length === cues.length
+    const byCue = hasSpec || copy.length === cues.length || bespokeCueCourses.has(cid)
     let idx = 0
     for (let i = 0; i < scenes.length; i += 1) if (t + 0.05 >= scenes[i].start) idx = i
     let cIdx = 0

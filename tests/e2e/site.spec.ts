@@ -203,7 +203,7 @@ test('genai course subroutes expose Canvas 2.5D narrated stages (C1–C5), no-JS
   const courseStageChecks = ([
     { id: 'curso-1', jumpLabel: '04 · Lotes [B, S]', expectedScene: 'lotes-tensor', expectedTag: 'TRÍO PYTORCH', glossaryTerm: 'DataLoader' },
     { id: 'curso-2', jumpLabel: '06 · Métricas', expectedScene: 'tribunal-metricas', expectedTag: 'PPL · BLEU · ROUGE · METEOR', glossaryTerm: 'Perplejidad' },
-    { id: 'curso-3', jumpLabel: '04 · 3 familias', expectedScene: 'familias', expectedTag: 'CAUSAL vs BIDIRECCIONAL', glossaryTerm: 'Multi-Head' },
+    { id: 'curso-3', jumpLabel: '04 · GPT y BERT', expectedScene: 'gpt-bert', expectedTag: 'GPT · MÁSCARA CAUSAL', glossaryTerm: 'Multi-Head' },
     { id: 'curso-4', jumpLabel: '03 · LoRA (A·B)', expectedScene: 'lora-ab', expectedTag: 'LORA · ΔW ≈ A·B', glossaryTerm: 'QLoRA' },
     { id: 'curso-5', jumpLabel: '04 · Reward Model', expectedScene: 'reward-judge', expectedTag: 'PARES VS NOTAS', glossaryTerm: 'Bradley-Terry' },
   ] as const).filter(c => publishedIds.has(c.id))

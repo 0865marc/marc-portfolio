@@ -196,9 +196,9 @@ async function synthesizeExplainer(specPath, apiKey) {
     const targetPublicPath = join(ROOT, 'public', spec.audioPath.replace(/^\/+/, ''))
     await mkdir(dirname(targetPublicPath), { recursive: true })
 
-    const bitrateKbps = spec.audioBitrateKbps || 32
+    const bitrateKbps = spec.audioBitrateKbps || 48
     const bitrate = `${bitrateKbps}k`
-    // Mono speech MP3 (CBR >=24k or ABR <=20k) keeps voice crisp, seeking exact, and all 5 courses within G3 (8 MiB).
+    // Studio-clarity mono speech MP3 (default 48 kbps CBR 24 kHz; supports <=20k ABR if explicitly configured).
     const rateArgs = bitrateKbps <= 20
       ? ['-ar', '22050', '-codec:a', 'libmp3lame', '-abr', '1', '-b:a', bitrate]
       : ['-ar', '24000', '-codec:a', 'libmp3lame', '-b:a', bitrate, '-minrate', bitrate, '-maxrate', bitrate, '-bufsize', bitrate]

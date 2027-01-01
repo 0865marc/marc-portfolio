@@ -171,7 +171,7 @@ export const learningCourses: readonly LearningCourse[] = [
     title: 'El corazón del Transformer y las tres grandes familias',
     status: 'covered',
     statusLabel: 'Cubierto',
-    available: false,
+    available: true,
     officialTitle: 'Generative AI Language Modeling with Transformers',
     url: 'https://www.coursera.org/learn/generative-ai-language-modeling-with-transformers',
     question: '¿Cómo logra un único bloque leer toda la frase en paralelo y dar origen a GPT, BERT y la traducción solo cambiando una máscara?',

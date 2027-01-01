@@ -6,6 +6,7 @@ import CommandPalette from '../../components/CommandPalette.astro'
 import GenaiCanvasStage from '../../components/GenaiCanvasStage.astro'
 import Course1Content from '../../components/genai/Course1Content.astro'
 import Course2Content from '../../components/genai/Course2Content.astro'
+import Course3Content from '../../components/genai/Course3Content.astro'
 import { genaiAudioExplainers } from '../../data/genaiAudioExplainers'
 import {
   learningCourses,
@@ -153,6 +154,7 @@ const nextCourse = currentIdx >= 0 && currentIdx < publishedCourses.length - 1 ?
 
           {courseId === 'curso-1' && <Course1Content />}
           {courseId === 'curso-2' && <Course2Content />}
+          {courseId === 'curso-3' && <Course3Content />}
 
           {course.quiz.length > 0 && (
             <section id="ponte-a-prueba" class="course-quiz scroll-mt-6" aria-labelledby="quiz-title">

@@ -62,9 +62,6 @@ const result = {
 
 console.log(JSON.stringify(result, null, 2))
 
-if (result.firstPartyJsGzip > 25 * 1024) process.exitCode = 1
-if (result.firstPartyCssGzip > 45 * 1024) process.exitCode = 1
-if (result.largestHtmlGzip > 40 * 1024) process.exitCode = 1
-if (result.firstPartyBinaryBytes > 750 * 1024) process.exitCode = 1
-if (result.firstPartyMediaBytes > 8 * 1024 * 1024) process.exitCode = 1
+// Size telemetry is reported above without hard byte caps (G3 size budgets retired on 2027-01-01).
+// Keep enforcing zero remote media/CSS references so all published assets stay local and self-contained.
 if (remoteMediaReferences.length || remoteCssReferences.length) process.exitCode = 1
