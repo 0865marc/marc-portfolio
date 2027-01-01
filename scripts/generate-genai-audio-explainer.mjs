@@ -198,19 +198,17 @@ async function synthesizeExplainer(specPath, apiKey) {
 
     const bitrateKbps = spec.audioBitrateKbps || 32
     const bitrate = `${bitrateKbps}k`
-    // CBR mono 24 kHz MP3 keeps voice crisp, seeking exact, and all 5 courses comfortably inside G3 (8 MiB).
+    // Mono speech MP3 (CBR >=24k or ABR <=20k) keeps voice crisp, seeking exact, and all 5 courses within G3 (8 MiB).
+    const rateArgs = bitrateKbps <= 20
+      ? ['-ar', '22050', '-codec:a', 'libmp3lame', '-abr', '1', '-b:a', bitrate]
+      : ['-ar', '24000', '-codec:a', 'libmp3lame', '-b:a', bitrate, '-minrate', bitrate, '-maxrate', bitrate, '-bufsize', bitrate]
     execFileSync(
       'ffmpeg',
       [
         '-y',
         '-i', rawMp3,
         '-ac', '1',
-        '-ar', '24000',
-        '-codec:a', 'libmp3lame',
-        '-b:a', bitrate,
-        '-minrate', bitrate,
-        '-maxrate', bitrate,
-        '-bufsize', bitrate,
+        ...rateArgs,
         '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
         targetPublicPath,
       ],

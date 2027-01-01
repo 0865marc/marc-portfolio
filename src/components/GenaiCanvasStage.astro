@@ -1,6 +1,7 @@
 ---
 import type { GenaiAudioExplainer } from '../data/genaiAudioExplainers'
 import { genaiCanvasCopy } from '../data/genaiCanvasCopy'
+import { genaiCanvasSpecs } from '../data/genaiCanvasSpecs'
 import type { PublishedCourseId } from '../data/learningCourses'
 
 interface Props {
@@ -8,7 +9,10 @@ interface Props {
 }
 
 const { explainer } = Astro.props
-const canvasCopyJson = JSON.stringify(genaiCanvasCopy[explainer.courseId as PublishedCourseId] ?? [])
+const courseId = explainer.courseId as PublishedCourseId
+const courseSpec = genaiCanvasSpecs[courseId]
+const canvasSpecJson = courseSpec ? JSON.stringify(courseSpec) : ''
+const canvasCopyJson = courseSpec ? '' : JSON.stringify(genaiCanvasCopy[courseId] ?? [])
 const playerId = `genai-canvas-${explainer.id}`
 const formatClock = (seconds: number) => {
   const safe = Math.max(0, Math.floor(seconds))
@@ -218,5 +222,7 @@ const firstCue = explainer.cues[0]
       </ol>
     </details>
   </div>
-  <script is:inline type="application/json" data-gax-copy set:html={canvasCopyJson}></script>
+  {canvasSpecJson
+    ? <script is:inline type="application/json" data-gax-spec set:html={canvasSpecJson}></script>
+    : <script is:inline type="application/json" data-gax-copy set:html={canvasCopyJson}></script>}
 </figure>

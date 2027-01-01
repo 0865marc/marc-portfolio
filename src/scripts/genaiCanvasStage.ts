@@ -817,6 +817,76 @@ function renderC1(e: Env) {
   }
 }
 
+const PAL: Record<string, string> = {
+  S, SL, B, BL, G, GL, R, RL, W: WH, P: PP, D: DIM, F: FAIN, C: CARD,
+  BD, BG: BG_G, BR: BG_R, BS: BG_S, BB: 'rgba(96,165,250,0.14)', Y: '#F59E0B', DK: '#14161D', N: 'none',
+}
+const pal = (k?: string) => (k ? (PAL[k] ?? k) : undefined)
+
+type SpecOp = readonly [string, ...unknown[]]
+type SpecGroup = readonly [number, number, number, number, number, readonly SpecOp[]]
+
+function renderSpec(e: Env, groups: readonly SpecGroup[]) {
+  const { c, t, op, amp, cp } = e
+  const runOp = (o: SpecOp, a: number) => {
+    const k = o[0]
+    if (k === 'H') beatHead(c, o[1] as string, o[2] as string, a)
+    else if (k === 'R') rrect(c, o[1] as number, o[2] as number, o[3] as number, o[4] as number, o[5] as number, pal(o[6] as string) ?? CARD, pal(o[7] as string), (o[8] as number) || 1.5, (o[9] as number) || 0)
+    else if (k === 'T') {
+      const al = o[8] === 'c' ? 'center' : o[8] === 'r' ? 'right' : 'left'
+      tx(c, o[1] as string, o[2] as number, o[3] as number, pal(o[4] as string) ?? WH, (o[5] as number) || 12.5, o[6] === undefined ? 1 : (o[6] as number), (o[7] as number) || 400, al)
+    } else if (k === 'P') pill(c, o[1] as number, o[2] as number, o[3] as string, pal(o[4] as string) ?? WH, pal(o[5] as string) ?? CARD, pal(o[6] as string), (o[7] as number) || 12)
+    else if (k === 'A') arrow(c, o[1] as number, o[2] as number, o[3] as number, o[4] as number, eo(pr(cp, (o[8] as number) || 0, (o[9] as number) || 0.01)), pal(o[5] as string) ?? S, (o[6] as number) || 2.5, (o[7] as number) || 0)
+    else if (k === 'Q') {
+      const sp = (o[10] as number) || 0
+      arc(c, o[1] as number, o[2] as number, o[3] as number, o[4] as number, o[5] as number, o[6] as number, eo(pr(cp, (o[11] as number) || 0, (o[12] as number) || 0.01)), pal(o[7] as string) ?? S, (o[8] as number) || 2.5, 12, (o[9] as number) || 0, sp ? t * sp : undefined)
+    } else if (k === 'L') {
+      c.save()
+      c.strokeStyle = pal(o[5] as string) ?? FAIN
+      c.lineWidth = (o[6] as number) || 1.8
+      if (o[7]) c.setLineDash([6, 5])
+      c.beginPath()
+      c.moveTo(o[1] as number, o[2] as number)
+      c.lineTo(o[3] as number, o[4] as number)
+      c.stroke()
+      c.restore()
+    } else if (k === 'D') {
+      const bl = (o[6] as number) || 0
+      const on = !bl || Math.sin(t * bl + (o[1] as number) * 0.07) > -0.25
+      dot(c, o[1] as number, o[2] as number, (o[3] as number) + (o[7] ? amp * 2.5 : 0), on ? (pal(o[4] as string) ?? S) : 'rgba(243,242,238,0.16)', on ? ((o[5] as number) || 0) : 0)
+    } else if (k === 'K') lock(c, o[1] as number, o[2] as number, pal(o[3] as string) ?? SL)
+    else if (k === 'B') {
+      const p = eo(pr(cp, (o[7] as number) || 0, (o[8] as number) || 0.01))
+      const [x, y, w, h] = [o[1] as number, o[2] as number, o[3] as number, o[4] as number]
+      rrect(c, x, y, w, h, h / 2, 'rgba(243,242,238,0.1)')
+      rrect(c, x, y, Math.max(h, w * (o[5] as number) * p), h, h / 2, pal(o[6] as string) ?? S)
+    } else if (k === 'G') {
+      const p = eo(pr(cp, (o[6] as number) || 0, (o[7] as number) || 0.01))
+      const [cx, cy, r, col] = [o[1] as number, o[2] as number, o[3] as number, pal(o[5] as string) ?? S]
+      c.save()
+      c.lineWidth = 7
+      c.lineCap = 'round'
+      c.strokeStyle = 'rgba(243,242,238,0.14)'
+      c.beginPath(); c.arc(cx, cy, r, Math.PI, Math.PI * 2); c.stroke()
+      c.strokeStyle = col; c.shadowColor = col; c.shadowBlur = 10
+      c.beginPath(); c.arc(cx, cy, r, Math.PI, Math.PI + Math.PI * (o[4] as number) * p); c.stroke()
+      c.restore()
+    } else if (k === 'M') {
+      const m = eio(pr(cp, o[5] as number, o[6] as number))
+      c.save()
+      c.translate((o[1] as number) + ((o[3] as number) - (o[1] as number)) * m, (o[2] as number) + ((o[4] as number) - (o[2] as number)) * m)
+      ;(o[7] as readonly SpecOp[]).forEach(ch => runOp(ch, a))
+      c.restore()
+    }
+  }
+  groups.forEach(([a0, a1, d0, d1, endA, ops]) => {
+    const fin = eo(pr(cp, a0, a1))
+    const fout = d0 <= 1 ? 1 - eo(pr(cp, d0, d1)) * (1 - endA) : 1
+    const ga = op * fin * fout
+    fade(c, ga, () => ops.forEach(o => runOp(o, ga)))
+  })
+}
+
 const renderers: Record<string, (e: Env) => void> = {
   'curso-1': renderC1,
 }
@@ -855,10 +925,12 @@ document.querySelectorAll<HTMLElement>('[data-genai-canvas-stage]').forEach(stag
   let scenes: SceneMeta[] = []
   let cues: CueMeta[] = []
   let copy: string[][] = []
+  let spec: SpecGroup[][] = []
   try {
     scenes = JSON.parse(stage.dataset.audioScenes ?? '[]')
     cues = JSON.parse(stage.dataset.audioCues ?? '[]')
     copy = JSON.parse(q('[data-gax-copy]')?.textContent ?? '[]')
+    spec = JSON.parse(q('[data-gax-spec]')?.textContent ?? '[]')
   } catch { return }
   if (!scenes.length || !cues.length) return
 
@@ -892,7 +964,8 @@ document.querySelectorAll<HTMLElement>('[data-genai-canvas-stage]').forEach(stag
   const draw = (time: number, play: boolean) => {
     const d = dur()
     const t = cl(time, 0, d)
-    const byCue = copy.length === cues.length
+    const hasSpec = spec.length === cues.length
+    const byCue = hasSpec || copy.length === cues.length
     let idx = 0
     for (let i = 0; i < scenes.length; i += 1) if (t + 0.05 >= scenes[i].start) idx = i
     let cIdx = 0
@@ -920,7 +993,7 @@ document.querySelectorAll<HTMLElement>('[data-genai-canvas-stage]').forEach(stag
         ? Math.min(eo(pr(rt, cu.start, cu.start + 0.18)), cIdx < cues.length - 1 ? 1 - eo(pr(rt, cEnd - 0.16, cEnd)) : 1)
         : Math.min(eo(pr(rt, sc.start, sc.start + 0.28)), idx < scenes.length - 1 ? 1 - eo(pr(rt, sc.end - 0.28, sc.end)) : 1)
 
-    fade(c, Math.max(0.05, op), () => drawCourse({
+    const envObj: Env = {
       c,
       t: rt,
       lt,
@@ -931,7 +1004,8 @@ document.querySelectorAll<HTMLElement>('[data-genai-canvas-stage]').forEach(stag
       ci: cIdx,
       cp,
       k: (byCue ? copy[cIdx] : copy[idx]) ?? [],
-    }))
+    }
+    fade(c, envObj.op, () => (hasSpec ? renderSpec(envObj, spec[cIdx]) : drawCourse(envObj)))
     if (byCue) hudClean(c, scenes, idx, code, t, d, amp, play && !reduced)
     else hud(c, scenes, idx, code, t, d, amp, play && !reduced)
   }

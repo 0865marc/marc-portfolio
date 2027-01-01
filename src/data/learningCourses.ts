@@ -111,7 +111,7 @@ export const learningCourses: readonly LearningCourse[] = [
     title: 'De letras a significado, memoria secuencial y evaluación',
     status: 'covered',
     statusLabel: 'Cubierto',
-    available: false,
+    available: true,
     officialTitle: 'Gen AI Foundational Models for NLP & Language Understanding',
     url: 'https://www.coursera.org/learn/gen-ai-foundational-models-for-nlp-and-language-understanding',
     question: '¿Cómo aprende una red significado, orden y memoria — y cómo juzgas un texto libre cuando no hay una única respuesta?',

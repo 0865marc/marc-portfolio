@@ -8,6 +8,7 @@ const required = [
   'proyectos/butipunt/index.html',
   'genai/index.html',
   'genai/curso-1/index.html',
+  'genai/curso-2/index.html',
   'aprendizaje/index.html',
   'colophon/index.html',
   'llms.txt',
@@ -43,7 +44,7 @@ if (landing.includes('fonts.googleapis.com') || landing.includes('fonts.gstatic.
 if (landing.includes('/admin/')) throw new Error('removed CMS linked from landing')
 
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
-for (const path of ['/', '/genai/', '/genai/curso-1/', '/colophon/', '/proyectos/ainkii/', '/proyectos/butipunt/']) {
+for (const path of ['/', '/genai/', '/genai/curso-1/', '/genai/curso-2/', '/colophon/', '/proyectos/ainkii/', '/proyectos/butipunt/']) {
   if (!sitemap.includes(`<loc>https://mteixido.dev${path}</loc>`)) throw new Error(`sitemap is missing ${path}`)
 }
 for (const route of retiredRoutes) {

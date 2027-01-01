@@ -1,0 +1,307 @@
+---
+// Curso 02 · Dos Ejes en 6 Estaciones: 4 peldaños evolutivos + 2 salas de máquinas (Motor PyTorch y Tribunal de Métricas)
+---
+
+<div class="gc-flow">
+  <!-- TIRA EVOLUTIVA DE 6 ESTACIONES -->
+  <nav class="gc-station-strip" aria-label="Mapa de las seis estaciones del Curso 02">
+    <a href="#estacion-embeddings"><span>01 · M1</span><strong>One-Hot → Embeddings</strong><small>Rompe: ceguera semántica</small></a>
+    <a href="#estacion-motor" class="is-engine"><span>02 · Motor</span><strong>Ciclo PyTorch</strong><small>Transversal: cómo aprende</small></a>
+    <a href="#estacion-ngramas"><span>03 · M1</span><strong>N-gramas + 4 bugs</strong><small>Rompe: falta de orden</small></a>
+    <a href="#estacion-word2vec"><span>04 · M2</span><strong>Word2Vec y GloVe</strong><small>Rompe: sin etiquetas</small></a>
+    <a href="#estacion-secuencias" class="is-engine"><span>05 · M2</span><strong>RNN, LSTM y Seq2Seq</strong><small>Llega al cuello fijo → C03</small></a>
+    <a href="#estacion-metricas"><span>06 · Criterio</span><strong>Tribunal de métricas</strong><small>Transversal: texto libre</small></a>
+  </nav>
+
+  <!-- ESTACIÓN 01 · EMBEDDINGS Y AG NEWS -->
+  <section id="estacion-embeddings" class="gc-block scroll-mt-6" aria-labelledby="c2-s1-title">
+    <p class="gc-kicker">ESTACIÓN 01 · MÓDULO 1 · REPRESENTAR SIGNIFICADO</p>
+    <h2 id="c2-s1-title" class="gc-h2">De One-Hot ciego a coordenadas GPS — y tu primer clasificador con AG News</h2>
+    <p class="gc-prose">
+      En <a class="gc-link" href="/genai/curso-1/">Curso 01</a> dejamos cada palabra con un ID entero. La solución clásica para quitar ese orden falso era <strong>One-Hot Encoding</strong> (<code>gato → [1, 0, 0]</code>, <code>perro → [0, 1, 0]</code>, <code>casa → [0, 0, 1]</code>), pero tiene dos defectos mortales: con 50.000 palabras cada vector lleva 49.999 ceros, y matemáticamente <em>gato</em> está igual de lejos de <em>perro</em> que de <em>casa</em>. Y contar palabras sueltas (<strong>Bag of Words</strong>) borra el orden: <em>«el perro persigue al gato»</em> y <em>«el gato persigue al perro»</em> quedan idénticos.
+    </p>
+
+    <div class="gc-two-col">
+      <figure class="gc-diagram-card">
+        <svg viewBox="0 0 380 180" class="gc-svg" role="img" aria-label="Comparación geométrica: en One-Hot gato, perro y casa son equidistantes; en un embedding denso gato y perro se agrupan lejos de casa">
+          <rect x="6" y="8" width="174" height="164" rx="12" fill="#E9E7E0" stroke="#C8C5BA" />
+          <text x="20" y="29" fill="#4F4E48" font-size="10" font-weight="700" font-family="ui-monospace, monospace">ONE-HOT (CIEGO)</text>
+          <polygon points="93,52 44,132 142,132" fill="none" stroke="#9A3412" stroke-dasharray="4 3" stroke-width="1.5" />
+          <circle cx="93" cy="52" r="5" fill="#141414" /><text x="103" y="56" fill="#141414" font-size="11.5" font-family="Kanit, sans-serif">gato</text>
+          <circle cx="44" cy="132" r="5" fill="#141414" /><text x="24" y="150" fill="#141414" font-size="11.5" font-family="Kanit, sans-serif">perro</text>
+          <circle cx="142" cy="132" r="5" fill="#141414" /><text x="130" y="150" fill="#141414" font-size="11.5" font-family="Kanit, sans-serif">casa</text>
+          <text x="93" y="164" text-anchor="middle" fill="#4F4E48" font-size="9.5" font-family="ui-monospace, monospace">dist = dist = dist</text>
+
+          <rect x="196" y="8" width="178" height="164" rx="12" fill="#141414" stroke="#2F2F2B" />
+          <text x="210" y="29" fill="#FF8559" font-size="10" font-weight="700" font-family="ui-monospace, monospace">EMBEDDING (GPS)</text>
+          <circle cx="256" cy="76" r="36" fill="rgb(255 90 31 / 0.14)" stroke="#FF5A1F" stroke-dasharray="4 3" />
+          <circle cx="244" cy="68" r="5" fill="#FF5A1F" /><text x="253" y="72" fill="#FFFFFF" font-size="11.5" font-family="Kanit, sans-serif">gato</text>
+          <circle cx="264" cy="88" r="5" fill="#FF8559" /><text x="273" y="92" fill="#F3F2EE" font-size="11.5" font-family="Kanit, sans-serif">perro</text>
+          <circle cx="336" cy="132" r="5" fill="#60A5FA" /><text x="318" y="150" fill="#93C5FD" font-size="11.5" font-family="Kanit, sans-serif">casa</text>
+          <text x="285" y="164" text-anchor="middle" fill="#C2C0B7" font-size="9.5" font-family="ui-monospace, monospace">coordenadas entrenables</text>
+        </svg>
+      </figure>
+
+      <div class="gc-card">
+        <p class="gc-mono-tag">TABLA DE BÚSQUEDA EN PYTORCH</p>
+        <h3><code>nn.Embedding</code> vs <code>nn.EmbeddingBag</code></h3>
+        <p>
+          Un <strong>embedding</strong> es una lista corta y densa de decimales (20, 64 o 768 dimensiones). Tú eliges el tamaño (hiperparámetro); la red aprende los valores (parámetros) sin asignar etiquetas humanas limpias por columna.
+        </p>
+        <ul class="gc-list mt-3">
+          <li><strong><code>nn.Embedding(vocab, dim)</code>:</strong> devuelve <em>un vector por token</em> y conserva el orden.</li>
+          <li><strong><code>nn.EmbeddingBag</code>:</strong> promedia o suma todas las palabras de una noticia en <em>un solo vector</em> sin padding usando <code>offsets</code> (pierde orden).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gc-specimen-pair">
+      <div class="gc-card">
+        <p class="gc-mono-tag">¿QUÉ SON LOS OFFSETS?</p>
+        <pre class="gc-code is-compact" tabindex="0" aria-label="Cómo concatena noticias EmbeddingBag con offsets"><code>Noticia 0: [4, 9] | Noticia 1: [7, 1, 5] | Noticia 2: [8]
+Lista pegada: [4, 9,  7, 1, 5,  8]
+offsets:      [0,     2,        5]  # dónde arranca cada noticia</code></pre>
+      </div>
+      <div class="gc-card">
+        <p class="gc-mono-tag">PRIMER PROYECTO REAL · AG NEWS</p>
+        <h3>Clasificar 4 temas (Mundo, Deportes, Negocios, Ciencia/Tech)</h3>
+        <p>
+          Las etiquetas vienen de <code>1</code> a <code>4</code> y se pasan a <code>0–3</code>. El flujo es mínimo: <code>IDs + offsets → EmbeddingBag → Capa Lineal (64 × 4 logits) → argmax</code>. Los <strong>logits</strong> son puntuaciones crudas (todavía no probabilidades); para elegir ganadora basta <code>argmax</code> sin pasar por <code>softmax</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTACIÓN 02 · MOTOR PYTORCH (BANDA GRAFITO TRANSVERSAL) -->
+  <section id="estacion-motor" class="gc-dark-band scroll-mt-6" aria-labelledby="c2-s2-title">
+    <p class="gc-kicker is-dark">ESTACIÓN 02 · SALA DE MÁQUINAS · TRANSVERSAL</p>
+    <h2 id="c2-s2-title" class="gc-h2 is-dark">El motor de PyTorch: cómo se mueven los pesos y cómo se calibra</h2>
+    <p class="gc-prose is-dark">
+      Usamos el clasificador mínimo de AG News precisamente para ver el motor de entrenamiento sin ruido arquitectónico. Todo el Deep Learning repite este ciclo de cuatro pasos —<code>Forward → Loss → Backward → Step</code>— y exige separar estrictamente el modo entrenamiento del modo examen:
+    </p>
+
+    <pre class="gc-code" tabindex="0" aria-label="Bucle canónico de entrenamiento y evaluación en PyTorch"><code># --- ENTRENAMIENTO ---
+model.train()
+for x, y in train_loader:
+    optimizer.zero_grad()          # 1. Borra gradientes previos (si no, se acumulan)
+    logits = model(x)              # 2. Forward: logits CRUDOS (CrossEntropyLoss ya aplica softmax)
+    loss = criterion(logits, y)    # 3. Error: castiga duro equivocarse con alta confianza
+    loss.backward()                # 4. Backward: quién tuvo la culpa
+    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+    optimizer.step()               # 5. Mueve los pesos un pasito
+scheduler.step()                   # ¡No olvidar actualizar el scheduler!
+
+# --- EVALUACIÓN (las DOS órdenes juntas) ---
+model.eval()                       # Apaga Dropout y fija BatchNorm
+with torch.no_grad():              # No guarda grafo de gradientes (ahorra RAM y tiempo)
+    preds = model(x_val).argmax(dim=-1)</code></pre>
+
+    <div class="gc-two-col mt-5">
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">POR QUÉ CROSS-ENTROPY Y NO SOLO ACCURACY</span>
+        <h3>Castiga la soberbia</h3>
+        <p>Dos modelos con 80 % de aciertos pueden tener pérdidas muy distintas: acertar con <strong>95 %</strong> de confianza da pérdida diminuta; fallar estando <strong>99 %</strong> seguro de la opción falsa recibe un castigo enorme.</p>
+      </div>
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">TRAIN · VALIDATION · TEST</span>
+        <h3>Cómo no hacer trampas al medir</h3>
+        <p><strong>Train</strong> entrena pesos y construye el vocabulario; <strong>Validation</strong> compara configuraciones y elige el <em>mejor checkpoint</em> (la última época suele estar ya sobreajustada); <strong>Test</strong> se abre solo al final.</p>
+      </div>
+    </div>
+
+    <div class="gc-table-wrap mt-6" tabindex="0" role="region" aria-label="Seis hiperparámetros clave del entrenamiento">
+      <table class="gc-table is-dark">
+        <thead>
+          <tr>
+            <th>Hiperparámetro</th>
+            <th>En lenguaje humano</th>
+            <th>Si te pasas / te quedas corto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Batch size</strong></td><td>Cuántos ejemplos miras antes de corregir pesos.</td><td>Muy chico = ruido; muy grande = come mucha GPU.</td></tr>
+          <tr><td><strong>Epoch</strong></td><td>Una vuelta completa al conjunto de entrenamiento.</td><td>Pocas = <em>underfitting</em>; demasiadas = <em>overfitting</em>.</td></tr>
+          <tr><td><strong>Learning rate</strong></td><td>Tamaño del paso al actualizar pesos.</td><td>Muy alto = rebota y diverge; muy bajo = eterno.</td></tr>
+          <tr><td><strong>Optimizador</strong></td><td>Estrategia para usar los gradientes (SGD, AdamW).</td><td>SGD es básico; AdamW adapta el paso por parámetro.</td></tr>
+          <tr><td><strong>Gradient clipping</strong></td><td>Poner un techo a la norma del gradiente.</td><td>Frena que un lote raro dispare los pesos y rompa todo.</td></tr>
+          <tr><td><strong>Scheduler</strong></td><td>Plan para ir reduciendo el learning rate.</td><td>Pasos grandes al inicio; ajuste fino al final.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ESTACIÓN 03 · N-GRAMAS Y 4 BUGS REALES -->
+  <section id="estacion-ngramas" class="gc-block scroll-mt-6" aria-labelledby="c2-s3-title">
+    <p class="gc-kicker">ESTACIÓN 03 · MÓDULO 1 · DEL TEMA A LA SIGUIENTE PALABRA</p>
+    <h2 id="c2-s3-title" class="gc-h2">N-gramas neuronales: cuando el orden importa — y 4 bugs cazados en el lab</h2>
+    <p class="gc-prose">
+      Un <strong>modelo de lenguaje</strong> sigue haciendo clasificación, pero en lugar de elegir entre 4 temas de noticias ahora elige entre las <strong>50.000 palabras del vocabulario</strong>, y sin etiquetado manual: la etiqueta correcta es la siguiente palabra del propio texto. En un trigrama (ventana de 2 palabras de contexto sobre <em>«hoy quiero aprender algo nuevo»</em>): <code>[hoy, quiero] → aprender</code>, <code>[quiero, aprender] → algo</code>.
+    </p>
+    <p class="gc-prose">
+      Como aquí el orden sí importa, en vez de promediar con <code>EmbeddingBag</code> <strong>concatenamos</strong> los embeddings uno tras otro (<code>2 × 20 → vector de 40 → Lineal + ReLU → 1 logit por palabra del vocabulario</code>). Sin una no linealidad como <strong>ReLU</strong> (deja pasar positivos y pone negativos a 0), apilar diez capas lineales equivaldría matemáticamente a una sola capa tonta. Al generar varias palabras encadenadas eligiendo siempre <code>argmax</code> (<strong>greedy decoding</strong>), el texto es determinista pero tiende a repetirse — y sobre todo choca contra una <strong>ventana fija miope</strong> que jamás recuerda el inicio del párrafo.
+    </p>
+
+    <aside class="gc-errata" aria-label="Cuatro bugs reales detectados en los ejemplos de N-gramas del curso">
+      <p class="gc-mono-tag is-signal">ERRATA DATASHEET · 4 BUGS REALES CAZADOS EN LOS LABS DE N-GRAMAS</p>
+      <ol>
+        <li><strong>Generación rota:</strong> la función de ejemplo seguía leyendo la lista original <code>tokens</code> en vez de inyectar en la ventana la palabra recién generada.</li>
+        <li><strong>Nombres confusos:</strong> el código llama <code>2gram</code> a usar 2 palabras de contexto (técnicamente es un <strong>trigrama</strong>: 2 de contexto + 1 objetivo).</li>
+        <li><strong>Scheduler olvidado:</strong> se instanciaba un scheduler pero nunca se llamaba a <code>scheduler.step()</code> dentro del bucle.</li>
+        <li><strong>Relleno circular:</strong> completar un lote pegando palabras del principio del documento inventa continuaciones que no existen.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ESTACIÓN 04 · WORD2VEC Y GLOVE -->
+  <section id="estacion-word2vec" class="gc-subtle-band scroll-mt-6" aria-labelledby="c2-s4-title">
+    <p class="gc-kicker">ESTACIÓN 04 · MÓDULO 2 · EMBEDDINGS SIN ETIQUETAS</p>
+    <h2 id="c2-s4-title" class="gc-h2">Word2Vec y GloVe: aprender un mapa general — y chocar contra el vector estático</h2>
+    <p class="gc-prose">
+      ¿Hace falta aprender embeddings desde cero cada vez que entrenas una tarea pequeña? <strong>Word2Vec</strong> y <strong>GloVe</strong> demuestran que no: explotan millones de textos sin etiquetas mirando contexto hacia atrás <em>y</em> hacia delante. Al terminar se descarta la capa de predicción y se conserva la tabla de embeddings, midiendo cercanía con <strong>similitud coseno</strong> (<code>1</code> = misma dirección, <code>0</code> = perpendiculares).
+    </p>
+
+    <div class="gc-three-col">
+      <div class="gc-card">
+        <p class="gc-mono-tag">WORD2VEC · CBOW</p>
+        <h3>Vecinos → centro</h3>
+        <p class="gc-code-pill">[el, duerme, tranquilo] → gato</p>
+        <p>Predice la palabra central a partir de la ventana local que la rodea.</p>
+      </div>
+      <div class="gc-card">
+        <p class="gc-mono-tag">WORD2VEC · SKIP-GRAM</p>
+        <h3>Centro → vecinos</h3>
+        <p class="gc-code-pill">gato → el, duerme, tranquilo</p>
+        <p>El juego inverso: dada la palabra del centro, adivina sus acompañantes.</p>
+      </div>
+      <div class="gc-card">
+        <p class="gc-mono-tag is-green">GLOVE · GLOBAL VECTORS</p>
+        <h3>Censo global del corpus</h3>
+        <p class="gc-code-pill">Co-ocurrencia global → vectores</p>
+        <p>Construye una tabla de frecuencias conjuntas en todo el corpus. En AG News puedes cargarlo y elegir <strong>congelar</strong> o <strong>descongelar</strong>.</p>
+      </div>
+    </div>
+
+    <div class="gc-two-col mt-5">
+      <aside class="gc-callout is-warn">
+        <p class="gc-callout-title">Dos límites estructurales (que motivan el Curso 03)</p>
+        <p>
+          1) <strong>Parecido contextual ≠ sinónimo:</strong> <em>«grande»</em> y <em>«pequeño»</em> (o <em>«caliente»</em> y <em>«frío»</em>) salen en <em>«el café está ___»</em> y acaban vecinos aunque sean opuestos. 2) <strong>Un único vector fijo:</strong> <em>«banco»</em> tiene las mismas coordenadas en un parque que en una hipoteca.
+        </p>
+      </aside>
+      <aside class="gc-callout is-warn">
+        <p class="gc-callout-title">Trampa real al reutilizar GloVe: desfase de IDs</p>
+        <p>
+          Si cargas embeddings de GloVe y luego insertas <code>&lt;unk&gt;</code> o <code>&lt;pad&gt;</code> al inicio de tu vocabulario sin realinear la matriz, cada fila queda desplazada una posición y el modelo recibe el vector de otra palabra sin lanzar ningún error.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ESTACIÓN 05 · RNN, GRU, LSTM Y SEQ2SEQ (BANDA GRAFITO) -->
+  <section id="estacion-secuencias" class="gc-dark-band scroll-mt-6" aria-labelledby="c2-s5-title">
+    <p class="gc-kicker is-dark">ESTACIÓN 05 · MÓDULO 2 · MEMORIA SECUENCIAL Y TRADUCCIÓN</p>
+    <h2 id="c2-s5-title" class="gc-h2 is-dark">RNN, GRU, LSTM y Seq2Seq: del olvido paso a paso al cuello de botella fijo</h2>
+    <p class="gc-prose is-dark">
+      Una <strong>RNN</strong> supera la ventana fija leyendo palabra por palabra con los mismos pesos compartidos y arrastrando un <strong>estado oculto</strong>. Pero en frases largas como <em>«El gato que adoptó mi vecina el verano pasado en Valencia <strong>no</strong> quiere comer»</em>, el gradiente se vuelve diminuto (<strong>desvanecimiento</strong>) y al llegar a «comer» ya olvidó el «no» — o explota si no aplicas <em>gradient clipping</em>.
+    </p>
+
+    <div class="gc-two-col">
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">GRU</span>
+        <h3>Puertas sobre un solo estado</h3>
+        <p>Añade válvulas aprendidas al estado oculto para decidir cuánto conservar del pasado y cuánto mezclar de la palabra nueva. Más ligera y rápida.</p>
+      </div>
+      <div class="gc-dark-card is-accent-dark">
+        <span class="gc-mono-tag is-signal-dark">LSTM</span>
+        <h3>Doble canal + cinta transportadora</h3>
+        <p>Combina <em>hidden state</em> (corto plazo) con un <strong>cell state</strong> (cinta transportadora) regulado por tres puertas: <strong>olvido</strong> (qué borro), <strong>entrada</strong> (qué apunto) y <strong>salida</strong> (qué uso ahora).</p>
+      </div>
+    </div>
+
+    <figure class="gc-diagram-card is-dark mt-6">
+      <svg viewBox="0 0 820 198" class="gc-svg" role="img" aria-label="Arquitectura Seq2Seq en Multi30K inglés a alemán: el Encoder comprime toda la frase en un único vector fijo y el Decoder genera de forma autorregresiva usando Teacher Forcing solo al entrenar">
+        <rect x="14" y="34" width="188" height="106" rx="12" fill="#1C1C1A" stroke="#60A5FA" stroke-width="1.6" />
+        <text x="108" y="60" text-anchor="middle" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">ENCODER (LSTM)</text>
+        <text x="108" y="84" text-anchor="middle" fill="#F3F2EE" font-size="13" font-weight="500" font-family="Kanit, sans-serif">Lee frase en inglés</text>
+        <text x="108" y="106" text-anchor="middle" fill="#C2C0B7" font-size="11" font-family="ui-monospace, monospace">Multi30K (longitud N)</text>
+
+        <line x1="202" y1="87" x2="262" y2="87" stroke="#FF5A1F" stroke-width="2.5" />
+
+        <rect x="264" y="42" width="176" height="90" rx="12" fill="#2A160F" stroke="#FF5A1F" stroke-width="2" />
+        <text x="352" y="68" text-anchor="middle" fill="#FF8559" font-size="10" font-weight="700" font-family="ui-monospace, monospace">CUELLO DE BOTELLA</text>
+        <text x="352" y="92" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600" font-family="Kanit, sans-serif">1 único vector fijo</text>
+        <text x="352" y="114" text-anchor="middle" fill="#F3F2EE" font-size="10.5" font-family="ui-monospace, monospace">40 palabras → 1 post-it</text>
+
+        <line x1="440" y1="87" x2="500" y2="87" stroke="#FF5A1F" stroke-width="2.5" />
+
+        <rect x="502" y="18" width="302" height="62" rx="10" fill="#11241D" stroke="#10B981" stroke-width="1.4" />
+        <text x="518" y="41" fill="#6EE7B7" font-size="10" font-weight="700" font-family="ui-monospace, monospace">ENTRENAMIENTO · TEACHER FORCING</text>
+        <text x="518" y="63" fill="#F3F2EE" font-size="12.5" font-family="Kanit, sans-serif">Recibe el token real previo (evita bola de nieve)</text>
+
+        <rect x="502" y="94" width="302" height="62" rx="10" fill="#1C1C1A" stroke="#FF8559" stroke-width="1.4" stroke-dasharray="5 3" />
+        <text x="518" y="117" fill="#FF8559" font-size="10" font-weight="700" font-family="ui-monospace, monospace">INFERENCIA · AUTORREGRESIVO (&lt;bos&gt; → &lt;eos&gt;)</text>
+        <text x="518" y="139" fill="#F3F2EE" font-size="12.5" font-family="Kanit, sans-serif">Sin chuleta: genera alemán sobre sus propias salidas</text>
+
+        <text x="410" y="184" text-anchor="middle" fill="#FF8559" font-size="11" font-weight="700" font-family="ui-monospace, monospace">ROMPER ESTE VECTOR ÚNICO ES EXACTAMENTE LO QUE DISPARA LA ATENCIÓN → CURSO 03</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- ESTACIÓN 06 · TRIBUNAL DE MÉTRICAS -->
+  <section id="estacion-metricas" class="gc-block scroll-mt-6" aria-labelledby="c2-s6-title">
+    <p class="gc-kicker">ESTACIÓN 06 · MÓDULO 2 · EVALUAR TEXTO LIBRE</p>
+    <h2 id="c2-s6-title" class="gc-h2">El tribunal de las métricas: qué mide cada una y dónde te engaña</h2>
+    <p class="gc-prose">
+      En traducción o resúmenes existen muchas frases válidas (<em>«el coche es rápido»</em> y <em>«el automóvil es veloz»</em>). Por eso combinamos dos familias: la <strong>Perplejidad</strong> (<code>exp(cross-entropy media)</code>, cuántas opciones duda el modelo por token; menor es mejor, solo comparable con el mismo tokenizador, mismos datos y sin <code>&lt;pad&gt;</code>) y métricas frente a una referencia humana.
+    </p>
+
+    <div class="gc-callout">
+      <p class="gc-callout-title">Precisión, Recall y F1 en un ejemplo directo</p>
+      <p>
+        Referencia humana: <em>«el gato duerme tranquilo»</em> (4 palabras) · Modelo: <em>«el gato»</em> (2 palabras).
+        <strong>Precisión = 2/2 (100 %)</strong>: todo lo escrito estaba bien. <strong>Recall = 2/4 (50 %)</strong>: se dejó media frase. <strong>F1</strong> equilibra ambos para impedir trampas de escribir una sola palabra.
+      </p>
+    </div>
+
+    <div class="gc-table-wrap mt-5" tabindex="0" role="region" aria-label="Comparativa de métricas de generación de texto">
+      <table class="gc-table">
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Uso principal</th>
+            <th>Qué mira en la práctica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Perplejidad</strong></td>
+            <td>Modelos de lenguaje</td>
+            <td><code>exp(loss media)</code>: sorpresa estadística (menor = mejor). No mide veracidad.</td>
+          </tr>
+          <tr>
+            <td><strong>BLEU</strong></td>
+            <td>Traducción</td>
+            <td>Precisión de n-gramas (1 a 4), recorta repeticiones tramposas («gato gato gato») y penaliza respuestas demasiado cortas.</td>
+          </tr>
+          <tr>
+            <td><strong>ROUGE</strong></td>
+            <td>Resúmenes</td>
+            <td>Prioriza cobertura (<em>recall</em>): <strong>ROUGE-1</strong> (palabras), <strong>ROUGE-2</strong> (pares), <strong>ROUGE-L</strong> (secuencia común más larga), <strong>ROUGE-S</strong> (pares ordenados con saltos).</td>
+          </tr>
+          <tr>
+            <td><strong>METEOR</strong></td>
+            <td>Traducción / generación</td>
+            <td>Alinea palabras reconociendo <strong>sinónimos y raíces</strong> (correr / corriendo) y penaliza desorden fuerte.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="gc-callout is-warn mt-5" aria-label="La trampa de negación en métricas automáticas">
+      <p class="gc-callout-title">La prueba de la negación: brújula ≠ verdad</p>
+      <p>
+        Compara <em>«El paciente <strong>tiene</strong> fiebre»</em> con <em>«El paciente <strong>no tiene</strong> fiebre»</em>. Comparten casi todos los n-gramas y sacan una puntuación altísima en BLEU y ROUGE diciendo exactamente lo contrario. Las métricas sirven para comparar experimentos, <strong>nunca sustituyen leer salidas reales</strong>.
+      </p>
+    </aside>
+  </section>
+</div>
