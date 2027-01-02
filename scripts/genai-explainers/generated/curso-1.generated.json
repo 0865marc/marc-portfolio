@@ -7,7 +7,7 @@
   "sourceHref": "/genai/curso-1/",
   "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 01 · ARQUITECTURAS Y DATOS",
   "title": "Cómo lee una máquina: arquitecturas y preparación de datos",
-  "summary": "Animación Canvas 2.5D narrada desde los apuntes del Curso 1 en /genai/curso-1/: cinco familias generativas, inferencia congelada con FLAN-T5, subpalabras frente a palabras y caracteres, vocabulario e IDs como taquillas, empaquetado PyTorch [B, S] y la trampa silenciosa de <pad> en torchtext.",
+  "summary": "Animación Canvas 2.5D narrada paso a paso desde los apuntes del Curso 1 en /genai/curso-1/: cinco familias generativas, tres perfiles Transformer y el mito del tamaño, inferencia congelada sin memoria en FLAN-T5-small, subpalabras estadísticas frente a palabras y caracteres, dorsales de taquilla y matrimonio tokenizador↔modelo, cuatro señales especiales, empaquetado PyTorch [B, S] y trampa silenciosa de <pad> en torchtext, atajos reales de entorno y puente al Curso 02.",
   "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-1/; no es mi voz personal.",
   "voice": {
     "provider": "ElevenLabs",
@@ -16,158 +16,258 @@
     "voiceLabel": "Ricky · Español (ElevenLabs)"
   },
   "audio": "/media/ia/genai-curso-1-explainer.mp3",
-  "audioBitrateKbps": 32,
-  "audioBytes": 389996,
-  "durationSeconds": 97.38,
+  "audioBitrateKbps": 48,
+  "audioBytes": 2735372,
+  "durationSeconds": 455.81,
   "envelopeFps": 15,
-  "envelope": "dzxqjzsb1221izzvfbkxgr6os89uddf81000035hzzzkvqejcxk8vqzuiff8530000002vv3zw8z5pszsni6mqnk8ykwp6301101ixdlnnzvp9qlghzj6psg8gdzuwukhb0owskbrm8lrghb2000000005uhnzwenvj3svnazte40001pzx8zvv5qm6mvp5pscti6zp9j6erd9noec8540000000000fouro6jxwrrttqen3tzkomyqxpa4gorzorupgsvyp5npe3orqh9200000000001suzlttiyo5salkadjzzjd12211zscyp4vwdjpxsmun631121ayn8hzrvsosmpkmzqludptlmlhtutjdk93jphlm4dd63200000000qwasoi0uooi3kjuqexjokd4iwmhgj93jl69f641000000000006sl8qd3plwkqpc7pttr7czyqhqlme5ch81000000003mnp95hqp3natsc11113mzlassx9tqtchpc1mlvjkg6gozzjg95301110hzzrorsnmc008npcalviia54000008uydnzs3gg9kkoefd500000004xvukolnrxpvtg11119q6ueqrsvrl8ezvt8rlmfn9kfc60001103rtb2vzrhwk5402nuzkjtbgzq9mkl4tzhc500001015qzzkdptztwosbicdwgrlmcdqknrdidb5100000001zgswr9rxzmkkjzzwqf7vtog9mglnbff843000000oo4fxpkrbsgowwlpub50kztmo6bnmgzr620000000yxzsqwlmc8qhemdmjfa7000000000000gzwrotrwziziizcgmg720000dtnakvxtr77zzznqwxsiuunojdbd620000000001wtqyhmsd681000afvjml5xh9lymhrgdzpdmf6300111109kzomqwztza7000001ujzw4zszdpwejpk7ksmm4ml56g943000001kzzfrfij3nqyjki741000000009t4zxzirq3xngcmrl9005o7rx5ur1pp54gv7ld9640000000000asfimu5vrlewnfdc3nr5k9hmenyl13df4nortbwogle2000110pxntttrmpsdjzhp6ksnwwj510000bgzzihzwm6ce30000kvhnlpplhc400000000000dzzlvqeiztrl58n3tz810ddwpkj4vwm92000000ewjwq77rz6321000012uultb0009xmvq8vw9tkkb30002nzyyk6002po6ozh21000000000000jzzuzo9oxlqstkuepgnofea710000000000nm5jom4gpvst5nup2on33uhhnfb3201110gzwjlzizrkkrj4ajnhgiglocd94000000000jt9gvzsrnmwxtmonnksrm8fg9gzkcpddktj5feioga98300000",
-  "scriptPrompt": "A partir de los apuntes verificados de /genai/curso-1/, redacta un guion educativo de ~96 s (~202 palabras) en 5 escenas y 10 cues separando notación técnica visible y lectura fonética natural en español, sin adelantar conceptos de Cursos 2–3.",
+  "envelope": "pzvygzssrmjirxqoorwecxpo8lpg6nzghg7100010036qzywovn8k6ts9ojqjgdb65200000111atpekjbitfmth3r5j4yyi6muqwbjyoxppekutsv5ldizopk2jhisz9febbjzndjd63011110ots7nvti8nka3ea500000gklq8gsrecqzvjjlc50000000000025zudqbu55zrwthevfftprnobnk5ai3hzsga1001110pzqexsvrn8pkizngzleb2rxilq6kktkkha4fjjfdzhjb541000000000rzvtcdxocjdeznzldcon5qszl4nkpwmnqbjmchoxuknf40011110swysozv4ozzfoxj54liqyqspsghi2nt4jggedmrfb710000000tqyyyvpupeqsbcfik5kdphbfc3100000000000015eznpz9pmi6g5mxnd3ijc8hwh1ff9440000000000lxvmfhzq4je6jvsewse440004nlcrngkhajiawqcng70000000000006xdxyflypvue401100erzzl1uvxshdto4illzq321000000002pcyqn0rpiqtjkl9gedlfa6410000009xunnzu90000amstbulzzkf60000000000qy9wzsqs2uh93onkmmbfb71000000000000bihcjmhvg4sr9ruzrqh630000000000epelloi1000000000kw8wzlzzzmhuffhkhrzp42000000bwwemozvv7p3qzkd2000000002ssr8zvqyrcjhsc5ooanl9dnrrkgmp7gmjdomzt58kc43000000000001yzw8ztufzzmxlrsls98joztoc000000wzgrzxquyokzr0wwpkozxvhkboikgwf8j9200000000ahh8ks5eooazzjtr9123330wsn8tyzkyotn2uyqi96wtbc64300000000009yvq7m9oytk4zz5uq1rzxzasznzm5wq9gt7okccf92012326yf3u5q8zpsvrvyd6sqsmmztiqlnk5jgf7100000000000btztjvsqapocjzmtvkb507sx6nvu4k99r4qkimi9754000000000000eyzg240000pztxs7vphx97mgmi6yy7x9rlokhnluk8310006pqc4fgbpxl620000ckm6jzyb50000kyjvimispmlzefd6410000000000005oy7u4xvg40110tzrsius5ggzrjidzq5ubqlk6cjlvb4ud85g71000000oxojkwwoc300tgvuopb9nd4200000000000snttd210001113zzfwpozm9022pzxezsszwue1yzsnbnllhgjztpc59ykyvu1ouyur6ispvggpla8sjshe930000000uusfjpck76zz72000000tsrk9qqi6300000000000000hzynxbvoeisnfgzpppzj6000qz76z9numiivz7mjogdkmlef950000000000ayq3nptprcts6jzuxzihlbyxuo6uprpo9juhtehqwuw8uu72qtoqpzzzyj6qp74lojm6likjb520000000000007nirnfntp5fp9kbn3inyg1100000000ruwtwlxqpj8r8hrnf8pqnj9rbsmhh70112115qozkozflwd5itk4hvj6c9430000000mwpldlilgownlwpd53roitleamicfjhaa6000000000000000000008tqewb6iheleqwma4011108yzqvzl4qsvxf9na4kj752000000000000kzzcvsut7nepr2wurmihvokc5uwnvxwqtq5njb4qpnl6l4hxs9nbczzyqd8fhe7grekf6dga4430000000000005xnpzovduqmt9nbclxnm6oqe3ilha20009txgqajlh7gzznda17xrnzl3wo4wl82toipwmeec54201110gtokrzzkmn6nzumceie1ry8ask63ovj8kmjde7620011221gwvnazzj3dcrdjzyow5ngg9431000000012wz92lqrymc11fk5tz3iilb8nbnpgc40000000009s7vcrj3tu4zmmerxnnrhpdhd2e7jgchd540000000000istzvtfrhfid720000qoevsn9oyradwzsomwwv8lzonquusunpcc860000000000006xqzkprbsqfzotrje5i9el4vumlfckvn5owk611210rzfuzyuxd1lzp3vtkppgf2rrfzoaiqf7glvjttdckacvpplm36xlf94000000000000czip6ouym3fxihnfkkekzonzrszs8uttqzpjltp6nsn3wn8rjo4cvmkr6lhprwn6j8100000000000089pfsnjnhzmnle40000000005zswnvtvqwv7iursrjuznioir8bacf720000000000004ptusv3lk7400dngnodgd6100008on9930000000000iqzf1qvd1ssfzzu9og881lzqljfnqrtk4000000000zzrz7wwrx8jeezqrqp8lzeje63l9ai8yowgnkzouf11111110rwosvtb7yzyx4iptwgdkmhcmg59720000000000000jihbik5uskuk300010ivdzoors6000dfzsujwofkvtolh4gizynjdhmmehkbfb8100000001niprpkasjbq9nmeckzyh7312220ls8zfxvw9kjunicnajt8795000000000ozq6zpnyol41110nzzm7pxubrsrk6mqankodec600000000001ozuieonjkzccg600000bzvadzixvna000lzsvqk8aqa5id60000000004gocuxkjo90km4fnxqktp6301111mlhrrnirccnll9khnrh82100000gsevpklph301100lygrmzu8203q8rnjfvzpb2012332ow9ixqortsg7gmynkuto9rp7aztkhwq2rn8lmvf9kifoicee6000000000004ribmgd0uuxk3310100moyk5wednczp7prmi8hxjboqu5dhb44000000mysk6orn3nh4kltzspml6tfhif54000000000006zvt7nqbzyfvnqe4hc200000000hpga8y75oqyghg9540000ezcmr5hoea650000001kzk2usajlizsnzitwigkm5mhdfa44000000000luv6stvhnzpo8pm78hllfkc7hkzzqnf4300000atzsqtqummcanprra7kh8ixdfi6elaspdcc6400000000pzqlj9xussbryvtroyv9rwlnjmk9ipydge72000000hzyrj8ja200000000cv5xzuuzqyolngkxrlwyssrf8jdrk4200000003rcixyvvc2qtsvk8rmzkc33000005nz2t8pzkd10000ezzv4jn4vyplj64300000000000azzjzx5nphqipkj9ph6jszojki3ie8pk5d953000000000lqn4ntqxj2ggn8agkdozzo910012137zpwx7zsnwsyqi3zxuemoz8nyc4qdq7vfysvmtwl3hlj8qf4d6320000000000izxuaquh65nyzzqvwgjzigyynpcbqg920000007sxysc0hvvjklhk9100007zdczj5e710000adsq8egjxwond9516dt8axk59lzi6220000000elzsg3200000szzgil7xwvqs410000tx9xruh4zsrvrqrkqfdod5c610000000066zfxxuiuzdfn4so5ae510000hniruajwijswzs971210jyzjaqvw9rxf3pp8ida530000nkefzpwggvnpbr6ach500000000dztzcupzzmitp5121at6ppuutcsoqzzyttyzzrn8xqspmj9fd71000igyj3sp4000255yq4zh5000kycvuphpsogb60000000001zr6mf200000vzzqauydml8uxosvg650kzzlzqvzpchxpbwoazn3nodb300000000iz9nxxzwzxowwvkjfavgww4rklgmudca721111as7kfbxe6urnuzjxuun36qple6vvc7qjk7553000000000emxmtuttv2dzwuwnlylypriroac840000002zn8wvr8pusm940dztnizzzqb000026qvuxp8r8okfdd6520000000002zxzuxwftdg4zxgocvzk40hzqn8kzkglvg4kokgfa87zp5hqi12332dtzc5u5unnihtk934000000000004bsxv5htihojmkpynuwc411221bzctwsqv1rzlso5kkkfb5spenjgdrqkjb4k44zuga300000005piokgiozvztb011101mvzzxwzs8sv8srgqcd82000000000000vapjrxi3gxjs7qyvrqaqdgqulnp2fzm7mul7ooihazzwekvlblpa212fsjq7lpvk9mg6310000000000jruvxzvuamktqntpulc3om93nelmfenlszvknvo80hu8zyfczwpjmi840fxv9pgkff8iwnkniaf46tnkcwsa503011111100zrpqzr3vucgymul4oikf2lzvprnjodpi5kh5oqeb975300000000000003xzaxjvrlmcwg2kzg3qlfveg5gxmjlmb6dkzjkilkpz7tp60012227ru4wlzrvsd507yx5rjblsuslfjerg9l8snnakja3hc600000000ihxi5nngeyyhmqgjlxjpqb43qzsloiikephrwged73000000006zu60nooefjavqohm7guna5100000000mrxz5fzruaf6qzq5nwfllnjbkgboojiclgf63lzvqqmf7gkhl3uzmg60010111111tlozzvnhjczwdeyocslmig6gzug4iusjlneghlg531000000000000jzdr5xj5itq74nka7vztnmmpzzvpm900111100bx98victeonbkshqbfkvxuqbkiosqjnnolk9hhjcjmdia60000000000oobmzh6737dopzpvqbmhuq6jzqlgolb1kn5dg85300000000fgrdjf9zd4101100crnuztvo3uvoke1mrj6rtfke9hj7gd7200000000008rz4zvzssvsggxbnmwdeg7420000hqcsldezefklf0ikzqyp801110hwrzg7ym3jzm6k6omdtcc850olimzzcqi5l80kiqogif5hj9odfd94300000000000hy8xzy42tvhaplhd2awtqzl2tdjlffny5mrljfcif8kwlj8jffj7ilb764011221hzzvcvrr92qsaanngjr96ke7rl5ea600000000000ezn9njm9szxn42vtqbornh40000px935rjdypj5301111hwzynumqlqzqpkc724lzzzwb3nmdbvr58tmkun6cpriqoeikb5krm7ga20000000004lzpz9msldmwnskuzmsxj9oibkznnpjemee8fm242000000001hi5yme00djyekv6sqjxr6jqcllilf4100000ckuj2drlb734buq3cnid7apl8iuzli8000000000qyzvo3ss5e7zvavpc00002eql3gzz8ina00007vzot6000000jxvzqsooa0uzzzvwto3llnd8200000qm3zqwrzzcpiapzhjn4hvplozuk9mzx4foqw7comaqklohf920000000000gu6uiuouphfvq7tcfjkf3mwdcibnf5a8d9300000000mzzrnzl6zzvpb38o5lun420000glslgc3uyja400000000eztkzre84lzp660300000003xuqnb203gzzu4vzltpcovo3zsj930000amquuxxoic6kxk410000000004ybvzqui43ztnohoxtrm901114xzs8vpju8tvijtvrajquzqwo89urqknflida70000000001tzxs5jzuikzxkosmn3jjj3zs7mnfpcnhyzigib3000006vjstjfvtnsi58ongfrfbuxk5550000000tyt8zznpwpvryf9qdzxq7vn54100000uchkuzrzqoqh8pfdvmdgc551000000000000tynrxcz5nhyxmg601121ozxxtw5uuiptxzpimicmj7llga400000000003wzx6eowyzextrqlnzmrzn54pzzs4mktyvqqkbtzmvvoppo9hf79nmjkgnfg94000000014twi3tz9lsmytdxvocrmclzk4uyu4p8w8qmqdmt4ih602332gvdfzyzqxederkim9bhrgmk8oh4aaf8530000000sxbsuh4qxe4t4kzvbugsqrkappesfck9440000000000000ogjoi4ok3flpnhc511221ozq1lzuiozaqxnoomuulc5ijjzctizn501124nzxuzg7zk4pyvenniazhllfb30000000000000004zjursniumsxrkmlkcvs6pomacvf6ltolhf83000000003qrb8l5epe5mntzvrj612211nzxgmwxabs4tpnyzokoh9nznjl1ilfisxjcawzlda30appze4hnzt9fmg81342azt6rwwm4juwkrgnbqwsnfgo6nhi9ba40000000000024mvltq8jzzvpplb9tpro54klbfdkl4c9rhmofjvx6h9ne300000000001jkjajzfaps912333atznbykvozqr80mk6gvqucki2m9pxdrp90qkhpb4ngpsfkqajlmznld96520000",
+  "scriptPrompt": "Síntesis pedagógica de 5 guiones elaborados en paralelo con Gemini Neon (medium) sobre /genai/curso-1/: recorrido pausado de 6 escenas y 20 cues de foco único con ejemplos literales humanos, motivación antes de cada término técnico y puente limpio hacia los embeddings del Curso 02.",
   "marcReview": [
-    "Debate editorial en 2 rondas: eliminado el spoiler prematuro de Curso 3 (mean pooling, máscara de atención, CrossEntropyLoss) y el salto a GPU (P1); FLAN-T5-small actúa como bisagra hacia el tokenizador.",
-    "Calibración fonética en español para Ricky: FLAN T cinco, subpalabras, collate function, pad sequence, torch text, desconocido, pad y B por S."
+    "Guion maestro integrado a partir de 5 borradores pedagógicos de Gemini Neon (medium) cubriendo íntegramente Course1Content.astro y courseChecks['curso-1'] en 6 escenas y 20 cues de 1 solo foco.",
+    "Fidelidad P1 estricta y cero spoilers de Cursos 2–5: 5 familias generativas + 3 perfiles Transformer + mito de parámetros, FLAN-T5-small («¿Capital de Francia?» → «París», 2 reglas de inferencia e historial con «Me llamo Marc»), tokenización (correr/gato/increíblemente + estadística y 5 librerías), vocabulario/taquillas («me gusta aprender» [12, 7, 31], 300 ≠ 3×100, 402 mesa/hospital, build_vocab_from_iterator solo train), 4 señales especiales, trío PyTorch + pad_sequence por lote [B, S] + trampa <pad> != 0 en torchtext + pad_mask, trinchera spacy.blank(\"fr\") / reiniciar kernel Jupyter y puente a Curso 02."
   ],
   "scenes": [
     {
-      "id": "mapa-inferencia",
+      "id": "mapa-generativo",
       "index": "01",
-      "label": "Mapa e inferencia",
-      "kicker": "ESCENA 01 · DEL MAPA AL CHAT",
-      "title": "Cinco familias generativas y el espejismo del chat",
-      "badge": "INFERENCIA ≠ ENTRENO",
+      "label": "Mapa",
+      "kicker": "ESCENA 01 · EL MAPA GENERATIVO",
+      "title": "Cinco planos creativos, tres perfiles Transformer y el mito del tamaño",
+      "badge": "5 FAMILIAS · 3 ROLES · PARÁMETROS",
       "start": 0,
-      "end": 18.45
+      "end": 115.72
     },
     {
-      "id": "subpalabras",
+      "id": "bisagra-flan-t5",
       "index": "02",
-      "label": "Subpalabras",
-      "kicker": "ESCENA 02 · DENTRO DEL TOKENIZADOR",
-      "title": "Cortar la frase sin romperla: por qué ganan las subpalabras",
-      "badge": "PALABRA · CARÁCTER · SUBWORD",
-      "start": 19.03,
-      "end": 38.95
+      "label": "FLAN-T5",
+      "kicker": "ESCENA 02 · LA BISAGRA REAL",
+      "title": "Qué pasa al hablar con un chatbot y por qué olvida tu nombre",
+      "badge": "INFERENCIA ≠ ENTRENO",
+      "start": 116.78,
+      "end": 180.43
     },
     {
-      "id": "vocab-taquillas",
+      "id": "tokenizador",
       "index": "03",
-      "label": "Taquillas e IDs",
-      "kicker": "ESCENA 03 · VOCABULARIO E IDS",
-      "title": "Un ID es un número de taquilla, nunca una magnitud",
-      "badge": "TOKEN → ID → EMBEDDING",
-      "start": 39.31,
-      "end": 59.55
+      "label": "Subwords",
+      "kicker": "ESCENA 03 · DENTRO DEL TOKENIZADOR",
+      "title": "Cortar texto sin romperlo: subpalabras como Lego y estadística pura",
+      "badge": "PALABRA · CARÁCTER · SUBWORD",
+      "start": 180.86,
+      "end": 252.77
     },
     {
-      "id": "lotes-tensor",
+      "id": "vocabulario",
       "index": "04",
-      "label": "Lotes [B, S]",
-      "kicker": "ESCENA 04 · EMPAQUETADO EN PYTORCH",
-      "title": "De una frase aislada a un tensor rectangular [B, S]",
-      "badge": "DATASET · DATALOADER · COLLATE",
-      "start": 60.04,
-      "end": 78.96
+      "label": "Taquillas",
+      "kicker": "ESCENA 04 · VOCABULARIO Y DORSALES",
+      "title": "Dorsales de taquilla, matrimonio inseparable y congelar en train",
+      "badge": "TOKEN → ID → TAQUILLA",
+      "start": 253.2,
+      "end": 310.86
     },
     {
-      "id": "trampa-pad",
+      "id": "lotes-pytorch",
       "index": "05",
-      "label": "Trampa <pad>",
-      "kicker": "ESCENA 05 · FALLO SILENCIOSO",
-      "title": "Nunca asumas <pad> == 0 y entrega pad_mask lista",
-      "badge": "PAD_IDX = vocab[\"<pad>\"]",
-      "start": 79.59,
-      "end": 97.38
+      "label": "Lotes [B, S]",
+      "kicker": "ESCENA 05 · EMPAQUETADO EN PYTORCH",
+      "title": "De frases sueltas al tensor rectangular [B, S] y la trampa de <pad>",
+      "badge": "DATASET · DATALOADER · PAD_IDX",
+      "start": 311.64,
+      "end": 410.45
+    },
+    {
+      "id": "labs-puente",
+      "index": "06",
+      "label": "Labs → C02",
+      "kicker": "ESCENA 06 · TRINCHERA Y PUENTE",
+      "title": "Cuando falla el entorno antes que el modelo y la puerta al Curso 02",
+      "badge": "ENTORNO · PUENTE C02",
+      "start": 411.12,
+      "end": 455.81
     }
   ],
   "cues": [
     {
       "id": "c01",
-      "sceneId": "mapa-inferencia",
-      "focus": "cinco-familias",
-      "tag": "CINCO FAMILIAS",
-      "display": "Una red no sabe qué es «perro»: solo multiplica números. De cinco familias generativas (RNN, Transformer, GAN, VAE, Difusión), los LLMs viven en el Transformer.",
+      "sceneId": "mapa-generativo",
+      "focus": "perro-a-numeros",
+      "tag": "CINCO PLANOS",
+      "display": "Una red neuronal no sabe qué es «perro»: solo multiplica números. La IA generativa aprende patrones para crear contenido nuevo desde cinco planos creativos.",
       "start": 0,
-      "end": 9.81
+      "end": 19.23
     },
     {
       "id": "c02",
-      "sceneId": "mapa-inferencia",
-      "focus": "flan-t5-inferencia",
-      "tag": "INFERENCIA ≠ ENTRENO",
-      "display": "Chatear con FLAN-T5 es inferencia con pesos congelados: no aprende ni recuerda nada si tu código no reenvía el historial.",
-      "start": 10.17,
-      "end": 18.45
+      "sceneId": "mapa-generativo",
+      "focus": "rnn-vs-transformer",
+      "tag": "RNN VS TRANSFORMER",
+      "display": "La RNN lee palabra a palabra con una libretita mental y olvida el principio en frases largas. El Transformer lee toda la frase a la vez y conecta «no» con «buena».",
+      "start": 19.71,
+      "end": 44.82
     },
     {
       "id": "c03",
-      "sceneId": "subpalabras",
-      "focus": "extremos-corte",
-      "tag": "DOS EXTREMOS",
-      "display": "Al abrir el tokenizador, cortar por palabras dispara el vocabulario con variantes y erratas; por caracteres alarga demasiado las frases.",
-      "start": 19.03,
-      "end": 28.48
+      "sceneId": "mapa-generativo",
+      "focus": "gan-vae-difusion",
+      "tag": "GAN · VAE · DIFUSIÓN",
+      "display": "Otras tres familias brillan en imagen y datos sintéticos: GAN (falsificador vs detective), VAE (receta latente para variaciones suaves) y Difusión (esculpir ruido).",
+      "start": 45.35,
+      "end": 70.45
     },
     {
       "id": "c04",
-      "sceneId": "subpalabras",
-      "focus": "subwords-lego",
-      "tag": "SUBPALABRAS",
-      "display": "Las subpalabras (subwords) son el punto dulce: por estadística, dejan enteras las palabras comunes y arman las raras como piezas de Lego.",
-      "start": 29.14,
-      "end": 38.95
+      "sceneId": "mapa-generativo",
+      "focus": "tres-perfiles-transformer",
+      "tag": "BERT · GPT · BART/T5",
+      "display": "Tres oficios dentro del Transformer: BERT entiende y rellena huecos, GPT continúa texto o código, y BART junto a T5 transforman entradas al traducir o resumir.",
+      "start": 71.12,
+      "end": 96.22
     },
     {
       "id": "c05",
-      "sceneId": "vocab-taquillas",
-      "focus": "dorsal-embedding",
-      "tag": "ID = TAQUILLA",
-      "display": "El vocabulario asigna un dorsal entero a cada token. El ID 300 no triplica al 100: solo señala la taquilla de su embedding.",
-      "start": 39.31,
-      "end": 47.82
+      "sceneId": "mapa-generativo",
+      "focus": "mito-parametros",
+      "tag": "MITO DEL TAMAÑO",
+      "display": "Los parámetros son millones de ruedecillas numéricas ajustadas al aprender. Más tamaño da capacidad, pero no gana solo con datos flojos o mal planteamiento.",
+      "start": 97,
+      "end": 115.72
     },
     {
       "id": "c06",
-      "sceneId": "vocab-taquillas",
-      "focus": "matrimonio-vocab",
-      "tag": "INSEPARABLES",
-      "display": "Tokenizador y modelo son inseparables: mezclar vocabularios corre sin error, pero entrega sinsentido. Un vocabulario propio se congela solo con train.",
-      "start": 48.24,
-      "end": 59.55
+      "sceneId": "bisagra-flan-t5",
+      "focus": "flan-t5-circuito",
+      "tag": "BISAGRA FLAN-T5",
+      "display": "Chatbot mínimo con FLAN-T5-small (Hugging Face): «¿Capital de Francia?» → Tokenizador [12, 481, 902, …] → FLAN-T5 congelado → decode() → «París».",
+      "start": 116.78,
+      "end": 139.46
     },
     {
       "id": "c07",
-      "sceneId": "lotes-tensor",
-      "focus": "pytorch-trio",
-      "tag": "TRÍO PYTORCH",
-      "display": "En PyTorch, Dataset guarda ejemplos, DataLoader agrupa lotes barajando frases —nunca sus palabras— y collate_fn aplica pad_sequence.",
-      "start": 60.04,
-      "end": 71.25
+      "sceneId": "bisagra-flan-t5",
+      "focus": "inferencia-no-entrena",
+      "tag": "REGLA 01 · INFERENCIA",
+      "display": "Regla 01: hacer inferencia NO entrena al modelo. Pedir respuestas solo pasa números por ruedecillas congeladas; corregir en el chat no cambia ni un peso.",
+      "start": 139.94,
+      "end": 159.17
     },
     {
       "id": "c08",
-      "sceneId": "lotes-tensor",
-      "focus": "tensor-bs",
-      "tag": "TENSOR [B, S]",
-      "display": "Cada lote iguala sus frases con <pad> hasta la más larga, formando un tensor rectangular [B, S] listo para procesarse en paralelo.",
-      "start": 71.74,
-      "end": 78.96
+      "sceneId": "bisagra-flan-t5",
+      "focus": "sin-memoria-historial",
+      "tag": "REGLA 02 · HISTORIAL",
+      "display": "Regla 02: sin memoria mágica. Si dices «Me llamo Marc» y luego preguntas «¿Cómo me llamo?», un bucle básico no lo sabe: tu código debe reenviar el historial.",
+      "start": 159.85,
+      "end": 180.43
     },
     {
       "id": "c09",
-      "sceneId": "trampa-pad",
-      "focus": "torchtext-cero",
-      "tag": "NUNCA ASUMAS 0",
-      "display": "Nunca asumas que <pad> vale 0: en torchtext, 0 es <unk> y 1 es <pad>. Léelo siempre con vocab[\"<pad>\"].",
-      "start": 79.59,
-      "end": 88.83
+      "sceneId": "tokenizador",
+      "focus": "palabras-vs-caracteres",
+      "tag": "DOS EXTREMOS",
+      "display": "Un token puede ser palabra, trozo, signo o espacio. Por palabras («correr», «corriendo», «corredor») el diccionario explota; por caracteres («gato» → g,a,t,o) alarga las frases.",
+      "start": 180.86,
+      "end": 208.19
     },
     {
       "id": "c10",
-      "sceneId": "trampa-pad",
-      "focus": "pad-mask-entrega",
-      "tag": "ENTREGA PAD_MASK",
-      "display": "Pasa ese PAD_IDX a pad_sequence y entrega pad_mask = (padded == PAD_IDX): así el modelo ignorará esos huecos más adelante.",
-      "start": 89.37,
-      "end": 97.38
+      "sceneId": "tokenizador",
+      "focus": "subwords-lego",
+      "tag": "SUBPALABRAS · LEGO",
+      "display": "Punto dulce: subpalabras (subwords) como piezas de Lego. Dejan enteras las palabras comunes y arman las raras: «increíblemente» → [\"increíble\", \"mente\"] (BERT, GPT, XLNet).",
+      "start": 208.56,
+      "end": 231.77
+    },
+    {
+      "id": "c11",
+      "sceneId": "tokenizador",
+      "focus": "estadistica-cinco-cortes",
+      "tag": "ESTADÍSTICA PURA",
+      "display": "No busques gramática escolar: los subwords nacen de estadística sobre el corpus. NLTK, spaCy, basic_english de torchtext, BERT y XLNet cortan distinto la misma frase.",
+      "start": 232.44,
+      "end": 252.77
+    },
+    {
+      "id": "c12",
+      "sceneId": "vocabulario",
+      "focus": "dorsal-taquilla",
+      "tag": "DORSAL ≠ MAGNITUD",
+      "display": "«me gusta aprender» → [\"me\", \"gusta\", \"aprender\"] → [12, 7, 31]. El ID 300 no triplica al 100: es el dorsal de una taquilla para sacar su embedding en el Curso 02.",
+      "start": 253.2,
+      "end": 275.71
+    },
+    {
+      "id": "c13",
+      "sceneId": "vocabulario",
+      "focus": "matrimonio-402",
+      "tag": "MATRIMONIO 402",
+      "display": "Tokenizador y modelo son inseparables: el ID 402 puede ser «mesa» en spaCy y «hospital» en BERT. Mezclar vocabularios corre sin error, pero entrega un sinsentido.",
+      "start": 276.2,
+      "end": 295.42
+    },
+    {
+      "id": "c14",
+      "sceneId": "vocabulario",
+      "focus": "vocab-solo-train",
+      "tag": "SOLO EN TRAIN",
+      "display": "Si construyes tu propio vocabulario con build_vocab_from_iterator, créalo únicamente con train y congélalo después para validación y test.",
+      "start": 295.85,
+      "end": 310.86
+    },
+    {
+      "id": "c15",
+      "sceneId": "lotes-pytorch",
+      "focus": "cuatro-senales-trafico",
+      "tag": "4 SEÑALES DE TRÁFICO",
+      "display": "Antes de agrupar frases reservamos cuatro señales de tráfico: <unk> («ni idea»), <pad> («relleno»), <bos>/<sos> («¡arrancamos!») y <eos> («hasta aquí, para ya»).",
+      "start": 311.64,
+      "end": 331.27
+    },
+    {
+      "id": "c16",
+      "sceneId": "lotes-pytorch",
+      "focus": "trio-pytorch-carretilla",
+      "tag": "TRÍO PYTORCH",
+      "display": "Procesar frases una a una es cargar ladrillos a mano. En PyTorch: Dataset (__len__, __getitem__), DataLoader (batch_size y shuffle=True por frase) y collate_fn (tensores).",
+      "start": 331.94,
+      "end": 359.72
+    },
+    {
+      "id": "c17",
+      "sceneId": "lotes-pytorch",
+      "focus": "pad-sequence-tensor-bs",
+      "tag": "TENSOR [B, S]",
+      "display": "En collate_fn, pad_sequence(..., batch_first=True) rellena solo hasta la frase más larga de ese lote: [12, 7, 31] y [18, 9] → [18, 9, 1], formando un tensor [B, S].",
+      "start": 360.31,
+      "end": 384.76
+    },
+    {
+      "id": "c18",
+      "sceneId": "lotes-pytorch",
+      "focus": "trampa-pad-y-mask",
+      "tag": "NUNCA ASUMAS 0",
+      "display": "Trampa silenciosa: en torchtext, 0 es <unk> y 1 es <pad>. Nunca escribas 0 a mano: lee PAD_IDX = vocab[\"<pad>\"] y entrega pad_mask = (padded == PAD_IDX).",
+      "start": 385.3,
+      "end": 410.45
+    },
+    {
+      "id": "c19",
+      "sceneId": "labs-puente",
+      "focus": "trinchera-spacy-jupyter",
+      "tag": "REALIDAD DE LABS",
+      "display": "En los primeros labs falla antes el entorno que el modelo: usa spacy.blank(\"fr\") sin fr_core_news_sm para reglas básicas, y reinicia el kernel tras instalar paquetes en Jupyter.",
+      "start": 411.12,
+      "end": 434.3
+    },
+    {
+      "id": "c20",
+      "sceneId": "labs-puente",
+      "focus": "puente-curso-02",
+      "tag": "PUENTE → CURSO 02",
+      "display": "Línea de montaje completa: nuestra frase ya es un tensor [B, S] de dorsales limpios con su pad_mask lista. En el Curso 02 abrimos las taquillas hacia los embeddings.",
+      "start": 435.07,
+      "end": 455.81
     }
   ]
 }

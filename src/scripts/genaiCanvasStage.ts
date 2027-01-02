@@ -1,9 +1,11 @@
 // Live 60fps HiDPI Canvas 2.5D kinetic engine for /genai/curso-1/ .. /genai/curso-5/
 // Driven by ElevenLabs character timestamps + compact 15 Hz base36 RMS speech envelope.
 // Course-specific copy is SSR-injected per subroute via <script type="application/json" data-gax-copy>.
+import { renderCurso1 } from './genaiScenes/curso1'
+import { renderCurso2 } from './genaiScenes/curso2'
 import { renderCurso3 } from './genaiScenes/curso3'
-import { renderCurso5 } from './genaiScenes/curso5'
 import { renderCurso4 } from './genaiScenes/curso4'
+import { renderCurso5 } from './genaiScenes/curso5'
 
 type SceneMeta = {
   id: string
@@ -193,14 +195,6 @@ const lock = (c: CanvasRenderingContext2D, cx: number, cy: number, col: string) 
   c.restore()
 }
 
-const lego = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string, fill: string, text: string, sub: string, tabRight = false) => {
-  for (let i = 0; i < 3; i += 1) rrect(c, x + 26 + i * ((w - 76) / 2), y - 11, 24, 12, 4, fill, col, 1.8)
-  rrect(c, x, y, w, h, 12, fill, col, 2.2)
-  if (tabRight) rrect(c, x + w - 2, y + h / 2 - 14, 16, 28, 6, fill, col, 2)
-  tx(c, text, x + w / 2, y + h / 2 + 4, WH, 30, 0, 500, 'center')
-  tx(c, sub, x + w / 2, y + h + 26, col, 11.5, 1, 700, 'center')
-}
-
 function hudClean(c: CanvasRenderingContext2D, scList: SceneMeta[], idx: number, code: string, t: number, dur: number, amp: number, play: boolean) {
   const sc = scList[idx] ?? scList[0]
   dot(c, 56, 36, 4, S, 8 + amp * 10)
@@ -348,413 +342,6 @@ function arc(
   }
 }
 
-// ============================================================================
-// CURSO 01 (v2) · 10 clean, single-focus cue-synchronized beats
-// ============================================================================
-function renderC1(e: Env) {
-  const { c, op, amp, ci, cp, k } = e
-
-  if (ci === 0) {
-    // Beat 1A (0..0.44): "perro" -> Red Neuronal -> [0.42, -0.18, 0.91]
-    const a1 = cp < 0.46 ? eo(pr(cp, 0, 0.06)) * (1 - eo(pr(cp, 0.40, 0.46))) : 0
-    if (a1 > 0.01) {
-      beatHead(c, k[0], k[1], op * a1)
-      fade(c, op * a1, () => {
-        rrect(c, 96, 290, 270, 176, 18, CARD, BD, 1.5)
-        tx(c, k[4], 231, 330, DIM, 11.5, 1, 700, 'center')
-        tx(c, k[5], 231, 404, WH, 44, 0, 500, 'center')
-
-        const numOn = eo(pr(cp, 0.14, 0.24))
-        rrect(c, 496, 250, 288, 256, 20, CARD, numOn > 0.4 ? GL : RL, 2)
-        tx(c, k[6], 640, 288, WH, 12.5, 1, 700, 'center')
-        for (let col = 0; col < 3; col += 1) {
-          for (let row = 0; row < 3; row += 1) {
-            const nx = 564 + col * 76
-            const ny = 340 + row * 48
-            if (col < 2) {
-              for (let r2 = 0; r2 < 3; r2 += 1) {
-                c.strokeStyle = numOn > 0.4 ? BG_G : BG_R
-                c.lineWidth = 1.4
-                c.beginPath()
-                c.moveTo(nx, ny)
-                c.lineTo(nx + 76, 340 + r2 * 48)
-                c.stroke()
-              }
-            }
-            dot(c, nx, ny, 7, numOn > 0.4 ? GL : RL, numOn > 0.4 ? 10 : 0)
-          }
-        }
-        pill(c, 640, 534, numOn > 0.4 ? k[8] : k[7], numOn > 0.4 ? GL : RL, numOn > 0.4 ? BG_G : BG_R)
-        arrow(c, 378, 378, 484, 378, eo(pr(cp, 0.03, 0.12)), numOn > 0.4 ? FAIN : RL, 3)
-
-        fade(c, op * a1 * numOn, () => {
-          arrow(c, 796, 378, 902, 378, numOn, GL, 3)
-          rrect(c, 914, 290, 270, 176, 18, BG_G, GL, 2)
-          tx(c, k[9], 1049, 330, GL, 11.5, 1, 700, 'center')
-          tx(c, k[10], 1049, 396, WH, 22, 1, 700, 'center')
-        })
-      })
-    }
-
-    // Beat 1B (0.43..1.00): 5 orderly labeled cards -> focus purely on Transformer
-    const b1 = eo(pr(cp, 0.43, 0.50))
-    if (b1 > 0.01) {
-      beatHead(c, k[2], k[3], op * b1)
-      const focusT = eio(pr(cp, 0.62, 0.76))
-      const cw = 204
-      const gap = 24
-      for (let i = 0; i < 5; i += 1) {
-        const enter = eo(pr(cp, 0.44 + i * 0.025, 0.54 + i * 0.025))
-        const isHero = i === 4
-        const dim = isHero ? 1 : 1 - focusT * 0.76
-        const x = 82 + i * (cw + gap)
-        const y = 248 + (1 - enter) * 24 + (isHero ? -focusT * 18 : focusT * 12)
-        fade(c, op * b1 * enter * dim, () => {
-          rrect(c, x, y, cw, 228, 18, isHero && focusT > 0.2 ? BG_S : CARD, isHero && focusT > 0.2 ? S : BD, isHero && focusT > 0.2 ? 2.4 : 1.4)
-          pill(c, x + cw / 2, y + 26, k[12 + i * 3], isHero ? SL : i === 3 ? BL : DIM, isHero ? BG_S : CARD, isHero ? S : BD, 10.5)
-          tx(c, k[11 + i * 3], x + cw / 2, y + 118, WH, isHero ? 26 : 24, 0, 500, 'center')
-          tx(c, k[13 + i * 3], x + cw / 2, y + 162, isHero ? PP : DIM, 15, 0, 300, 'center')
-          if (isHero && focusT > 0.2) dot(c, x + cw / 2, y + 200, 5 + amp * 2.5, S, 14)
-        })
-      }
-      fade(c, op * focusT, () => pill(c, 640, 544, k[26], GL, BG_G, GL, 13))
-    }
-  } else if (ci === 1) {
-    // c02: FLAN-T5 chat turns + frozen padlock + resending history
-    beatHead(c, k[0], k[1], op)
-    const p1 = eo(pr(cp, 0.02, 0.20))
-    const p2 = eo(pr(cp, 0.34, 0.50))
-    const p3 = eo(pr(cp, 0.62, 0.78))
-
-    rrect(c, 550, 240, 270, 260, 20, CARD, p3 > 0.4 ? GL : B, 2)
-    lock(c, 685, 310, p3 > 0.4 ? GL : BL)
-    tx(c, k[5], 685, 378, WH, 30, 0, 500, 'center')
-    pill(c, 685, 404, k[6], BL, CARD, B, 11)
-    tx(c, k[7], 685, 466, DIM, 11.5, 1, 700, 'center')
-
-    const t1Alpha = p3 > 0.1 ? 1 : 1 - p2 * 0.72
-    fade(c, op * p1 * t1Alpha, () => {
-      rrect(c, 84, 210, 360, 108, 16, CARD, p3 > 0.2 ? GL : BD, p3 > 0.2 ? 2 : 1.4)
-      tx(c, p2 > 0.2 && p3 < 0.2 ? k[8] : k[2], 108, 242, p2 > 0.2 && p3 < 0.2 ? RL : SL, 11.5)
-      tx(c, k[3], 108, 286, WH, 26, 0, 500)
-    })
-
-    fade(c, op * p2, () => {
-      rrect(c, 84, 368, 360, 108, 16, CARD, p3 > 0.2 ? GL : S, 2)
-      tx(c, k[9], 108, 400, p3 > 0.2 ? GL : SL, 11.5)
-      tx(c, k[10], 108, 444, WH, 26, 0, 500)
-    })
-
-    fade(c, op * p3, () => {
-      rrect(c, 66, 194, 396, 300, 22, CARD, GL, 2.2, 1)
-      pill(c, 264, 524, k[12], GL, BG_G, GL, 12)
-    })
-
-    arrow(c, 456, p2 > 0.2 && p3 < 0.2 ? 422 : 340, 538, 370, p1, p3 > 0.2 ? GL : p2 > 0.2 ? RL : S, 3)
-    arrow(c, 832, 370, 916, 370, p1, p3 > 0.2 ? GL : p2 > 0.2 ? RL : BL, 3)
-
-    const outCol = p3 > 0.3 ? GL : p2 > 0.3 ? RL : BL
-    const outTxt = p3 > 0.3 ? k[13] : p2 > 0.3 ? k[11] : k[4]
-    rrect(c, 928, 296, 272, 148, 18, p3 > 0.3 ? BG_G : p2 > 0.3 ? BG_R : CARD, outCol, 2)
-    tx(c, 'RESPUESTA', 1064, 336, outCol, 11.5, 1, 700, 'center')
-    tx(c, outTxt, 1064, 394, WH, 25, 0, 500, 'center')
-  } else if (ci === 2) {
-    beatHead(c, k[0], k[1], op)
-    const pW = eo(pr(cp, 0.02, 0.45))
-    const pErr = eo(pr(cp, 0.34, 0.56))
-    const pC = eo(pr(cp, 0.6, 0.92))
-
-    fade(c, op * (1 - pC * 0.56), () => {
-      rrect(c, 72, 166, 1136, 212, 18, CARD, pErr > 0.3 ? RL : BD, 1.5)
-      tx(c, k[2], 100, 202, RL, 12.5)
-      for (let i = 0; i < 4; i += 1) {
-        const ti = eo(pr(cp, 0.04 + i * 0.06, 0.16 + i * 0.06))
-        fade(c, op * ti * (1 - pC * 0.56), () => {
-          rrect(c, 100 + i * 144, 232, 130, 62, 12, CARD, BD, 1.2)
-          tx(c, k[3 + i], 165 + i * 144, 266, WH, 20, 0, 400, 'center')
-          tx(c, `#${910 + i}`, 165 + i * 144, 284, DIM, 10.5, 1, 700, 'center')
-        })
-      }
-      fade(c, op * pErr * (1 - pC * 0.56), () => {
-        rrect(c, 676, 232, 146, 62, 12, BG_R, RL, 1.8)
-        tx(c, k[7], 749, 264, RL, 20, 0, 500, 'center')
-        tx(c, k[8], 749, 326, RL, 11.5, 1, 700, 'center')
-      })
-      tx(c, k[9], 872, 236, DIM, 11.5)
-      rrect(c, 872, 250, 304, 26, 8, CARD)
-      rrect(c, 872, 250, Math.max(24, 304 * pW), 26, 8, R)
-      tx(c, k[10], 872, 306, RL, 13)
-    })
-
-    fade(c, op * pC, () => {
-      rrect(c, 72, 412, 1136, 212, 18, CARD, BL, 1.6)
-      tx(c, k[11], 100, 448, BL, 12.5)
-      k[12].split(',').forEach((ch, i) => {
-        const ci2 = eo(pr(cp, 0.62 + i * 0.02, 0.72 + i * 0.02))
-        fade(c, op * pC * ci2, () => {
-          rrect(c, 100 + i * 66, 480, 56, 62, 10, CARD, B, 1.4)
-          tx(c, ch, 128 + i * 66, 514, WH, 22, 0, 500, 'center')
-          tx(c, `${i}`, 128 + i * 66, 534, BL, 10, 1, 700, 'center')
-        })
-      })
-      tx(c, k[13], 872, 482, DIM, 11.5)
-      rrect(c, 872, 496, 304, 26, 8, CARD)
-      rrect(c, 872, 496, Math.max(24, 304 * pC), 26, 8, '#F59E0B')
-      tx(c, k[14], 872, 552, SL, 13)
-    })
-  } else if (ci === 3) {
-    beatHead(c, k[0], k[1], op)
-    const pCom = eo(pr(cp, 0.04, 0.36))
-    const pRare = eo(pr(cp, 0.46, 0.64))
-    const pCut = eio(pr(cp, 0.64, 0.84))
-
-    fade(c, op * pCom, () => {
-      rrect(c, 72, 166, 1136, 164, 18, CARD, GL, 1.5)
-      tx(c, k[2], 104, 202, GL, 12.5)
-      ;[k[3], k[4], k[5]].forEach((w, i) => {
-        fade(c, op * eo(pr(cp, 0.06 + i * 0.08, 0.22 + i * 0.08)), () => {
-          rrect(c, 104 + i * 240, 228, 208, 72, 14, BG_G, GL, 1.8)
-          tx(c, `"${w}"`, 208 + i * 240, 274, WH, 26, 0, 500, 'center')
-        })
-      })
-      pill(c, 1018, 250, k[6], GL, BG_G, GL, 12)
-    })
-
-    fade(c, op * pRare, () => {
-      rrect(c, 72, 358, 1136, 236, 18, CARD, S, 1.8)
-      tx(c, k[7], 104, 394, SL, 12.5)
-      const spread = pCut * 56
-      if (pCut < 0.08) {
-        rrect(c, 390, 444, 500, 86, 14, CARD, BD, 1.6)
-        tx(c, `"${k[8]}"`, 640, 498, WH, 34, 0, 500, 'center')
-      } else {
-        lego(c, 360 - spread, 442, 276, 86, S, BG_S, k[9], k[10], true)
-        lego(c, 646 + spread, 442, 250, 86, GL, BG_G, k[11], k[12], false)
-      }
-      if (pCut > 0.05 && pCut < 0.65) {
-        c.save()
-        c.strokeStyle = S
-        c.lineWidth = 3
-        c.shadowColor = S
-        c.shadowBlur = 16
-        c.beginPath()
-        c.moveTo(640, 424)
-        c.lineTo(640, 544)
-        c.stroke()
-        c.restore()
-      }
-    })
-    fade(c, op * eo(pr(cp, 0.78, 0.94)), () => pill(c, 640, 622, k[13], GL, BG_G, GL, 12.5))
-  } else if (ci === 4) {
-    beatHead(c, k[0], k[1], op)
-    const pD = eo(pr(cp, 0.02, 0.32))
-    const pL = eo(pr(cp, 0.36, 0.58))
-    const pOpen = eio(pr(cp, 0.62, 0.86))
-
-    fade(c, op * pD, () => {
-      for (let i = 0; i < 3; i += 1) {
-        const x = 156 + i * 336
-        rrect(c, x, 166, 296, 86, 14, CARD, BD, 1.4)
-        tx(c, k[2 + i * 2], x + 82, 218, WH, 24, 0, 500, 'center')
-        arrow(c, x + 148, 209, x + 188, 209, pD, S, 2.5)
-        pill(c, x + 236, 195, k[3 + i * 2], SL, BG_S, S, 13)
-      }
-    })
-
-    fade(c, op * pL, () => {
-      rrect(c, 108, 304, 420, 296, 20, BG_G, GL, 2)
-      tx(c, k[14], 332, 386, GL, 12, 1, 700, 'center')
-      tx(c, k[15], 332, 444, WH, 20, 1, 700, 'center')
-      const doorW = Math.max(24, 420 * (1 - pOpen * 0.94))
-      rrect(c, 108, 304, doorW, 296, 20, '#161922', S, 2)
-      if (doorW > 180) {
-        tx(c, k[8], 108 + doorW / 2, 412, SL, 13, 1, 700, 'center')
-        tx(c, k[9], 108 + doorW / 2, 466, WH, 32, 0, 500, 'center')
-      }
-
-      rrect(c, 558, 396, 164, 110, 16, BG_R, RL, 1.8)
-      tx(c, k[12], 640, 444, RL, 20, 1, 700, 'center')
-      tx(c, k[13], 640, 478, DIM, 11, 1, 700, 'center')
-
-      fade(c, op * pL * (1 - pOpen * 0.45), () => {
-        rrect(c, 752, 304, 420, 296, 20, '#161922', BD, 1.6)
-        tx(c, k[10], 962, 412, BL, 13, 1, 700, 'center')
-        tx(c, k[11], 962, 466, WH, 32, 0, 500, 'center')
-      })
-    })
-  } else if (ci === 5) {
-    beatHead(c, k[0], k[1], op)
-    const pM = eo(pr(cp, 0.04, 0.48))
-    const pT = eo(pr(cp, 0.62, 0.88))
-
-    fade(c, op * (1 - pT * 0.5), () => {
-      rrect(c, 92, 174, 370, 212, 18, CARD, BL, 1.8)
-      tx(c, k[2], 277, 214, BL, 12.5, 1, 700, 'center')
-      tx(c, k[3], 277, 282, WH, 34, 0, 500, 'center')
-      pill(c, 277, 324, k[4], SL, BG_S, S, 13)
-
-      arrow(c, 476, 280, 796, 280, pM, S, 3.2)
-      pill(c, 636, 240, k[4], WH, S, S, 13)
-
-      rrect(c, 818, 174, 370, 212, 18, BG_R, RL, 1.8)
-      tx(c, k[5], 1003, 214, RL, 12.5, 1, 700, 'center')
-      tx(c, k[6], 1003, 260, DIM, 12, 1, 700, 'center')
-      tx(c, k[7], 1003, 322, RL, 34, 0, 500, 'center')
-
-      pill(c, 470, 412, k[8], GL, BG_G, GL, 12.5)
-      pill(c, 810, 412, k[9], RL, BG_R, RL, 12.5)
-    })
-
-    fade(c, op * pT, () => {
-      rrect(c, 92, 488, 620, 134, 18, BG_G, GL, 2)
-      lock(c, 152, 556, GL)
-      tx(c, k[10], 192, 542, GL, 14)
-      tx(c, k[11], 192, 578, WH, 22, 0, 500)
-
-      rrect(c, 748, 488, 440, 134, 18, CARD, RL, 1.6, 1)
-      tx(c, k[12], 784, 542, RL, 14)
-      tx(c, k[13], 784, 578, RL, 20, 0, 400)
-    })
-  } else if (ci === 6) {
-    beatHead(c, k[0], k[1], op)
-    const p1 = eo(pr(cp, 0.0, 0.16))
-    const p2 = eo(pr(cp, 0.26, 0.42))
-    const shuf = eio(pr(cp, 0.42, 0.66))
-    const p3 = eo(pr(cp, 0.7, 0.88))
-
-    fade(c, op * p1 * (p2 > 0.5 ? 0.55 : 1), () => {
-      rrect(c, 72, 174, 344, 444, 18, CARD, p2 < 0.4 ? BL : BD, p2 < 0.4 ? 2.2 : 1.4)
-      tx(c, k[2], 100, 218, BL, 16)
-      tx(c, k[3], 100, 244, DIM, 11.5)
-      for (let i = 0; i < 3; i += 1) {
-        rrect(c, 98, 286 + i * 94, 292, 68, 12, CARD, B, 1.2)
-        tx(c, k[4 + i], 116, 326 + i * 94, WH, 17, 0, 400)
-      }
-    })
-    arrow(c, 424, 396, 460, 396, p2, S, 2.8)
-
-    fade(c, op * p2 * (p3 > 0.5 ? 0.6 : 1), () => {
-      rrect(c, 468, 174, 344, 444, 18, p3 < 0.5 ? BG_S : CARD, p3 < 0.5 ? S : BD, p3 < 0.5 ? 2.4 : 1.4)
-      tx(c, k[7], 496, 218, SL, 16)
-      tx(c, k[8], 496, 244, DIM, 11.5)
-      ;([[286 + shuf * 188, k[4], S], [380, k[5], BD], [474 - shuf * 188, k[6], GL]] as const).forEach(([ry, txt, col]) => {
-        rrect(c, 494, ry, 292, 68, 12, CARD, col, 1.8)
-        tx(c, txt, 512, ry + 40, WH, 17, 0, 500)
-      })
-      pill(c, 640, 566, k[9], GL, BG_G, GL, 11.5)
-    })
-    arrow(c, 820, 396, 856, 396, p3, GL, 2.8)
-
-    fade(c, op * p3, () => {
-      rrect(c, 864, 174, 344, 444, 18, BG_G, GL, 2.2)
-      tx(c, k[10], 892, 218, GL, 16)
-      tx(c, k[11], 892, 244, DIM, 11.5)
-      rrect(c, 892, 304, 288, 66, 12, CARD, GL, 1.4)
-      tx(c, k[12], 1036, 344, WH, 20, 1, 700, 'center')
-      rrect(c, 892, 396, 198, 66, 12, CARD, S, 1.4)
-      tx(c, k[13], 991, 436, WH, 20, 1, 700, 'center')
-      rrect(c, 1100, 396, 80, 66, 12, 'none', S, 1.6, 1)
-      tx(c, '?', 1140, 436, SL, 20, 1, 700, 'center')
-      pill(c, 1036, 514, k[14], GL, BG_G, GL, 12)
-    })
-  } else if (ci === 7) {
-    beatHead(c, k[0], k[1], op)
-    const pSlide = eio(pr(cp, 0.08, 0.5))
-    const pRect = eo(pr(cp, 0.5, 0.84))
-    const [x0, y0, cw, ch, gx, gy] = [330, 250, 210, 96, 20, 28]
-
-    fade(c, op * pRect, () => {
-      rrect(c, x0 - 26, y0 - 26, cw * 3 + gx * 2 + 52, ch * 2 + gy + 52, 22, CARD, GL, 2.4)
-      box(c, x0 - 66, y0, 2, ch * 2 + gy, BL)
-      tx(c, k[6], x0 - 116, y0 + ch + 10, BL, 22, 1, 700, 'center')
-      tx(c, k[7], x0 - 116, y0 + ch + 32, DIM, 12, 1, 700, 'center')
-      box(c, x0, y0 - 52, cw * 3 + gx * 2, 2, GL)
-      tx(c, `${k[8]} (${k[9]})`, 640, y0 - 66, GL, 16, 1, 700, 'center')
-      pill(c, 640, 566, k[10], GL, BG_G, GL, 12.5)
-    })
-
-    ;['12', '7', '31'].forEach((v, j) => {
-      const cx = x0 + j * (cw + gx)
-      rrect(c, cx, y0, cw, ch, 14, CARD, BD, 1.5)
-      tx(c, v, cx + cw / 2, y0 + 58, WH, 30, 1, 700, 'center')
-    })
-    ;['18', '9'].forEach((v, j) => {
-      const cx = x0 + j * (cw + gx)
-      rrect(c, cx, y0 + ch + gy, cw, ch, 14, CARD, BD, 1.5)
-      tx(c, v, cx + cw / 2, y0 + ch + gy + 58, WH, 30, 1, 700, 'center')
-    })
-    const px = x0 + 2 * (cw + gx)
-    const py = y0 + ch + gy
-    rrect(c, px, py, cw, ch, 14, 'none', FAIN, 1.6, 1)
-    const slideX = px + (1 - pSlide) * 200
-    fade(c, op * cl(pSlide * 3), () => {
-      rrect(c, slideX, py, cw, ch, 14, BG_S, S, 2.4)
-      tx(c, k[4], slideX + cw / 2, py + 50, WH, 26, 1, 700, 'center')
-      tx(c, k[5], slideX + cw / 2, py + 76, SL, 11, 1, 700, 'center')
-    })
-  } else if (ci === 8) {
-    beatHead(c, k[0], k[1], op)
-    const pBug = eo(pr(cp, 0.08, 0.36))
-    const pFix = eo(pr(cp, 0.64, 0.88))
-
-    rrect(c, 84, 174, 560, 412, 18, CARD, BD, 1.5)
-    tx(c, k[2], 116, 214, DIM, 12)
-    for (let i = 0; i < 4; i += 1) {
-      const ry = 242 + i * 80
-      const isBug = i === 0 && pBug > 0.2 && pFix < 0.5
-      const isFix = i === 1 && pFix > 0.2
-      rrect(c, 112, ry, 504, 64, 12, isFix ? BG_G : isBug ? BG_R : CARD, isFix ? GL : isBug ? RL : BD, isFix || isBug ? 2 : 1.2)
-      tx(c, k[3 + i * 3], 148, ry + 41, isFix ? GL : isBug ? RL : BL, 22, 1, 700, 'center')
-      tx(c, k[4 + i * 3], 204, ry + 40, WH, 21, 1, 700)
-      tx(c, k[5 + i * 3], 348, ry + 39, DIM, 15, 0, 300)
-    }
-
-    fade(c, op * pBug * (1 - pFix * 0.58), () => {
-      rrect(c, 730, 198, 468, 166, 18, BG_R, RL, 2)
-      tx(c, k[15], 762, 236, RL, 12)
-      tx(c, k[16], 762, 282, WH, 24, 1, 700)
-      pill(c, 964, 314, k[17], RL, BG_R, RL, 12)
-      arrow(c, 720, 274, 628, 274, pBug, RL, 3)
-    })
-
-    fade(c, op * pFix, () => {
-      rrect(c, 730, 404, 468, 174, 18, BG_G, GL, 2.2)
-      tx(c, k[18], 762, 442, GL, 12)
-      tx(c, k[19], 762, 488, WH, 22, 1, 700)
-      pill(c, 964, 520, k[20], GL, BG_G, GL, 12)
-      arrow(c, 720, 470, 628, 354, pFix, GL, 3.2)
-    })
-  } else {
-    beatHead(c, k[0], k[1], op)
-    const pMask = eo(pr(cp, 0.16, 0.54))
-    const pOut = eo(pr(cp, 0.58, 0.9))
-    const [x0, cw, gx] = [260, 240, 20]
-
-    rrect(c, x0 - 28, 166, cw * 3 + gx * 2 + 56, 178, 18, CARD, BL, 1.8)
-    tx(c, k[2], x0, 198, BL, 12.5)
-    ;[['12', '7', '31'], ['18', '9', '1 (<pad>)']].forEach((row, r) => row.forEach((v, j) => {
-      const isP = r === 1 && j === 2
-      const [cx, cy] = [x0 + j * (cw + gx), 216 + r * 58]
-      rrect(c, cx, cy, cw, 46, 10, isP ? BG_S : CARD, isP ? S : BD, isP ? 2 : 1.2)
-      tx(c, v, cx + cw / 2, cy + 30, isP ? SL : WH, 18, 1, 700, 'center')
-    }))
-
-    fade(c, op * pMask, () => {
-      arrow(c, x0 + cw / 2, 348, x0 + cw / 2, 396, pMask, GL, 2, 1)
-      arrow(c, x0 + 2 * (cw + gx) + cw / 2, 348, x0 + 2 * (cw + gx) + cw / 2, 396, pMask, S, 2.8)
-      rrect(c, x0 - 28, 404, cw * 3 + gx * 2 + 56, 178, 18, CARD, GL, 2)
-      tx(c, k[3], x0, 436, GL, 12.5)
-      ;[['False', 'False', 'False'], ['False', 'False', 'True']].forEach((row, r) => row.forEach((v, j) => {
-        const isT = v === 'True'
-        const [cx, cy] = [x0 + j * (cw + gx), 454 + r * 58]
-        rrect(c, cx, cy, cw, 46, 10, isT ? BG_R : BG_G, isT ? RL : GL, isT ? 2.2 : 1.2)
-        tx(c, `${v}  ·  ${isT ? k[5] : k[4]}`, cx + cw / 2, cy + 30, isT ? RL : GL, 15, 1, 700, 'center')
-      }))
-    })
-    fade(c, op * pOut, () => pill(c, 640, 616, k[6], GL, BG_G, GL, 13))
-  }
-}
-
 const PAL: Record<string, string> = {
   S, SL, B, BL, G, GL, R, RL, W: WH, P: PP, D: DIM, F: FAIN, C: CARD,
   BD, BG: BG_G, BR: BG_R, BS: BG_S, BB: 'rgba(96,165,250,0.14)', Y: '#F59E0B', DK: '#14161D', N: 'none',
@@ -826,12 +413,13 @@ function renderSpec(e: Env, groups: readonly SpecGroup[]) {
 }
 
 const renderers: Record<string, (e: Env) => void> = {
-  'curso-1': renderC1,
+  'curso-1': renderCurso1,
+  'curso-2': renderCurso2,
   'curso-3': renderCurso3,
   'curso-4': renderCurso4,
   'curso-5': renderCurso5,
 }
-const bespokeCueCourses = new Set(['curso-3', 'curso-4', 'curso-5'])
+const bespokeCueCourses = new Set(['curso-1', 'curso-2', 'curso-3', 'curso-4', 'curso-5'])
 
 // ============================================================================
 // Stage Controller
@@ -876,7 +464,7 @@ document.querySelectorAll<HTMLElement>('[data-genai-canvas-stage]').forEach(stag
   } catch { return }
   if (!scenes.length || !cues.length) return
 
-  const drawCourse = renderers[cid] ?? renderC1
+  const drawCourse = renderers[cid] ?? renderCurso1
   const rates = [1, 1.25, 1.5]
   let rIdx = 0
   let vTime = 0

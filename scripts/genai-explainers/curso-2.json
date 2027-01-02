@@ -7,7 +7,7 @@
   "sourceHref": "/genai/curso-2/",
   "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 02 · SIGNIFICADO, MEMORIA Y MÉTRICAS",
   "title": "De letras a significado, memoria secuencial y evaluación",
-  "summary": "Animación Canvas 2.5D narrada paso a paso desde los apuntes del Curso 2 en /genai/curso-2/: de dorsales y One-Hot al mapa de embeddings, clasificar noticias de AG News con EmbeddingBag y offsets, el ciclo PyTorch y modo examen, el orden en N-gramas, Word2Vec/GloVe y el límite de «banco», memoria en RNN/GRU/LSTM, traducción Seq2Seq con Teacher Forcing hasta el cuello de botella y la trampa de la negación en las métricas.",
+  "summary": "Animación Canvas 2.5D narrada paso a paso desde los apuntes del Curso 2 en /genai/curso-2/: de dorsales y One-Hot ciego a coordenadas entrenables nn.Embedding, clasificación AG News con nn.EmbeddingBag y offsets, capa lineal 64×4 y logits, motor PyTorch (Forward/Loss/Backward/Step, CrossEntropyLoss, 6 hiperparámetros, splits y eval+no_grad), orden en N-gramas con ReLU y 4 bugs reales de lab, Word2Vec/GloVe con similitud coseno, desfase silencioso de IDs y los dos muros del vector estático («banco»), memoria secuencial en RNN/GRU/LSTM, traducción Seq2Seq en Multi30K con Teacher Forcing hasta el cuello de botella fijo, y el tribunal de métricas (Perplejidad, P/R/F1, BLEU, ROUGE, METEOR) con la trampa de la negación.",
   "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-2/; no es mi voz personal.",
   "voice": {
     "provider": "ElevenLabs",
@@ -24,206 +24,222 @@
     }
   },
   "audioPath": "/media/ia/genai-curso-2-explainer.mp3",
-  "audioBitrateKbps": 18,
-  "scriptPrompt": "Síntesis pedagógica de 5 guiones elaborados con gpt-6.3-astra (medium) sobre /genai/curso-2/: recorrido pausado de 6 escenas y 18 cues de foco único (~3:20) que motiva cada herramienta desde el problema concreto antes de nombrarla.",
+  "audioBitrateKbps": 48,
+  "scriptPrompt": "Síntesis pedagógica de 5 guiones elaborados con Gemini Neon (medium) sobre /genai/curso-2/ (Problema→Fallo→Solución, Storytelling concreto, Método Feynman, Visual-first 2.5D y Escalera de misiones): recorrido pausado de 6 escenas y 20 cues de foco único con audio CBR 48 kbps.",
   "marcReview": [
-    "Guion maestro integrado a partir de 5 borradores pedagógicos de gpt-6.3-astra (medium) con 1 idea por cue y contexto explícito antes de cada pieza (incluyendo la misión de clasificación AG News antes de EmbeddingBag y offsets).",
-    "Contraste 1:1 con /genai/curso-2/ y Cuaderno Humano: dorsales → One-Hot → nn.Embedding → AG News → nn.EmbeddingBag + offsets [0,2,5] → ciclo PyTorch + eval/no_grad → orden (perro/gato) → trigrama → Word2Vec/GloVe + «banco» → RNN/GRU/LSTM → Seq2Seq + Teacher Forcing + cuello de botella → Perplejidad/BLEU/ROUGE/METEOR + trampa de negación."
+    "Guion maestro integrado a partir de 5 borradores pedagógicos de Gemini Neon (medium) con 1 foco visual por cue, continuidad directa desde los dorsales de Curso 01 y doble puente hacia Curso 03 («banco» estático + cuello de botella Seq2Seq).",
+    "Contraste 1:1 con /genai/curso-2/ y Cuaderno Humano: One-Hot (50.000 dims) → nn.Embedding (hiperparámetro vs parámetros) → AG News (1–4 → 0–3) + nn.EmbeddingBag + offsets [0, 2, 5] → Lineal 64×4 + logits/argmax → ciclo PyTorch (zero_grad, CrossEntropyLoss, backward, clip_grad_norm_, step, scheduler.step) → soberbia 80 % (95 % vs 99 %) → 6 hiperparámetros → Train/Val (mejor checkpoint)/Test + eval/no_grad → orden (perro/gato) + trigrama + concat 2×20→40 + ReLU + greedy/miopía + 4 bugs reales → Word2Vec (CBOW/Skip-gram) + GloVe + coseno + desfase IDs + 2 muros («el café está ___» y «banco») → RNN (Valencia) + GRU/LSTM (3 puertas + cell state) + Seq2Seq Multi30K (Teacher Forcing) + cuello fijo (40 palabras → 1 post-it) → Perplejidad sin <pad> + P/R/F1 + BLEU/ROUGE/METEOR + trampa de negación."
   ],
   "scenes": [
     {
-      "id": "mapa-palabras",
+      "id": "embeddings-agnews",
       "index": "01",
-      "label": "Mapa",
-      "kicker": "ESCENA 01 · DEL DORSAL AL SIGNIFICADO",
-      "title": "De dorsales y One-Hot ciego a un mapa de embeddings",
-      "badge": "ID → ONE-HOT → EMBEDDING"
-    },
-    {
-      "id": "redaccion-noticias",
-      "index": "02",
-      "label": "Noticias",
-      "kicker": "ESCENA 02 · UNA MISIÓN REAL CON AG NEWS",
-      "title": "Clasificar noticias enteras con EmbeddingBag y offsets",
-      "badge": "AG NEWS · EMBEDDINGBAG · OFFSETS"
+      "label": "Embeddings",
+      "kicker": "ESCENA 01 · SIGNIFICADO Y AG NEWS",
+      "title": "De One-Hot ciego a coordenadas GPS y tu primer clasificador con AG News",
+      "badge": "ONE-HOT → EMBEDDINGBAG · 64×4"
     },
     {
       "id": "motor-pytorch",
-      "index": "03",
+      "index": "02",
       "label": "Motor",
-      "kicker": "ESCENA 03 · APRENDER DEL ERROR Y EXAMINAR",
-      "title": "Ciclo PyTorch de 4 pasos y modo examen seguro",
+      "kicker": "ESCENA 02 · SALA DE MÁQUINAS PYTORCH",
+      "title": "Ciclo de 4 pasos, Cross-Entropy, 6 hiperparámetros y modo examen",
       "badge": "FORWARD · LOSS · EVAL · NO_GRAD"
     },
     {
-      "id": "orden-contexto",
-      "index": "04",
-      "label": "Contexto",
-      "kicker": "ESCENA 04 · EL ORDEN Y APRENDER LEYENDO",
-      "title": "Por qué importa el orden, N-gramas, Word2Vec, GloVe y «banco»",
-      "badge": "N-GRAMA · WORD2VEC · GLOVE"
+      "id": "orden-ngramas",
+      "index": "03",
+      "label": "N-gramas",
+      "kicker": "ESCENA 03 · CUANDO EL ORDEN IMPORTA",
+      "title": "Trigrama neuronal, concatenación con ReLU y 4 bugs reales de lab",
+      "badge": "TRIGRAMA · 2×20→40 · 4 BUGS"
     },
     {
-      "id": "memoria-traduccion",
+      "id": "word2vec-glove",
+      "index": "04",
+      "label": "Contexto",
+      "kicker": "ESCENA 04 · EMBEDDINGS SIN ETIQUETAS",
+      "title": "Word2Vec, GloVe, desfase de IDs y los dos muros del vector fijo",
+      "badge": "WORD2VEC · GLOVE · «BANCO»"
+    },
+    {
+      "id": "memoria-seq2seq",
       "index": "05",
       "label": "Memoria",
-      "kicker": "ESCENA 05 · RECORDAR PARA TRADUCIR",
-      "title": "RNN, puertas GRU/LSTM, Seq2Seq, Teacher Forcing y cuello de botella",
+      "kicker": "ESCENA 05 · MEMORIA SECUENCIAL Y TRADUCCIÓN",
+      "title": "RNN, puertas GRU/LSTM, Seq2Seq Multi30K y el cuello de botella fijo",
       "badge": "RNN · LSTM · SEQ2SEQ → C03"
     },
     {
       "id": "tribunal-metricas",
       "index": "06",
       "label": "Métricas",
-      "kicker": "ESCENA 06 · LA PRUEBA DE LA VERDAD",
-      "title": "Evaluar texto libre y la trampa de la negación",
-      "badge": "PPL · BLEU · ROUGE · METEOR"
+      "kicker": "ESCENA 06 · EVALUAR TEXTO LIBRE",
+      "title": "El tribunal de las métricas y la trampa de la negación",
+      "badge": "PPL · F1 · BLEU · ROUGE · METEOR"
     }
   ],
   "cues": [
     {
       "id": "c01",
-      "sceneId": "mapa-palabras",
-      "focus": "dorsales-pregunta",
-      "tag": "IDS · CURSO 01",
-      "display": "En el Curso 01 dimos un dorsal a cada palabra: gato = 0, perro = 1, casa = 2. Si juntaras dos porque son animales, elegirías gato y perro; para la máquina esa relación aún no existe.",
-      "spoken": "En el curso anterior dimos un dorsal a cada palabra: gato, perro y casa. Si tuvieras que juntar dos porque son animales, elegirías gato y perro. Pero para una máquina, esa relación todavía no existe."
+      "sceneId": "embeddings-agnews",
+      "focus": "onehot-a-embedding",
+      "tag": "ONE-HOT → EMBEDDING",
+      "display": "De dorsales (C01) a One-Hot: 50.000 casillas con 49.999 ceros donde «gato», «perro» y «casa» equidistan. nn.Embedding aprende coordenadas densas: tamaño = hiperparámetro, valores = parámetros.",
+      "spoken": "En el curso anterior dejamos cada palabra con un dorsal entero. One Hot quitaba ese orden falso usando cincuenta mil casillas con un solo uno, pero deja a gato igual de lejos de perro que de casa. Un embedding cambia eso por coordenadas GPS densas de veinte, sesenta y cuatro o setecientos sesenta y ocho decimales: tú eliges el tamaño, la red aprende los valores."
     },
     {
       "id": "c02",
-      "sceneId": "mapa-palabras",
-      "focus": "one-hot",
-      "tag": "ONE-HOT",
-      "display": "Con One-Hot cada palabra enciende una casilla distinta: [1, 0, 0], [0, 1, 0], [0, 0, 1]. Evita el orden falso, pero «gato» queda igual de lejos de «perro» que de «casa».",
-      "spoken": "Para evitar que un número parezca mayor que otro, encendemos una casilla distinta por palabra. Se llama One Hot. Pero mira las distancias: gato queda exactamente igual de lejos de perro que de casa."
+      "sceneId": "embeddings-agnews",
+      "focus": "embeddingbag-offsets",
+      "tag": "AG NEWS · EMBEDDINGBAG",
+      "display": "Misión AG News: 4 temas (Mundo, Deportes, Negocios, Ciencia/Tech; 1–4 → 0–3). Sin <pad>, nn.EmbeddingBag junta [4, 9], [7, 1, 5] y [8] usando offsets = [0, 2, 5] y saca 1 vector por noticia.",
+      "spoken": "Pongamos esas coordenadas a trabajar clasificando noticias de A Ge News en cuatro temas: Mundo, Deportes, Negocios y Ciencia y Tecnología, pasando sus etiquetas a cero hasta tres. Sin añadir relleno pad, EmbeddingBag pega los titulares en una sola fila, marca con offsets cero, dos y cinco dónde empieza cada uno y los promedia en un vector por noticia."
     },
     {
       "id": "c03",
-      "sceneId": "mapa-palabras",
-      "focus": "embedding-mapa",
-      "tag": "NN.EMBEDDING",
-      "display": "Un embedding asigna a cada palabra coordenadas entrenables en un mapa. Mientras aprende, «gato» y «perro» acaban juntos y «casa» se queda lejos.",
-      "spoken": "Imagina ahora un mapa donde cada palabra tiene coordenadas que la red puede mover mientras aprende. Esas coordenadas se llaman embeddings. Así, gato y perro acaban juntos y casa se queda lejos."
+      "sceneId": "embeddings-agnews",
+      "focus": "lineal-logits-argmax",
+      "tag": "LINEAL 64×4 · LOGITS",
+      "display": "Flujo mínimo: vector de noticia (64) → Capa Lineal (64 × 4) → 4 logits crudos (puntuaciones sin normalizar, aún no probabilidades) → argmax elige la sección ganadora sin softmax.",
+      "spoken": "Ese vector resumen de sesenta y cuatro números entra en una capa lineal de sesenta y cuatro por cuatro que devuelve cuatro puntuaciones crudas llamadas loyits. Ojo: todavía no son probabilidades. Para elegir la sección ganadora basta aplicar argmax sin pasar por softmax. Pero con pesos al azar falla casi todo: ¿cómo aprende a corregirlos?"
     },
     {
       "id": "c04",
-      "sceneId": "redaccion-noticias",
-      "focus": "mision-agnews",
-      "tag": "AG NEWS · MISIÓN",
-      "display": "Al principio los puntos están al azar. Para que la red sepa cómo moverlos le damos un trabajo real (AG News): clasificar noticias en Mundo, Deportes, Negocios o Ciencia y Tecnología.",
-      "spoken": "Pero al principio esos puntos están colocados al azar. ¿Cómo sabe la red hacia dónde moverlos? Vamos a darle un trabajo real: clasificar noticias en cuatro secciones: Mundo, Deportes, Negocios o Ciencia y Tecnología."
+      "sceneId": "motor-pytorch",
+      "focus": "ciclo-pytorch",
+      "tag": "CICLO PYTORCH",
+      "display": "Bucle canónico PyTorch: optimizer.zero_grad() → Forward (logits crudos a CrossEntropyLoss) → loss.backward() → clip_grad_norm_(1.0) → optimizer.step() → scheduler.step().",
+      "spoken": "Este clasificador tan simple deja limpio el motor de PyTorch. Primero zero grad borra gradientes viejos para que no se acumulen. Forward entrega loyits crudos directos a Cross Entropy Loss, sin softmax previo porque ya lo aplica dentro. Luego backward reparte culpas, clip grad norm frena picos, optimizer step mueve los pesos y al cierre de época no olvides scheduler step."
     },
     {
       "id": "c05",
-      "sceneId": "redaccion-noticias",
-      "focus": "embedding-bag",
-      "tag": "NN.EMBEDDINGBAG",
-      "display": "Una noticia de 40 palabras produce 40 vectores. Para elegir su sección necesitamos un único resumen: nn.EmbeddingBag calcula su media y entrega 1 vector por noticia.",
-      "spoken": "Si una noticia tiene cuarenta palabras, obtenemos cuarenta vectores. Para elegir su sección necesitamos un único resumen. EmbeddingBag calcula la media de todas sus palabras y entrega un solo vector por noticia."
+      "sceneId": "motor-pytorch",
+      "focus": "crossentropy-soberbia",
+      "tag": "CASTIGA LA SOBERBIA",
+      "display": "¿Por qué CrossEntropyLoss y no solo accuracy? Dos modelos con 80 % de aciertos difieren en confianza: acertar al 95 % da pérdida diminuta; fallar seguro al 99 % recibe un castigo enorme.",
+      "spoken": "¿Por qué no entrenamos mirando solo el porcentaje de aciertos? Porque dos modelos con un ochenta por ciento de aciertos pueden calibrar opuesto. Si aciertas estando seguro al noventa y cinco por ciento, la pérdida es diminuta; pero si fallas seguro al noventa y nueve por ciento de la opción falsa, recibes un castigo enorme. Castiga la soberbia."
     },
     {
       "id": "c06",
-      "sceneId": "redaccion-noticias",
-      "focus": "offsets",
-      "tag": "OFFSETS = [0, 2, 5]",
-      "display": "Las noticias tienen longitudes distintas. Sin añadir <pad>, pegamos tres noticias en una sola fila [4, 9, 7, 1, 5, 8] y offsets = [0, 2, 5] marca en qué posición empieza cada una.",
-      "spoken": "Además, cada noticia tiene una longitud distinta. En vez de rellenar los huecos con padding, pegamos tres noticias en una sola fila y marcamos en qué posición empieza cada una: cero, dos y cinco. Esas marcas se llaman offsets."
+      "sceneId": "motor-pytorch",
+      "focus": "seis-hiperparametros",
+      "tag": "6 HIPERPARÁMETROS",
+      "display": "6 mandos antes de entrenar: Batch size (ruido vs GPU), Epoch (under/overfitting), Learning rate (rebota vs lento), Optimizador (SGD/AdamW), Gradient clipping y Scheduler (ajuste fino).",
+      "spoken": "Antes de arrancar calibras seis hiperparámetros, los mandos del horno frente a la receta aprendida. Batch size fija cuántos ejemplos miras por paso; las épocas equilibran quedarse corto o memorizar de más; learning rate ajusta el paso para no rebotar; el optimizador, ese ge de o Adam doble uve, adapta la bajada; clipping frena sobresaltos y el scheduler afina al final."
     },
     {
       "id": "c07",
       "sceneId": "motor-pytorch",
-      "focus": "ciclo-pytorch",
-      "tag": "CICLO DE 4 PASOS",
-      "display": "Al principio la red adivina. Repite 4 pasos: Forward puntúa las 4 secciones (logits), Loss mide el error (CrossEntropyLoss), Backward calcula qué pesos fallaron y Step los ajusta.",
-      "spoken": "Al principio la red prácticamente adivina. Puntúa las cuatro secciones, mide cuánto se ha equivocado, calcula qué pesos causaron el error y los ajusta un poquito. Vuelta tras vuelta: forward, loss, backward y step."
+      "focus": "splits-modo-examen",
+      "tag": "TRAIN · VAL · TEST",
+      "display": "Train (pesos y vocabulario) · Validation (elige mejor checkpoint, no la última época) · Test (solo al final). Al evaluar, siempre juntas: model.eval() + with torch.no_grad():.",
+      "spoken": "Para examinar sin trampas dividimos los datos en tres cajas. Train entrena pesos y crea el vocabulario; validación elige el mejor checkpoint porque la última época suele sobreajustar; y test queda sellado hasta el final. Al evaluar, combina siempre las dos órdenes juntas: model eval apaga Dropout y fija Batch Norm, y torch no grad desactiva los gradientes ahorrando memoria."
     },
     {
       "id": "c08",
-      "sceneId": "motor-pytorch",
-      "focus": "modo-examen",
-      "tag": "EVAL() + NO_GRAD()",
-      "display": "Acertar noticias ya vistas podría ser memoria. En el examen con noticias nuevas (Test), combinamos model.eval() (estabiliza Dropout) y torch.no_grad() (apaga los gradientes).",
-      "spoken": "Acertar noticias que ya vio podría ser simple memoria. Llegado el examen con noticias nuevas, combinamos dos órdenes: model eval estabiliza las capas y torch no grad evita guardar los cálculos de aprendizaje."
+      "sceneId": "orden-ngramas",
+      "focus": "orden-trigrama",
+      "tag": "ORDEN · TRIGRAMA",
+      "display": "«El perro persigue al gato» ≠ «El gato persigue al perro». Un modelo de lenguaje clasifica entre 50.000 palabras sin etiquetas: en «hoy quiero aprender algo nuevo», [hoy, quiero] → aprender.",
+      "spoken": "Pero promediar borra el orden: el perro persigue al gato y el gato persigue al perro cuentan historias opuestas pero dan el mismo vector. En un modelo de lenguaje elegimos entre cincuenta mil palabras sin etiquetas manuales, usando la siguiente palabra como objetivo. Sobre hoy quiero aprender algo nuevo, un trigrama aprende que hoy quiero predice aprender, y quiero aprender predice algo."
     },
     {
       "id": "c09",
-      "sceneId": "orden-contexto",
-      "focus": "orden-perdido",
-      "tag": "EL ORDEN IMPORTA",
-      "display": "«El perro persigue al gato» y «El gato persigue al perro» tienen las mismas palabras: al promediarlas producen el mismo vector, aunque cambie por completo quién persigue a quién.",
-      "spoken": "Pero al promediar las palabras hemos borrado algo fundamental. Escucha: el perro persigue al gato. Ahora al revés: el gato persigue al perro. Producen el mismo promedio, pero la historia cambió por completo."
+      "sceneId": "orden-ngramas",
+      "focus": "concat-relu-greedy",
+      "tag": "CONCAT · RELU · MIOPE",
+      "display": "Con orden concatenamos: 2 × 20 → vector de 40 → Lineal + ReLU (sin no linealidad, 10 capas equivalen a 1). Greedy decoding (argmax) tiende a repetirse y la ventana fija es miope.",
+      "spoken": "Para conservar el orden concatenamos los dos embeddings de veinte en un vector de cuarenta y aplicamos una capa lineal con Relu, que deja positivos y anula negativos; sin esa bisagra no lineal, diez capas equivaldrían a una sola. Al generar siempre con argmax, llamado greedy decoding, el texto suele repetirse, y la ventana fija olvida el inicio del párrafo."
     },
     {
       "id": "c10",
-      "sceneId": "orden-contexto",
-      "focus": "trigrama",
-      "tag": "N-GRAMA · TRIGRAMA",
-      "display": "Para respetar el orden jugamos a predecir la siguiente palabra: [hoy, quiero] → aprender y [quiero, aprender] → algo. Un trigrama mira 2 pistas, pero al avanzar pierde el inicio.",
-      "spoken": "Para respetar el orden cambiamos de juego: adivinar la siguiente palabra. Hoy quiero… aprender. Un trigrama mira las dos palabras anteriores en orden y luego avanza a quiero aprender… para predecir algo. El problema es que al avanzar pierde lo que quedó atrás."
+      "sceneId": "orden-ngramas",
+      "focus": "cuatro-bugs-ngramas",
+      "tag": "4 BUGS REALES DE LAB",
+      "display": "Errata de los labs de N-gramas: ① generación leyendo tokens originales sin inyectar lo generado; ② llamar «2gram» a un trigrama; ③ olvidar scheduler.step(); ④ relleno circular falso.",
+      "spoken": "Antes de subir de arquitectura, cuatro bugs reales cazados en los laboratorios de ene gramas. Primero: generar leyendo siempre los tokens originales sin inyectar la palabra nueva. Segundo: llamar dos gram a dos pistas de contexto, cuando es un trigrama. Tercero: olvidar scheduler step dentro del bucle. Y cuarto: completar lotes con relleno circular pegando el inicio del documento."
     },
     {
       "id": "c11",
-      "sceneId": "orden-contexto",
-      "focus": "word2vec-glove",
-      "tag": "WORD2VEC · GLOVE",
-      "display": "Podemos aprender el mapa sin etiquetar nada a mano: Word2Vec adivina la palabra escondida por sus vecinos («El ___ duerme tranquilo» → gato) y GloVe cuenta frecuencias conjuntas en todo el corpus.",
-      "spoken": "Podemos aprovechar millones de textos sin etiquetar para aprender nuestro mapa. Word to Vec tapa una palabra y la adivina por sus vecinos, como en: el hueco duerme tranquilo. Y GloVe cuenta cuántas veces aparecen juntas las palabras en todos los textos."
+      "sceneId": "word2vec-glove",
+      "focus": "word2vec-cbow-skipgram",
+      "tag": "WORD2VEC · CBOW / SKIP",
+      "display": "Aprender un mapa sin etiquetas mirando atrás y delante: Word2Vec entrena CBOW ([el, duerme, tranquilo] → gato) o Skip-gram (gato → vecinos), descarta la cabeza y conserva la tabla.",
+      "spoken": "¿Hace falta aprender embeddings desde cero en cada tarea pequeña? Word to Vec demuestra que no, usando millones de textos sin etiquetas y mirando atrás y delante. En Ce Bow los vecinos el, duerme y tranquilo adivinan el centro, gato; en Skip gram es al revés. Al acabar tiras la capa predictora y te quedas con la tabla de coordenadas."
     },
     {
       "id": "c12",
-      "sceneId": "orden-contexto",
-      "focus": "banco-fijo",
-      "tag": "VECTOR ESTÁTICO",
-      "display": "Pero este mapa asigna un único punto fijo por palabra: «banco» tiene exactamente las mismas coordenadas en un parque que en una hipoteca. Necesitamos seguir el hilo de la frase.",
-      "spoken": "Pero ese mapa tiene un límite. Puedes sentarte en un banco del parque o pedir una hipoteca en un banco. Con un embedding estático, en ambos casos acabas en el mismo punto fijo. Necesitamos seguir el hilo de cada frase."
+      "sceneId": "word2vec-glove",
+      "focus": "glove-coseno-desfase",
+      "tag": "GLOVE · COSENO · DESFASE",
+      "display": "GloVe usa co-ocurrencia global (en AG News puedes congelar o descongelar) y similitud coseno (1 = igual, 0 = 90°). Trampa real: insertar <unk>/<pad> sin realinear desplaza cada fila sin error.",
+      "spoken": "Glov construye un censo global de qué palabras aparecen juntas en todo el corpus; puedes cargarlo en A Ge News congelado o descongelado y medir cercanía con similitud coseno, uno si apuntan igual y cero si son perpendiculares. Ojo con una trampa silenciosa: si añades desconocido o pad al inicio sin realinear la matriz, cada palabra hereda el vector de otra sin error."
     },
     {
       "id": "c13",
-      "sceneId": "memoria-traduccion",
-      "focus": "rnn-libreta",
-      "tag": "RNN · ESTADO OCULTO",
-      "display": "Una RNN lee palabra a palabra actualizando una libreta (estado oculto), pero en «El gato que adoptó mi vecina… en Valencia no quiere comer» el recuerdo del inicio se apaga.",
-      "spoken": "Una red recurrente supera la ventana fija leyendo palabra por palabra con una pequeña libreta mental. Pero en una frase larga como: el gato que adoptó mi vecina en Valencia no quiere comer, el recuerdo del principio se va apagando."
+      "sceneId": "word2vec-glove",
+      "focus": "limites-estatico-banco",
+      "tag": "DOS MUROS · BANCO",
+      "display": "Dos muros que abren Curso 03: ① parecido contextual ≠ sinónimo («caliente»/«frío» y «grande»/«pequeño» en «el café está ___»); ② 1 vector fijo para «banco» en un parque y en una hipoteca.",
+      "spoken": "Aun bien alineados, chocan contra dos muros que abren el Curso tres. Primero: compartir contexto no implica ser sinónimo; caliente y frío, o grande y pequeño, completan la frase el café está, seguido de un espacio, y acaban vecinos siendo opuestos. Segundo: un único vector estático. La palabra banco guarda las mismas coordenadas en un parque que en una hipoteca."
     },
     {
       "id": "c14",
-      "sceneId": "memoria-traduccion",
-      "focus": "gru-lstm",
-      "tag": "GRU · LSTM",
-      "display": "GRU y LSTM añaden puertas aprendidas para borrar o conservar información; LSTM suma además una cinta transportadora (estado de celda) que lleva «no» intacto hasta «comer».",
-      "spoken": "Para no olvidar esa palabra clave, las redes GRU y LSTM añaden puertas que aprenden qué borrar y qué conservar. Además, LSTM incorpora una cinta transportadora superior que lleva la palabra no intacta hasta llegar a comer."
+      "sceneId": "memoria-seq2seq",
+      "focus": "rnn-desvanecimiento",
+      "tag": "RNN · DESVANECIMIENTO",
+      "display": "Una RNN lee palabra a palabra con pesos compartidos y estado oculto. En «El gato que adoptó mi vecina el verano pasado en Valencia no quiere comer», el gradiente se desvanece (o explota).",
+      "spoken": "Para superar la ventana fija, una red recurrente lee palabra a palabra con los mismos pesos arrastrando una libreta llamada estado oculto. Pero escucha esta frase: el gato que adoptó mi vecina el verano pasado en Valencia no quiere comer. Al viajar hacia atrás por tantos pasos, el gradiente se desvanece olvidando el no, o explota si falta recorte de gradiente."
     },
     {
       "id": "c15",
-      "sceneId": "memoria-traduccion",
-      "focus": "seq2seq-tf",
-      "tag": "SEQ2SEQ · TEACHER FORCING",
-      "display": "Para traducir (Multi30K), un Encoder resume la frase y un Decoder escribe palabra a palabra. Al entrenar, si falla («perro» por «gato»), Teacher Forcing le da «gato» para no arrastrar el error.",
-      "spoken": "Con esa memoria podemos traducir del inglés al alemán. Un encóder lee la frase completa y pasa su resumen a un decóder, que escribe palabra a palabra. Al entrenar, si falla y escribe perro en vez de gato, Teacher Forcing le da gato para no arrastrar el error; en producción ya escribe solo."
+      "sceneId": "memoria-seq2seq",
+      "focus": "gru-lstm-puertas",
+      "tag": "GRU Y LSTM · PUERTAS",
+      "display": "GRU añade válvulas sobre 1 estado (ligera y rápida). LSTM suma al hidden state una cinta transportadora (cell state) con 3 puertas —olvido, entrada y salida— llevando «no» hasta «comer».",
+      "spoken": "Para frenar ese olvido llegan las puertas aprendidas. Ge Erre U añade válvulas sobre un único estado oculto y es más ligera y rápida. Ele Ese Te Eme suma un doble canal: además del corto plazo añade una cinta transportadora llamada sel state con tres puertas, olvido, entrada y salida, llevando el no intacto hasta comer."
     },
     {
       "id": "c16",
-      "sceneId": "memoria-traduccion",
-      "focus": "cuello-botella",
-      "tag": "CUELLO DE BOTELLA",
-      "display": "Aun así queda un muro: resumir 40 palabras en un solo pósit de tamaño fijo hace perder detalles. Romper ese cuello de botella dispara la Atención en el Curso 03.",
-      "spoken": "Todavía queda un límite. Imagina resumir cuarenta palabras en un solo pósit de tamaño fijo: cuanto más larga es la frase, más detalles se pierden por el camino. Romper ese cuello de botella es lo que dispara la atención en el próximo curso."
+      "sceneId": "memoria-seq2seq",
+      "focus": "seq2seq-teacher-forcing",
+      "tag": "SEQ2SEQ · TEACHER FORCING",
+      "display": "Seq2Seq en Multi30K (EN → DE): Encoder LSTM lee inglés; Decoder genera alemán (<bos> → <eos>). En train, Teacher Forcing da el token real previo (evita bola de nieve); en inferencia va solo.",
+      "spoken": "Con estas celdas montamos un traductor Seq to Seq en Multi treinta ka, del inglés al alemán, con longitudes distintas. El codificador lee la frase inglesa y el decodificador escribe alemán paso a paso desde inicio hasta fin. Al entrenar usamos Teacher Forcing, entregando el token real previo para evitar una bola de nieve; en producción escribe autorregresivamente sobre sus propias salidas."
     },
     {
       "id": "c17",
-      "sceneId": "tribunal-metricas",
-      "focus": "cuatro-metricas",
-      "tag": "PPL · BLEU · ROUGE · METEOR",
-      "display": "«El coche es rápido» y «El automóvil es veloz» dicen lo mismo con palabras distintas. Perplejidad mide sorpresa, BLEU precisión, ROUGE cobertura y METEOR alinea sinónimos.",
-      "spoken": "¿Y cómo ponemos nota a un texto libre si el coche es rápido y el automóvil es veloz dicen lo mismo? Existen varias brújulas: la perplejidad mide cuánto sorprende el texto, BLEU evalúa precisión, Rush cobertura y METEOR alinea sinónimos."
+      "sceneId": "memoria-seq2seq",
+      "focus": "cuello-botella-seq2seq",
+      "tag": "CUELLO FIJO → CURSO 03",
+      "display": "Muro final de Seq2Seq clásico: comprimir toda la frase en 1 único vector fijo (40 palabras → 1 post-it). Romper este cuello de botella es lo que dispara la Atención en Curso 03.",
+      "spoken": "Pero este traductor clásico choca contra un muro físico. Aunque la frase inglesa tenga cuarenta palabras llenas de matices, el codificador debe comprimirla entera en un único vector fijo, como resumir un párrafo en un solo pósit. Romper este cuello de botella para consultar cada palabra original es exactamente lo que dispara la atención en el Curso tres."
     },
     {
       "id": "c18",
       "sceneId": "tribunal-metricas",
-      "focus": "choque-negacion",
-      "tag": "LEE SALIDAS REALES",
-      "display": "«El paciente tiene fiebre» frente a «El paciente no tiene fiebre»: casi todas las palabras coinciden, pero dice lo opuesto. Las métricas son una brújula; nunca sustituyen leer salidas reales.",
-      "spoken": "Pero fíjate en esto. El paciente tiene fiebre. El paciente no tiene fiebre. Casi todas las palabras coinciden y, sin embargo, el significado se ha invertido por completo. Las métricas son una brújula; nunca sustituyen leer salidas reales."
+      "focus": "texto-libre-perplejidad",
+      "tag": "PERPLEJIDAD",
+      "display": "Texto libre: «el coche es rápido» = «el automóvil es veloz». Perplejidad = exp(loss media): cuántas opciones duda por token (menor = mejor; mismo tokenizador, mismos datos y sin <pad>).",
+      "spoken": "Antes de pasar al siguiente curso, ¿cómo evalúas texto libre si el coche es rápido y el automóvil es veloz valen igual? La perplejidad, exponencial de la pérdida media, indica entre cuántas opciones duda el modelo por palabra: menor es mejor. No mide veracidad y solo puedes compararla con el mismo tokenizador, los mismos datos y excluyendo pad."
+    },
+    {
+      "id": "c19",
+      "sceneId": "tribunal-metricas",
+      "focus": "prf1-bleu-rouge-meteor",
+      "tag": "F1 · BLEU · ROUGE · METEOR",
+      "display": "«el gato duerme tranquilo» vs «el gato»: Precisión 2/2 (100 %), Recall 2/4 (50 %), F1 equilibra. BLEU (n-gramas 1–4, recorta repeticiones), ROUGE (1/2/L/S) y METEOR (sinónimos y raíces).",
+      "spoken": "Frente a una referencia como el gato duerme tranquilo, responder solo el gato da cien por cien de precisión pero cincuenta de cobertura o ricol; efe uno equilibra ambos. Sobre esa base actúan tres jueces: BLEU mide precisión de ene gramas de uno a cuatro recortando repeticiones como gato gato gato; Ruch mide cobertura en resúmenes con variantes uno, dos, ele y ese; y Meteor alinea sinónimos y raíces."
+    },
+    {
+      "id": "c20",
+      "sceneId": "tribunal-metricas",
+      "focus": "negacion-puente-c03",
+      "tag": "NEGACIÓN · BRÚJULA ≠ VERDAD",
+      "display": "«El paciente tiene fiebre» vs «El paciente no tiene fiebre»: casi iguales en n-gramas → BLEU/ROUGE altísimos diciendo lo opuesto. Brújula ≠ verdad: lee salidas reales. Siguiente: Atención (C03).",
+      "spoken": "Pero nunca confundas una brújula con la verdad. Compara el paciente tiene fiebre con el paciente no tiene fiebre: comparten casi todos sus ene gramas y sacan nota altísima en BLEU y en Ruch diciendo lo contrario. Las métricas comparan experimentos, nunca sustituyen leer salidas reales. Así llegamos al Curso tres listos para romper el vector fijo de banco y el pósit del traductor."
     }
   ]
 }

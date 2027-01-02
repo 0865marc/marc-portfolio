@@ -7,7 +7,7 @@
   "sourceHref": "/genai/curso-2/",
   "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 02 · SIGNIFICADO, MEMORIA Y MÉTRICAS",
   "title": "De letras a significado, memoria secuencial y evaluación",
-  "summary": "Animación Canvas 2.5D narrada paso a paso desde los apuntes del Curso 2 en /genai/curso-2/: de dorsales y One-Hot al mapa de embeddings, clasificar noticias de AG News con EmbeddingBag y offsets, el ciclo PyTorch y modo examen, el orden en N-gramas, Word2Vec/GloVe y el límite de «banco», memoria en RNN/GRU/LSTM, traducción Seq2Seq con Teacher Forcing hasta el cuello de botella y la trampa de la negación en las métricas.",
+  "summary": "Animación Canvas 2.5D narrada paso a paso desde los apuntes del Curso 2 en /genai/curso-2/: de dorsales y One-Hot ciego a coordenadas entrenables nn.Embedding, clasificación AG News con nn.EmbeddingBag y offsets, capa lineal 64×4 y logits, motor PyTorch (Forward/Loss/Backward/Step, CrossEntropyLoss, 6 hiperparámetros, splits y eval+no_grad), orden en N-gramas con ReLU y 4 bugs reales de lab, Word2Vec/GloVe con similitud coseno, desfase silencioso de IDs y los dos muros del vector estático («banco»), memoria secuencial en RNN/GRU/LSTM, traducción Seq2Seq en Multi30K con Teacher Forcing hasta el cuello de botella fijo, y el tribunal de métricas (Perplejidad, P/R/F1, BLEU, ROUGE, METEOR) con la trampa de la negación.",
   "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-2/; no es mi voz personal.",
   "voice": {
     "provider": "ElevenLabs",
@@ -16,240 +16,258 @@
     "voiceLabel": "Ricky · Español (ElevenLabs)"
   },
   "audio": "/media/ia/genai-curso-2-explainer.mp3",
-  "audioBitrateKbps": 18,
-  "audioBytes": 696558,
-  "durationSeconds": 314.03,
+  "audioBitrateKbps": 48,
+  "audioBytes": 3351260,
+  "durationSeconds": 558.44,
   "envelopeFps": 15,
-  "envelope": "9tvo8mxecujgktzwi611117mxspi6xvuraaizqqg9nnllcnniegb61000005glpcdyn900000durjwrb100dr3rf5ab4000011138z8zrzwcco3nkbznezyl30ln6hbjsokhsxtwo321222zzl5tpswsg48aqvf6wtp3rncjb50000000000tnihjlsurzu5purg30100jz5vorss2szraxnlqryquu86gg39j61000000000mnpjm7xsgezxuzzwmm4mtz27kfhbxzd7rzwduxf1111110mzoouozrtq5szudhc4rfzjjb4hzwq5qm2msh5pkldada2000000016grdzyptha200001hxphgapuc23100000000fwwuzxzwvamf3zp6he8430000000hfzu4v9izmxm765t52rrxxqblgcwyrhjpw6clc8j2zzmopf6000dnmeil768610000000000hzzl7ruurqxzvxtsolkzv7wjplil3rtthfltrnwm711111100syu9rznoovrusb3dqkffyvc1000005rztookjuzsjihkpldkad7othed510000000000006t5xbaziotzpvf3idxursona0hsnoref9743000000001ss4wrf406lizv4onekzpoxsmodstul5vzrbrm7ckapk4kj4h7mhnto6d954000000011110wzztkur4w8iuyzm9m71qzr9tgbi73sujjrq7ltdicbkk4ut520000000009xzv9lqyslcsvs70000gp2eokuqmoomqfbe9652000000000005mzmucquxhsvu9lixm7nhpoka72000007rec8j9xqoximp2osbgph4nvidh8g38wkd96400000000gswoltofcdofjqf2tpa530eonfzi2tvc7in1lwsj3kpo6qhlqq9jtnd81000000000006mzzvximu5ir6kur5fqqzubnblxsqxp941000000es5wptush46volnjiim45ukd7540000000000koonkj7vud7pas53xypsuagf9qxro6hupxyzemnnbcoffdb400000000006tnqopjouj4200fzhbzyuvnwiqumi1sumg9am4amnjbeb64111111dzrbvtuxqg5ozzppd0pul8ekgnclm3ce9500000000003jkhqrf410111009yvtv5we5zp5vrrxvsm68gfro6hf6brhac830000000000007zzzhzhlijrshohblzjdib3dicmznwrl800000000umzsri3nyphmbos3vo6fkrnjadom3qwkjb401000pyzl7wssbmuijz2rcge3pztpi9gto2hkanfnpoje7100000001dxpura00000emytg6600ct4zwfhg60000000003vsjudxxfjv78mmriqpigb3001vl6adk8245100000002zaty6z8tzulkzh1jm9cimjqoeopdnpzqi9200000009tq8tzztoa5uldj8j3fzqib530000008xzkwn7wtpjgr9froj6lpewvij7011220ozcezzv6hz7vwapl5mqcdpnkmmmdzzlb2000009wvjff4tk4rvojcl9z7ol710000007gdzzi4zoe300fnla9vwecf92000000001lvkrzn41000006mxsj97200000bmqc5yzl410000izr3tp141001100vevp4zirgqr4mk6fkxxjyzz3mjlvzg4tz954vufgpnwztjmf40000000001lzizqzua6qwutjqxro7x8mmewzuzn5301100yvusyuvk3wvdhthjgf942000000elzuzznsib510000008s4vpyzomom7gm4f9520000002k9kzi6gsnnss21000000ntxlttrteyors8bso7kpoarmgkkl6xg6f50000000000pwulfwvqwzhosb3muzovui42000nzzu9nrkzowrtxslq4rusmlfmnb9300000000opass8eg71000000bq7snxsmqa5qopqmgymbkc50000000bzzzxzof70crknong643000002ghljmuepc5nipk4zrhmb200011110ozmzdnsupltscxmgssrchf9410000qlonf6fumuq7njflxw4vibpjeph9d82000000220qsqgue2p6zpovzpnynlmalkgtsilg7m5oubha30000000kvxptswrhrwd5hdvumekbmmneed83000000ezz74zyuqkg830008p7otwyf6200000001xzogqhussqf11231pztvwl7mzf1mlylnfdmdjlxom6fsthifc40000005pozzlwlxpe5tumkpue5zww8pnrq93100000put5rkujmznje8c95000000000000001wgizzzurg5000bs66zunoi7tzb7000000jyqkssv8m7lhzqj4jj94400000000003hjuonfmhrq6mumtjnvqicjjy73ns941111025tzmo9x7zt6sqtbjinuaklc9mmq5fa300000000003kxo3qmzm7301102zqozrvpmnyksuqnqndhptraleblbp4rvmi6201111100tzxytuo4001ttgzz5kzfvsnpedkg8jhe95100000000000ljryzo22001100szseso6swpetn7qzbcs8dmdjsm3mi8bzzjaqo93208ipa3inyort9djh3utgj7ii4hl93gd540000000000000knru8pntngzk4jpjjinzsg6jb2000000000izmw6lpdtpdjnmromskhdkdhakwg9pk4000011115usrurzntvslcj5xoajkinmingbfe7100000000000hzoyzxnjvpmig5fvclgzo60110avyyrz8gzcqp440111gtizqt4ovuonyhpzagzzpjo4naai9200000000000gt8661lpkqf9pkxvshrpoqnglhk4mya7mc100000000004zzznyujrgilyxlov8ncuxzxnplhur9kx7kxsniywxz6plzvqvkqt8nmuhkk6011218zvzztdm8yqrtqllqo5mihcmlc83000000000000knvmluxfatggntpjwcpolkg94000cjfkp5opbrfg3lwlmfi4trnjgkktl4duurnp95qkgpzzi420000000000hsjm4zyjwmyhfnfbz7jzrc8mjqolcmikfd851000000000000apjkxzswqzqj7dfjkhglzlsl300004nhhzjyf57twjqpjb40005hvqjjok4f6kqsyxrk31223ezztvwctzgivg3nkfuxwusn4oxnpfrwm970hacujgnddlhnb41000000001ppsvtj4311100nzttr5jajuouuwpg60azeze8ztoui5zvimdpj6jo4nuyr7h8hvzsb8112109zczjzweoszmtrjglpytmclk29i9200000lh3qhpgzst8wumc4200000000000000kzumfttrzsqyl3qwvvi3mqm9azxirrkhmzuf43314njllkqkd810000000000fxqnhozqzd312210rzvpvafun4mesgls3he6107g8era9h7ngk7xuyqmb0011004tzzywoojpce731000000007zg3lwsx3rhsxhoroq5qmleea51000000000000rxzoltxrg5100014mcmzige98gn8evpk9zljh8100008kkpoelmt4uo6000000000wo7sg3uwegvrl7000001wuznts4zennkirwqgl91erhlgldsq8210000000000mwkzlr42zssrttb6jwmi9jfb7200000000000etqdnnrjcwmmmrzth9i82000000009zzq7qtxfl6kxyg7rmvxdq9ousmug6nzzh6uzhdq98i64100000cwpppyvrrj7o9aja300000000007uocuyu7sygfmg5haawj4vj6001111fywcst7zsns4feezojrl7msjdotleb500000000000crrfuzpxi4i3jzwinwnr5zqnxtqn8tvcrlb5pzpuut8kia2qytrlj9huk6aoobhi99g81000000000005xaxzzhjuyxnalzijvoilj9u86hkyumse4ildczn6inh8csldjimilmpi9jtzjjhpcmrzp2120110aov8lnoqznnwo8000000009t86vi4usozqosdamr3feb84300000000hr8ph4kk7fkzh0000000ozzyp4vvp8s8rfdvyxtrg5s894fb400000008lxsqzq1001qpokzzziir5obsthc50000009jlsm9630fxnj7uzki71000lqpggszxc2001102qoolwvqn6lsslkhia4400000000wz9qpenftmlia4gb500000000000ptdo3yxtrr3nrpf5vpfeb51000000er6l8csphpxnvktm4nnjd5zunqj400011100vm8r5zmz8ys7pnznzo9lzr5vqijfb400000dp5llhfplfzo112332rz5rzy7sbzmug8twvztpc1xwrz4yfnteon6id60000000000bvqbjzphs9zs99xsusnizv5nlmc3000000001kzzgybqdhgtzmzxtprxla4ijulmkakpnhdc542000000",
-  "scriptPrompt": "Síntesis pedagógica de 5 guiones elaborados con gpt-6.3-astra (medium) sobre /genai/curso-2/: recorrido pausado de 6 escenas y 18 cues de foco único (~3:20) que motiva cada herramienta desde el problema concreto antes de nombrarla.",
+  "envelope": "1qxv7ul5vqbkozymf12210iuo6vnqo74nzsminyipuk3iiwxpqg89rqhjh8rqhd71000000000009qkb9zz4212220ermzown4nzpnof3zr9ipgetpslarjeqj7krzn8jc7uetxh6cluzp6jtqppmki7000000000dihnt8fpl8tl1vxpmliawyqkmu9hsbgg5tlbkh8lk9mj69a4000000000000hzyojuovtfnnkpqrxcdup5jpdhvgjnxou85izalyzb4twi21109zzk6wj2pnsoi6hb31213nnhvlrq6rz9hzl412238zgplix3rzz8osl9iglubnjzp8mhm3mooca754100000ktqipakcmkjtztpj901110gujvt221111s9nzvrvzugumndb6520000000000lzrzqtkcu7oi8zyintwvl8ielid8xpi701220nw6qmhwsorvctt2ozrbgpj1cwwcgqoktzxe4400009ww8vyakliogda530000000jzzozn10000dq3un2pq640001lpgzggvj660dt8jzq4tvdroquqg8nje6001107y7xuu7lbn9gqz4kb48a3zzvi5003ki67mdtg5520000000003kxsstmzzfukxxpbmre5400005mmyuyopyq5310znwum3mbtzuun4invrbipm3lmfa500000000irldjsaqmo59ln333101kzmrg30000dhzzcjq6zxbjg40110czxwskjzhkplnqqnhd6000000fsu67plxsmwqjwzpq45zt6jmjnar49j8400000000dz6pmv54zxhkh9jzxlifdd9kba9ahage6pzjhqzyxrun76122321lyshwqozxsebyijxplkpvumes7d7jjfk4ux6peji5yv5oub123219wqrtzvxq1qzhnq6upcr5oztha7nymyt86pgqtfnk8444lvyezo234300000004zm7of50000myzorsvrp6wwdmqpnillnce6420000000kjhfe7lrhqg4i28zzvljgfzwztige9zu72yr9lbkzpc1rmbdje474211114zy6n9hzn4dsd6jp3cib54400000003yv7wm9zikhmwm3nzna622mzrkyajzdcmipcd7100000000qzzz7rqmmkerjeajae953000000001qq2t6xdj5laovygilf5nzkmztlfimpz9pwxzllzytshnzpoq8tmarse484000000000mrpvtul23uqpjty52qgmzvovgsfsxv4nl8dzx5gta2hok8gitn8in5mlnmifd6000011003xqgxuunciternotho398lzpxq7pmu63uj8oegpug9mm9oeigkc7950111147ysasy4imf87lzyjxs4pf6lctqopajsbjknh9de610000000004qzoxzpevg6pxo8kgjnendbj6zx5me651000006szt6mpranwzqii912goijcyodib55000110v86zzhsom74zm6311005jrzuztu4juc86430000000dzzn3zornlvshv7usnjvxqdxrso5ge4azhmjig92oo4310000000000sn8xstgkjrssm5lkkruqk5hzxsm3mbci9sg6jii4rze8i751000000000sq8yqy8wtlykgb538pvzvj9rzlldbf5nzq8gdfc2ywamzi61111100eztrmbsmhkpip5hk84f92000000000024ql2vzcqk8e6exvlcaipzusqmjkhjfae92wzt8k4ea1ozwcyo90011110pz7zqpjurqbmklpgcc71000000000lok7g3ryepf5fcxuztpmpk9jhizzz3lb2ozy7kkfk63lzod2psh5jsi6011102grq3eyjxfhzwbnf71rtexysqmdd84100000000000000008pb1tzjjmjd8jnjckea200000000000001vzgtnmzjlibruj7ejnzjki845wsh73i4ld4gmrtfjvl44000000000nzkowsptocsqzrkqsk3fqiajkiae4px4kjaemlolfa61000000000000geuo7486uxql63111002tu6po4xummhd9jzpavxedjotmkb1pg4qf9h710000000000005ur4w4x7wiifgmyrtslihoi7bauzj5qlc001uzzvwol3pigokja44100000000000juhmqohzxl2200br5vz6frg6zk7ln3oihjxnkgl9of53000000000009uzn2pzmqryi521004no5cke8hykfhd79isqjopjzluzzlws81221lsz80twyv9incb5000000000kwfpwlenlncffh6wr6rp86ezsr68zpuyxqj3otjmk89kwsb2000000000000mzyi6sotsxa4pk7nqjkzo7qjjtrqo8rrarw5uefkfhtj59la8e853000000000jtqqmc27mjkvsiezbms6ef6ltsmkcqcnfmvoggb6100000000003kwmnpecyqtqs7dtqjibcxl4fi0kqie4200000tu9usxzlltpns4qbvm85pytsapmpk4i83mj931000000000tr5ywb30110006poq9ngrlowr6bmd4gste500000000000008ztwywzzytka7200sxsyqm5rviiwoqeexiitilmjafqfdf844000000ftwhokexzph4000ao3xuiypb4dnvklpf542011210rhnzcarn82afrq78hxylha100000dt4zxd8irgnwl101110dzcpe4uwzsglmbsvp9si4imjdlqpooknpxlie73000000000iqoaqjjezztdccdyxjmlmzuhmfc9300000001onjunz6oa5meojezq1qrnolbuoslkh6clioj4rodia4000000000000bzv8xpp6fzltgek3up77g84301110spquwprqinzi6uowb1mjb5100000000bvyzwwsjzrmlifewz97rqg3jvtcetpp8poakcbmbhlg6goxw8cmqznosi43knee9vw6ke6iljlrff9430000000et9wosxr7bdvvcl4kqxnthfrpoo88ebsuhh7100000000000000026ylqyzxf4nzzudninqslcnmzugi910000005rzihnioliph301111y5uyvw5nzzc3qzzejngwx4aolckgqzk6200000006n3lvxz7kjhwzrg600000isesn3grtlej60000000000000fkkbtimnyvsvzqhrlfnthiibfqwqsl5ii8fyhdigzwkifb53112210pzzythmwqxvqr35zsjp6qiibgf600000rsfu9ysq7jqq8z8trrmimwul1rrkjrmhgb40000005mgrbciejfhsswr95100000izkevzyykpotdqaia530000000004flot5kfg6pgjglwtqmovqk61111bkyv28z5xmbhihndgvyqnmnrlldepea8200000000006yojsqxvb5vxpem8jjtkjtp7441000000evwrzgyoacrzeliuv4yzjkec92000008nh8xd7gv7bqrohlbe9zc7lh200000000iyzqskutqb2vm7pztphrxtzsjgkxa2jjij6ilcd4cc510000000000nwmqmhs9puylrobdll84zvzo7000005mzphzizqacnuzppm51ki3zrrnckjkcphll4tqorm7mmgb50gsiofmkbaa74000000001xzpjga50000004eqjgsnhtrfztovoa7bznfnusm69zghidaji5ekutwa3122146wvwsmw33ytmwjliojilgpvfdb40000006ktnvilp50011221kqzovxlbuzrbnutmja6amfvzc3ls7cufvgrl9p68bd50000000eujhkzzaovdslphdb71000000ezg3znla1000000nzloxzf966izopplb272tz6720100fvulcrnnix5gha300000bz9jzh9df5000000czqrppwcxz6qn9fxijgtzkccuafpxvnf111100uquuozpkuy3djhidkakmi9dd6100000000004z3y4prbxz7migqnkitkvqh3301101hwcig3sonjjebphm8jmsn7i9nrvk30000000000008mzzk1iozzg6511100pwzyq2ir9qjd700000000stmzzwutdzyr9l9sp92sq78kki5gix5fe64200000dzzwzuwzveeqwr77srmjf5fa2000000006vvcrulung400000000jzjnk9tngpznd300000dxznmopfhoj6lwrznkduzrlooi2qpfdodocbe62000000kvoe4vm8rupmf0000jt5llgnpxa42000000000sxgmqzvf63rrxfjo5sqmw7rli30xzwqe76n6o9xkte5sqnghuilpgl8qjjlobca5310000000000000cnzzd21000000kzq4hzivrzt4lyrcfklnqzrj411103op7w4uosjpq6o7mpperf7mzzbnpb4lif1xxfkg9iob6c743000000004xzvc9pftujwzplhf11ooecoohqzwe501107zp9vzzirnpjocaqafvzdd5100000swznzp8pq7jhpuql7nnc8lkhecws79he9zrg93000000000lzzrd6tn3rzv6mggdvqfa200000jj4vqxj3017oehztfkn5pjk9mzzfe641000000000000000tz5nt7sszypcomiclahlibcpdac5100000024mohmrjrcnm8ooh3xqkjftfvzyaa1111101rxwwzgezm7syrjsrmkhinxlgoil9owe321000000001lshm8npzmsuk8008vwzqzssp1bztfrwz8lte5nlndqla3200000000000szyzpzutsnnlmznzv7412112rzazrhtwpgqjxgizzvvm83mrvtquuoi1nxe6gclra4430000000pwqleb700000000azqrg8zcozouq94jztuzznbylguagud6krtnjkga1000007nkvqnbollahvumc6001112gzjwxnnqtpeqasgie7000000zygvvhxou6ivg4kre10005nj9lc4rsm63ob6000000005lwkvoumuzrg3ll3djg720004msfbrkupshs4txlf969xonnoh6qg7ac643000000000046ynzxllf6100000000vzwzvs7kzls2azpj91ned4fc70000000000dvimosnwt8soqefvtbpwfvtn8llepk7nqgoxyqvi4luzt3uj5hta8tkktqoncfhli8ea4000000000000axlikrwyyiuqoj8zrj4qf8oh3000000wzytozklns7lezxkjrd1000eqzur0mnfvymnstvekkngcb9200000000vwoiezlmr93zmarl43001112hpli78ztqxzstwrivz4zkpitxpwnd61rrlro5zzcih600000000000000azyw8jzkdrn77m7oh6bd41000000002nolrfrz6ujq71zzzuoeazwkfeiimopy8paovsoinvxn3jyrnoxg6puoakjpi520000000000000brjqo8qpq3jo7pzr70gf5ql8h46uh7nm74111004srqymvuo6salnmdolxa3rusqeknnlkpqkmvq8000000000kyia3kzmrk4k2kpg5tjl9hvj2ljhjlqsi8fa200000000000000roifttzrybirhqxszneyjytrk63vuihjcicmhlihf83200000000004dzse8sshjopzx90000000hswztvqtyroxzp7ljqplszts7ovl6dsjqegwhah9200007tyeepuheoc7txspmfodddca50000000000004wuzvz9dn5qxutrokid945zsyxxsfypjnciimda3000000006npjqocnk6qtgoiszchuk211110qzxzjyvtcgzslmbok7embjjzvvjd5ccqiyoyk70154qtnp82ql53100000nzopzb1om8fe74100000fvgztja40000kzgqzlup4qnpce81000000bqlorvwzunmrpk9lr30iywn8eiklnd410000000000000uzyq3mh79tllyinqlenvqk7nztgqhe1lzrd9bud3h9swd921222fzzzzzw5pjnvxu6pclia100003jvkifgxzl4sxutnrjca10008uvtl7hjzyr9n9hxheb830000000byhtst5lmnzyipnuyskm4cre5jjqzo6i920133a9szoqwkvmdhalmzzh611k98lxkysnmjulec600003ruf7szeszdauqgios9ploz78yrdbmbzje82000000000000ixxthssxusg9slkle50ow3flajzd8llgd2001102uvmviwytzl4txbsohiknxt6iznksx9mqsoji3zztptqmcwwjggioka851000000000000009vgyqp32ypri4lzoxuulbqikgj8nttkzxcor9nji7jb0ixhekf68llhdb843000000000000000opmun3v9oslc0wwebtz8icmzh4jz9zhpyndmrzrkpulk3qk59bia6000000000008yzazzjixj6rlgxz6ak8gzwlm98ljrzwcn4lordegb3azrkg7mij8u8py9401101111oz8znt8t8xtzqhwvzjmxoejizteilfg4zzyqd3112322kyzzuwzzq8xnwa0pyf3joabh8200006xsrhm7iuzwxzt2pylu7byrilzvj6ftvvk6pf7db041000000000000ivxqfzny84n2lzmtlci6znqqgfnjank5hh2xqf1atuss3ojshgnmfe6fmwpi80122119y6sc8nq0lvxvq3otqplfjic5fzrropj9ie64vztmqohe5jrc6jajuh74400000000000000000nzqulsmkfcvqi4abrwjkahof8wk400000000kzzzstqswsi62vg83jozpwsc10111014azseczs7dnumdmn3ohyl714gvnndglvwkigrfdjrzw11200000intpsuwnluia300000000000000fq7rggo7hozn220000hj94wtm5rzlrto3wnninlvkwsd1011110000ozrwp8xzpoiq9izqkqnen33wypqm8jyoztrogrnkg8qgfpvrihe51000000003rtlkyypwkkufetk730000000000000grztvypxrztn7qmng7200000001mgwzz4nzts7tu9nsrjwldrljhpodur3wgoqn6sqpd6200000001lvehplhlj6zr9wr85011007yz6a6wyjztqzr4qja3400000000000002kzshvytxjv6jtvi8zmfuopkewm1suglynjm7ike8mdc830000btn3ywxi9mzyzvjtz73xvdxu92owk7j92tpiffdk3e8vzof80110nwz3vriyosqsgwqdczzzutzrmkevic720000000mv4wwzzvtu9ijwjkpvrijc53000000016qlkjoq4mhyn5jxp40ezzxtigrla3pf4d75400000001gzzzlc001111ozzjz7nsai8xutorsslnhmkcc96400000fqrpzuuxmbxhcf8400001121gzaziizqusukr9g3tzpoc4lqlm7pwf0snlsdkrlpc6ea5200000000dhtzl76001110jztz6zmwhezvwrohp8vymhjga6jrmolqi9dc8640lzrume53dilzwh553000iusnvohnzf5i70000100ozzkuzzpe11111ixwtsrth5qqywtwsgcpdmmi3a75300000004pljuzlscrn9izxszi5urknz9ayzsasonfmeng3200000000000mxnjzrxpjp2uyx5vk4von5bznkjm6ikl5k89rqicwsjntg5nmja6zuiig3000000fymvwhdwop8ph4id0vzixd4hk9oolknedb84200100at8ps7tljtz7opjf3ut5mpsnb7lkhwzzokb40006lsiguzb94000ev4ltomopbneoxhij8100011110vz9wudp9wua8rkdwooqb83qmtzyajg54000001iyzmredj4f9szgzoma1210hsyzl84qkxhqnbdplf9953200000000lx5lsfxfqjkg9lg9zl8nwk5111101rzxbkzr69vg2illbnharzo931101nvnp1lzj4cyceoqpnhdc850000awwn68zt7ucxw9qln93of6200000",
+  "scriptPrompt": "Síntesis pedagógica de 5 guiones elaborados con Gemini Neon (medium) sobre /genai/curso-2/ (Problema→Fallo→Solución, Storytelling concreto, Método Feynman, Visual-first 2.5D y Escalera de misiones): recorrido pausado de 6 escenas y 20 cues de foco único con audio CBR 48 kbps.",
   "marcReview": [
-    "Guion maestro integrado a partir de 5 borradores pedagógicos de gpt-6.3-astra (medium) con 1 idea por cue y contexto explícito antes de cada pieza (incluyendo la misión de clasificación AG News antes de EmbeddingBag y offsets).",
-    "Contraste 1:1 con /genai/curso-2/ y Cuaderno Humano: dorsales → One-Hot → nn.Embedding → AG News → nn.EmbeddingBag + offsets [0,2,5] → ciclo PyTorch + eval/no_grad → orden (perro/gato) → trigrama → Word2Vec/GloVe + «banco» → RNN/GRU/LSTM → Seq2Seq + Teacher Forcing + cuello de botella → Perplejidad/BLEU/ROUGE/METEOR + trampa de negación."
+    "Guion maestro integrado a partir de 5 borradores pedagógicos de Gemini Neon (medium) con 1 foco visual por cue, continuidad directa desde los dorsales de Curso 01 y doble puente hacia Curso 03 («banco» estático + cuello de botella Seq2Seq).",
+    "Contraste 1:1 con /genai/curso-2/ y Cuaderno Humano: One-Hot (50.000 dims) → nn.Embedding (hiperparámetro vs parámetros) → AG News (1–4 → 0–3) + nn.EmbeddingBag + offsets [0, 2, 5] → Lineal 64×4 + logits/argmax → ciclo PyTorch (zero_grad, CrossEntropyLoss, backward, clip_grad_norm_, step, scheduler.step) → soberbia 80 % (95 % vs 99 %) → 6 hiperparámetros → Train/Val (mejor checkpoint)/Test + eval/no_grad → orden (perro/gato) + trigrama + concat 2×20→40 + ReLU + greedy/miopía + 4 bugs reales → Word2Vec (CBOW/Skip-gram) + GloVe + coseno + desfase IDs + 2 muros («el café está ___» y «banco») → RNN (Valencia) + GRU/LSTM (3 puertas + cell state) + Seq2Seq Multi30K (Teacher Forcing) + cuello fijo (40 palabras → 1 post-it) → Perplejidad sin <pad> + P/R/F1 + BLEU/ROUGE/METEOR + trampa de negación."
   ],
   "scenes": [
     {
-      "id": "mapa-palabras",
+      "id": "embeddings-agnews",
       "index": "01",
-      "label": "Mapa",
-      "kicker": "ESCENA 01 · DEL DORSAL AL SIGNIFICADO",
-      "title": "De dorsales y One-Hot ciego a un mapa de embeddings",
-      "badge": "ID → ONE-HOT → EMBEDDING",
+      "label": "Embeddings",
+      "kicker": "ESCENA 01 · SIGNIFICADO Y AG NEWS",
+      "title": "De One-Hot ciego a coordenadas GPS y tu primer clasificador con AG News",
+      "badge": "ONE-HOT → EMBEDDINGBAG · 64×4",
       "start": 0,
-      "end": 46.68
-    },
-    {
-      "id": "redaccion-noticias",
-      "index": "02",
-      "label": "Noticias",
-      "kicker": "ESCENA 02 · UNA MISIÓN REAL CON AG NEWS",
-      "title": "Clasificar noticias enteras con EmbeddingBag y offsets",
-      "badge": "AG NEWS · EMBEDDINGBAG · OFFSETS",
-      "start": 47.33,
-      "end": 97.71
+      "end": 78.95
     },
     {
       "id": "motor-pytorch",
-      "index": "03",
+      "index": "02",
       "label": "Motor",
-      "kicker": "ESCENA 03 · APRENDER DEL ERROR Y EXAMINAR",
-      "title": "Ciclo PyTorch de 4 pasos y modo examen seguro",
+      "kicker": "ESCENA 02 · SALA DE MÁQUINAS PYTORCH",
+      "title": "Ciclo de 4 pasos, Cross-Entropy, 6 hiperparámetros y modo examen",
       "badge": "FORWARD · LOSS · EVAL · NO_GRAD",
-      "start": 98.08,
-      "end": 130.44
+      "start": 79.38,
+      "end": 189.68
     },
     {
-      "id": "orden-contexto",
+      "id": "orden-ngramas",
+      "index": "03",
+      "label": "N-gramas",
+      "kicker": "ESCENA 03 · CUANDO EL ORDEN IMPORTA",
+      "title": "Trigrama neuronal, concatenación con ReLU y 4 bugs reales de lab",
+      "badge": "TRIGRAMA · 2×20→40 · 4 BUGS",
+      "start": 190.11,
+      "end": 274.26
+    },
+    {
+      "id": "word2vec-glove",
       "index": "04",
       "label": "Contexto",
-      "kicker": "ESCENA 04 · EL ORDEN Y APRENDER LEYENDO",
-      "title": "Por qué importa el orden, N-gramas, Word2Vec, GloVe y «banco»",
-      "badge": "N-GRAMA · WORD2VEC · GLOVE",
-      "start": 130.87,
-      "end": 201.44
+      "kicker": "ESCENA 04 · EMBEDDINGS SIN ETIQUETAS",
+      "title": "Word2Vec, GloVe, desfase de IDs y los dos muros del vector fijo",
+      "badge": "WORD2VEC · GLOVE · «BANCO»",
+      "start": 274.75,
+      "end": 358.69
     },
     {
-      "id": "memoria-traduccion",
+      "id": "memoria-seq2seq",
       "index": "05",
       "label": "Memoria",
-      "kicker": "ESCENA 05 · RECORDAR PARA TRADUCIR",
-      "title": "RNN, puertas GRU/LSTM, Seq2Seq, Teacher Forcing y cuello de botella",
+      "kicker": "ESCENA 05 · MEMORIA SECUENCIAL Y TRADUCCIÓN",
+      "title": "RNN, puertas GRU/LSTM, Seq2Seq Multi30K y el cuello de botella fijo",
       "badge": "RNN · LSTM · SEQ2SEQ → C03",
-      "start": 202.03,
-      "end": 275.84
+      "start": 359.36,
+      "end": 467.96
     },
     {
       "id": "tribunal-metricas",
       "index": "06",
       "label": "Métricas",
-      "kicker": "ESCENA 06 · LA PRUEBA DE LA VERDAD",
-      "title": "Evaluar texto libre y la trampa de la negación",
-      "badge": "PPL · BLEU · ROUGE · METEOR",
-      "start": 276.33,
-      "end": 314.03
+      "kicker": "ESCENA 06 · EVALUAR TEXTO LIBRE",
+      "title": "El tribunal de las métricas y la trampa de la negación",
+      "badge": "PPL · F1 · BLEU · ROUGE · METEOR",
+      "start": 468.88,
+      "end": 558.44
     }
   ],
   "cues": [
     {
       "id": "c01",
-      "sceneId": "mapa-palabras",
-      "focus": "dorsales-pregunta",
-      "tag": "IDS · CURSO 01",
-      "display": "En el Curso 01 dimos un dorsal a cada palabra: gato = 0, perro = 1, casa = 2. Si juntaras dos porque son animales, elegirías gato y perro; para la máquina esa relación aún no existe.",
+      "sceneId": "embeddings-agnews",
+      "focus": "onehot-a-embedding",
+      "tag": "ONE-HOT → EMBEDDING",
+      "display": "De dorsales (C01) a One-Hot: 50.000 casillas con 49.999 ceros donde «gato», «perro» y «casa» equidistan. nn.Embedding aprende coordenadas densas: tamaño = hiperparámetro, valores = parámetros.",
       "start": 0,
-      "end": 15.55
+      "end": 27.12
     },
     {
       "id": "c02",
-      "sceneId": "mapa-palabras",
-      "focus": "one-hot",
-      "tag": "ONE-HOT",
-      "display": "Con One-Hot cada palabra enciende una casilla distinta: [1, 0, 0], [0, 1, 0], [0, 0, 1]. Evita el orden falso, pero «gato» queda igual de lejos de «perro» que de «casa».",
-      "start": 16.03,
-      "end": 31.14
+      "sceneId": "embeddings-agnews",
+      "focus": "embeddingbag-offsets",
+      "tag": "AG NEWS · EMBEDDINGBAG",
+      "display": "Misión AG News: 4 temas (Mundo, Deportes, Negocios, Ciencia/Tech; 1–4 → 0–3). Sin <pad>, nn.EmbeddingBag junta [4, 9], [7, 1, 5] y [8] usando offsets = [0, 2, 5] y saca 1 vector por noticia.",
+      "start": 27.7,
+      "end": 54
     },
     {
       "id": "c03",
-      "sceneId": "mapa-palabras",
-      "focus": "embedding-mapa",
-      "tag": "NN.EMBEDDING",
-      "display": "Un embedding asigna a cada palabra coordenadas entrenables en un mapa. Mientras aprende, «gato» y «perro» acaban juntos y «casa» se queda lejos.",
-      "start": 31.72,
-      "end": 46.68
+      "sceneId": "embeddings-agnews",
+      "focus": "lineal-logits-argmax",
+      "tag": "LINEAL 64×4 · LOGITS",
+      "display": "Flujo mínimo: vector de noticia (64) → Capa Lineal (64 × 4) → 4 logits crudos (puntuaciones sin normalizar, aún no probabilidades) → argmax elige la sección ganadora sin softmax.",
+      "start": 54.43,
+      "end": 78.95
     },
     {
       "id": "c04",
-      "sceneId": "redaccion-noticias",
-      "focus": "mision-agnews",
-      "tag": "AG NEWS · MISIÓN",
-      "display": "Al principio los puntos están al azar. Para que la red sepa cómo moverlos le damos un trabajo real (AG News): clasificar noticias en Mundo, Deportes, Negocios o Ciencia y Tecnología.",
-      "start": 47.33,
-      "end": 63.64
+      "sceneId": "motor-pytorch",
+      "focus": "ciclo-pytorch",
+      "tag": "CICLO PYTORCH",
+      "display": "Bucle canónico PyTorch: optimizer.zero_grad() → Forward (logits crudos a CrossEntropyLoss) → loss.backward() → clip_grad_norm_(1.0) → optimizer.step() → scheduler.step().",
+      "start": 79.38,
+      "end": 106.65
     },
     {
       "id": "c05",
-      "sceneId": "redaccion-noticias",
-      "focus": "embedding-bag",
-      "tag": "NN.EMBEDDINGBAG",
-      "display": "Una noticia de 40 palabras produce 40 vectores. Para elegir su sección necesitamos un único resumen: nn.EmbeddingBag calcula su media y entrega 1 vector por noticia.",
-      "start": 64.22,
-      "end": 79.12
+      "sceneId": "motor-pytorch",
+      "focus": "crossentropy-soberbia",
+      "tag": "CASTIGA LA SOBERBIA",
+      "display": "¿Por qué CrossEntropyLoss y no solo accuracy? Dos modelos con 80 % de aciertos difieren en confianza: acertar al 95 % da pérdida diminuta; fallar seguro al 99 % recibe un castigo enorme.",
+      "start": 107.08,
+      "end": 131.16
     },
     {
       "id": "c06",
-      "sceneId": "redaccion-noticias",
-      "focus": "offsets",
-      "tag": "OFFSETS = [0, 2, 5]",
-      "display": "Las noticias tienen longitudes distintas. Sin añadir <pad>, pegamos tres noticias en una sola fila [4, 9, 7, 1, 5, 8] y offsets = [0, 2, 5] marca en qué posición empieza cada una.",
-      "start": 79.7,
-      "end": 97.71
+      "sceneId": "motor-pytorch",
+      "focus": "seis-hiperparametros",
+      "tag": "6 HIPERPARÁMETROS",
+      "display": "6 mandos antes de entrenar: Batch size (ruido vs GPU), Epoch (under/overfitting), Learning rate (rebota vs lento), Optimizador (SGD/AdamW), Gradient clipping y Scheduler (ajuste fino).",
+      "start": 131.94,
+      "end": 160.33
     },
     {
       "id": "c07",
       "sceneId": "motor-pytorch",
-      "focus": "ciclo-pytorch",
-      "tag": "CICLO DE 4 PASOS",
-      "display": "Al principio la red adivina. Repite 4 pasos: Forward puntúa las 4 secciones (logits), Loss mide el error (CrossEntropyLoss), Backward calcula qué pesos fallaron y Step los ajusta.",
-      "start": 98.08,
-      "end": 115.31
+      "focus": "splits-modo-examen",
+      "tag": "TRAIN · VAL · TEST",
+      "display": "Train (pesos y vocabulario) · Validation (elige mejor checkpoint, no la última época) · Test (solo al final). Al evaluar, siempre juntas: model.eval() + with torch.no_grad():.",
+      "start": 161.01,
+      "end": 189.68
     },
     {
       "id": "c08",
-      "sceneId": "motor-pytorch",
-      "focus": "modo-examen",
-      "tag": "EVAL() + NO_GRAD()",
-      "display": "Acertar noticias ya vistas podría ser memoria. En el examen con noticias nuevas (Test), combinamos model.eval() (estabiliza Dropout) y torch.no_grad() (apaga los gradientes).",
-      "start": 115.57,
-      "end": 130.44
+      "sceneId": "orden-ngramas",
+      "focus": "orden-trigrama",
+      "tag": "ORDEN · TRIGRAMA",
+      "display": "«El perro persigue al gato» ≠ «El gato persigue al perro». Un modelo de lenguaje clasifica entre 50.000 palabras sin etiquetas: en «hoy quiero aprender algo nuevo», [hoy, quiero] → aprender.",
+      "start": 190.11,
+      "end": 218.21
     },
     {
       "id": "c09",
-      "sceneId": "orden-contexto",
-      "focus": "orden-perdido",
-      "tag": "EL ORDEN IMPORTA",
-      "display": "«El perro persigue al gato» y «El gato persigue al perro» tienen las mismas palabras: al promediarlas producen el mismo vector, aunque cambie por completo quién persigue a quién.",
-      "start": 130.87,
-      "end": 146.04
+      "sceneId": "orden-ngramas",
+      "focus": "concat-relu-greedy",
+      "tag": "CONCAT · RELU · MIOPE",
+      "display": "Con orden concatenamos: 2 × 20 → vector de 40 → Lineal + ReLU (sin no linealidad, 10 capas equivalen a 1). Greedy decoding (argmax) tiende a repetirse y la ventana fija es miope.",
+      "start": 218.88,
+      "end": 244.97
     },
     {
       "id": "c10",
-      "sceneId": "orden-contexto",
-      "focus": "trigrama",
-      "tag": "N-GRAMA · TRIGRAMA",
-      "display": "Para respetar el orden jugamos a predecir la siguiente palabra: [hoy, quiero] → aprender y [quiero, aprender] → algo. Un trigrama mira 2 pistas, pero al avanzar pierde el inicio.",
-      "start": 146.47,
-      "end": 166.14
+      "sceneId": "orden-ngramas",
+      "focus": "cuatro-bugs-ngramas",
+      "tag": "4 BUGS REALES DE LAB",
+      "display": "Errata de los labs de N-gramas: ① generación leyendo tokens originales sin inyectar lo generado; ② llamar «2gram» a un trigrama; ③ olvidar scheduler.step(); ④ relleno circular falso.",
+      "start": 245.55,
+      "end": 274.26
     },
     {
       "id": "c11",
-      "sceneId": "orden-contexto",
-      "focus": "word2vec-glove",
-      "tag": "WORD2VEC · GLOVE",
-      "display": "Podemos aprender el mapa sin etiquetar nada a mano: Word2Vec adivina la palabra escondida por sus vecinos («El ___ duerme tranquilo» → gato) y GloVe cuenta frecuencias conjuntas en todo el corpus.",
-      "start": 166.63,
-      "end": 184.83
+      "sceneId": "word2vec-glove",
+      "focus": "word2vec-cbow-skipgram",
+      "tag": "WORD2VEC · CBOW / SKIP",
+      "display": "Aprender un mapa sin etiquetas mirando atrás y delante: Word2Vec entrena CBOW ([el, duerme, tranquilo] → gato) o Skip-gram (gato → vecinos), descarta la cabeza y conserva la tabla.",
+      "start": 274.75,
+      "end": 299.69
     },
     {
       "id": "c12",
-      "sceneId": "orden-contexto",
-      "focus": "banco-fijo",
-      "tag": "VECTOR ESTÁTICO",
-      "display": "Pero este mapa asigna un único punto fijo por palabra: «banco» tiene exactamente las mismas coordenadas en un parque que en una hipoteca. Necesitamos seguir el hilo de la frase.",
-      "start": 185.5,
-      "end": 201.44
+      "sceneId": "word2vec-glove",
+      "focus": "glove-coseno-desfase",
+      "tag": "GLOVE · COSENO · DESFASE",
+      "display": "GloVe usa co-ocurrencia global (en AG News puedes congelar o descongelar) y similitud coseno (1 = igual, 0 = 90°). Trampa real: insertar <unk>/<pad> sin realinear desplaza cada fila sin error.",
+      "start": 300.47,
+      "end": 330.07
     },
     {
       "id": "c13",
-      "sceneId": "memoria-traduccion",
-      "focus": "rnn-libreta",
-      "tag": "RNN · ESTADO OCULTO",
-      "display": "Una RNN lee palabra a palabra actualizando una libreta (estado oculto), pero en «El gato que adoptó mi vecina… en Valencia no quiere comer» el recuerdo del inicio se apaga.",
-      "start": 202.03,
-      "end": 217.23
+      "sceneId": "word2vec-glove",
+      "focus": "limites-estatico-banco",
+      "tag": "DOS MUROS · BANCO",
+      "display": "Dos muros que abren Curso 03: ① parecido contextual ≠ sinónimo («caliente»/«frío» y «grande»/«pequeño» en «el café está ___»); ② 1 vector fijo para «banco» en un parque y en una hipoteca.",
+      "start": 330.65,
+      "end": 358.69
     },
     {
       "id": "c14",
-      "sceneId": "memoria-traduccion",
-      "focus": "gru-lstm",
-      "tag": "GRU · LSTM",
-      "display": "GRU y LSTM añaden puertas aprendidas para borrar o conservar información; LSTM suma además una cinta transportadora (estado de celda) que lleva «no» intacto hasta «comer».",
-      "start": 217.98,
-      "end": 235.11
+      "sceneId": "memoria-seq2seq",
+      "focus": "rnn-desvanecimiento",
+      "tag": "RNN · DESVANECIMIENTO",
+      "display": "Una RNN lee palabra a palabra con pesos compartidos y estado oculto. En «El gato que adoptó mi vecina el verano pasado en Valencia no quiere comer», el gradiente se desvanece (o explota).",
+      "start": 359.36,
+      "end": 385.93
     },
     {
       "id": "c15",
-      "sceneId": "memoria-traduccion",
-      "focus": "seq2seq-tf",
-      "tag": "SEQ2SEQ · TEACHER FORCING",
-      "display": "Para traducir (Multi30K), un Encoder resume la frase y un Decoder escribe palabra a palabra. Al entrenar, si falla («perro» por «gato»), Teacher Forcing le da «gato» para no arrastrar el error.",
-      "start": 235.89,
-      "end": 258.61
+      "sceneId": "memoria-seq2seq",
+      "focus": "gru-lstm-puertas",
+      "tag": "GRU Y LSTM · PUERTAS",
+      "display": "GRU añade válvulas sobre 1 estado (ligera y rápida). LSTM suma al hidden state una cinta transportadora (cell state) con 3 puertas —olvido, entrada y salida— llevando «no» hasta «comer».",
+      "start": 386.7,
+      "end": 412.05
     },
     {
       "id": "c16",
-      "sceneId": "memoria-traduccion",
-      "focus": "cuello-botella",
-      "tag": "CUELLO DE BOTELLA",
-      "display": "Aun así queda un muro: resumir 40 palabras en un solo pósit de tamaño fijo hace perder detalles. Romper ese cuello de botella dispara la Atención en el Curso 03.",
-      "start": 259.19,
-      "end": 275.84
+      "sceneId": "memoria-seq2seq",
+      "focus": "seq2seq-teacher-forcing",
+      "tag": "SEQ2SEQ · TEACHER FORCING",
+      "display": "Seq2Seq en Multi30K (EN → DE): Encoder LSTM lee inglés; Decoder genera alemán (<bos> → <eos>). En train, Teacher Forcing da el token real previo (evita bola de nieve); en inferencia va solo.",
+      "start": 412.7,
+      "end": 441.31
     },
     {
       "id": "c17",
-      "sceneId": "tribunal-metricas",
-      "focus": "cuatro-metricas",
-      "tag": "PPL · BLEU · ROUGE · METEOR",
-      "display": "«El coche es rápido» y «El automóvil es veloz» dicen lo mismo con palabras distintas. Perplejidad mide sorpresa, BLEU precisión, ROUGE cobertura y METEOR alinea sinónimos.",
-      "start": 276.33,
-      "end": 295.37
+      "sceneId": "memoria-seq2seq",
+      "focus": "cuello-botella-seq2seq",
+      "tag": "CUELLO FIJO → CURSO 03",
+      "display": "Muro final de Seq2Seq clásico: comprimir toda la frase en 1 único vector fijo (40 palabras → 1 post-it). Romper este cuello de botella es lo que dispara la Atención en Curso 03.",
+      "start": 442.08,
+      "end": 467.96
     },
     {
       "id": "c18",
       "sceneId": "tribunal-metricas",
-      "focus": "choque-negacion",
-      "tag": "LEE SALIDAS REALES",
-      "display": "«El paciente tiene fiebre» frente a «El paciente no tiene fiebre»: casi todas las palabras coinciden, pero dice lo opuesto. Las métricas son una brújula; nunca sustituyen leer salidas reales.",
-      "start": 295.68,
-      "end": 314.03
+      "focus": "texto-libre-perplejidad",
+      "tag": "PERPLEJIDAD",
+      "display": "Texto libre: «el coche es rápido» = «el automóvil es veloz». Perplejidad = exp(loss media): cuántas opciones duda por token (menor = mejor; mismo tokenizador, mismos datos y sin <pad>).",
+      "start": 468.88,
+      "end": 496.4
+    },
+    {
+      "id": "c19",
+      "sceneId": "tribunal-metricas",
+      "focus": "prf1-bleu-rouge-meteor",
+      "tag": "F1 · BLEU · ROUGE · METEOR",
+      "display": "«el gato duerme tranquilo» vs «el gato»: Precisión 2/2 (100 %), Recall 2/4 (50 %), F1 equilibra. BLEU (n-gramas 1–4, recorta repeticiones), ROUGE (1/2/L/S) y METEOR (sinónimos y raíces).",
+      "start": 497.17,
+      "end": 528.95
+    },
+    {
+      "id": "c20",
+      "sceneId": "tribunal-metricas",
+      "focus": "negacion-puente-c03",
+      "tag": "NEGACIÓN · BRÚJULA ≠ VERDAD",
+      "display": "«El paciente tiene fiebre» vs «El paciente no tiene fiebre»: casi iguales en n-gramas → BLEU/ROUGE altísimos diciendo lo opuesto. Brújula ≠ verdad: lee salidas reales. Siguiente: Atención (C03).",
+      "start": 529.26,
+      "end": 558.44
     }
   ]
 }

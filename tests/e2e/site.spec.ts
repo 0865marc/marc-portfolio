@@ -232,8 +232,8 @@ test('genai course 5 draws the matching example after seeking between lessons', 
 test('genai course subroutes expose Canvas 2.5D narrated stages (C1–C5), no-JS fallback, reduced motion and glossary search', onProjects('chromium', 'chromium-mobile-320', 'chromium-js-off', 'chromium-reduced-motion'), async ({ page }, info) => {
   const publishedIds = new Set(publishedCourses.map(c => c.id))
   const courseStageChecks = ([
-    { id: 'curso-1', jumpLabel: '04 · Lotes [B, S]', expectedScene: 'lotes-tensor', expectedTag: 'TRÍO PYTORCH', glossaryTerm: 'DataLoader' },
-    { id: 'curso-2', jumpLabel: '06 · Métricas', expectedScene: 'tribunal-metricas', expectedTag: 'PPL · BLEU · ROUGE · METEOR', glossaryTerm: 'Perplejidad' },
+    { id: 'curso-1', jumpLabel: '05 · Lotes [B, S]', expectedScene: 'lotes-pytorch', expectedTag: '4 SEÑALES DE TRÁFICO', glossaryTerm: 'DataLoader' },
+    { id: 'curso-2', jumpLabel: '06 · Métricas', expectedScene: 'tribunal-metricas', expectedTag: 'PERPLEJIDAD', glossaryTerm: 'Perplejidad' },
     { id: 'curso-3', jumpLabel: '04 · GPT y BERT', expectedScene: 'gpt-bert', expectedTag: 'GPT · MÁSCARA CAUSAL', glossaryTerm: 'Multi-Head' },
     { id: 'curso-4', jumpLabel: '04 · LoRA', expectedScene: 'lora', expectedTag: 'LORA · BAJO RANGO', glossaryTerm: 'QLoRA' },
     { id: 'curso-5', jumpLabel: '04 · Reward Model', expectedScene: 'reward-judge', expectedTag: 'PARES VS NOTAS', glossaryTerm: 'Bradley-Terry' },
