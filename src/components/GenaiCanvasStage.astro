@@ -1,0 +1,228 @@
+---
+import type { GenaiAudioExplainer } from '../data/genaiAudioExplainers'
+import { genaiCanvasCopy } from '../data/genaiCanvasCopy'
+import { genaiCanvasSpecs } from '../data/genaiCanvasSpecs'
+import type { PublishedCourseId } from '../data/learningCourses'
+
+interface Props {
+  explainer: GenaiAudioExplainer
+}
+
+const { explainer } = Astro.props
+const courseId = explainer.courseId as PublishedCourseId
+const courseSpec = genaiCanvasSpecs[courseId]
+const canvasSpecJson = courseSpec ? JSON.stringify(courseSpec) : ''
+const canvasCopyJson = courseSpec ? '' : JSON.stringify(genaiCanvasCopy[courseId] ?? [])
+const playerId = `genai-canvas-${explainer.id}`
+const formatClock = (seconds: number) => {
+  const safe = Math.max(0, Math.floor(seconds))
+  return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`
+}
+const scenesJson = JSON.stringify(
+  explainer.scenes.map(scene => ({
+    id: scene.id,
+    index: scene.index,
+    label: scene.label,
+    kicker: scene.kicker,
+    title: scene.title,
+    badge: scene.badge,
+    start: scene.start,
+    end: scene.end,
+  })),
+)
+const cuesJson = JSON.stringify(
+  explainer.cues.map(cue => ({
+    id: cue.id,
+    sceneId: cue.sceneId,
+    focus: cue.focus,
+    tag: cue.tag,
+    display: cue.display,
+    start: cue.start,
+    end: cue.end,
+  })),
+)
+const firstScene = explainer.scenes[0]
+const firstCue = explainer.cues[0]
+---
+
+<figure
+  class="gax-card gax-card--canvas"
+  id={playerId}
+  data-genai-canvas-stage
+  data-course-id={explainer.courseId}
+  data-course-label={explainer.courseLabel}
+  data-audio-duration={explainer.durationSeconds}
+  data-envelope-fps={explainer.envelopeFps}
+  data-envelope={explainer.envelope}
+  data-audio-scenes={scenesJson}
+  data-audio-cues={cuesJson}
+  data-active-scene={firstScene?.id ?? ''}
+  data-active-focus={firstCue?.focus ?? ''}
+  data-playing="false"
+  aria-label={`Animación Canvas 2.5D narrada con voz sintética de ElevenLabs: ${explainer.courseLabel}`}
+>
+  <figcaption class="gax-headbar">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="gax-live-pill">
+        <span class="gax-live-dot" aria-hidden="true"></span>
+        CANVAS 2.5D NARRADO · VOZ SINTÉTICA (ELEVENLABS)
+      </span>
+      <span class="gax-head-meta">
+        {explainer.scenes.length} ESCENAS · {formatClock(explainer.durationSeconds)} · 60 FPS
+      </span>
+    </div>
+    <a class="gax-how-link" href="/ia/#experimentos">
+      Cómo se genera <span aria-hidden="true">↗</span>
+    </a>
+  </figcaption>
+
+  <!-- Full-bleed 16:9 Canvas 2.5D Stage -->
+  <div class="gax-stage gax-stage--canvas">
+    <div class="gax-canvas-frame">
+      <canvas
+        class="gax-canvas"
+        width="1280"
+        height="720"
+        data-gax-canvas
+        role="img"
+        aria-label={explainer.summary}
+      ></canvas>
+
+      <!-- Static accessible summary visible when JS is disabled -->
+      <div class="gax-nojs-summary">
+        <p class="gax-scene-kicker">{explainer.kicker}</p>
+        <h2 class="gax-scene-title">{explainer.title}</h2>
+        <p class="gax-nojs-copy">{explainer.summary}</p>
+        <ol class="gax-nojs-scenes">
+          {explainer.scenes.map(scene => (
+            <li>
+              <strong>{scene.index} · {scene.label}:</strong> {scene.title}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <!-- Click-to-play tactile overlay when paused on first load -->
+      <button
+        type="button"
+        class="motion-poster-play js-only"
+        data-gax-poster-play
+        aria-label={`Reproducir animación Canvas 2.5D narrada de ${explainer.courseLabel}`}
+      >
+        <span class="motion-poster-play-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 14 14" fill="currentColor">
+            <path d="M3.4 1.9L12 7L3.4 12.1V1.9Z" />
+          </svg>
+        </span>
+        <span class="motion-poster-play-label">Ver animación narrada · {formatClock(explainer.durationSeconds)}</span>
+      </button>
+    </div>
+
+    <!-- Live subtitle strip synchronized with the voice -->
+    <div class="gax-caption-bar" aria-live="polite">
+      <span class="gax-cue-time" data-gax-caption-time>{formatClock(firstCue?.start ?? 0)}</span>
+      <span class="gax-cue-tag" data-gax-caption-tag>{firstCue?.tag}</span>
+      <p class="gax-caption-text" data-gax-caption-text>{firstCue?.display}</p>
+    </div>
+  </div>
+
+  <!-- Native fallback audio visible when JavaScript is disabled -->
+  <audio
+    class="gax-native-audio"
+    preload="none"
+    controls
+    data-gax-audio
+    aria-label={`Locución sintética de ElevenLabs sobre ${explainer.courseLabel}`}
+  >
+    <source src={explainer.audio} type="audio/mpeg" />
+  </audio>
+
+  <!-- Datasheet Industrial Player Controls (progressive enhancement) -->
+  <div class="motion-controls motion-controls--showcase gax-controls js-only">
+    <button
+      type="button"
+      class="motion-play-btn"
+      data-gax-toggle
+      aria-pressed="false"
+      aria-label={`Reproducir animación narrada de ${explainer.courseLabel}`}
+      data-label-play={`Reproducir animación narrada de ${explainer.courseLabel}`}
+      data-label-pause={`Pausar animación narrada de ${explainer.courseLabel}`}
+    >
+      <span data-gax-icon-play aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
+          <path d="M3.4 1.9L12 7L3.4 12.1V1.9Z" />
+        </svg>
+      </span>
+      <span data-gax-icon-pause hidden aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
+          <rect x="2.2" y="1.8" width="3.2" height="10.4" rx="0.9" />
+          <rect x="8.6" y="1.8" width="3.2" height="10.4" rx="0.9" />
+        </svg>
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="motion-track motion-track--interactive gax-scrub"
+      data-gax-scrub
+      aria-label={`Mover línea de tiempo de ${explainer.courseLabel}`}
+    >
+      <span class="motion-fill" data-gax-fill></span>
+      {explainer.scenes.slice(1).map(scene => (
+        <span
+          class="gax-scene-tick"
+          style={`left:${((scene.start / Math.max(1, explainer.durationSeconds)) * 100).toFixed(2)}%`}
+          aria-hidden="true"
+        ></span>
+      ))}
+    </button>
+
+    <div class="motion-meta-group">
+      <button
+        type="button"
+        class="gax-speed-btn"
+        data-gax-rate
+        aria-label="Cambiar velocidad de reproducción (actual 1×)"
+      >
+        1×
+      </button>
+      <span class="motion-chapter-readout" data-gax-scene-readout>{firstScene?.index} · {firstScene?.label}</span>
+      <span class="motion-time-readout" data-gax-time>0:00 / {formatClock(explainer.durationSeconds)}</span>
+    </div>
+  </div>
+
+  <!-- 5-scene jump strip -->
+  <div class="motion-chapters gax-scene-tabs js-only" role="group" aria-label={`Escenas sincronizadas de ${explainer.courseLabel}`}>
+    {explainer.scenes.map((scene, idx) => (
+      <button
+        type="button"
+        class="motion-chapter-btn"
+        data-gax-jump-scene={scene.id}
+        data-gax-time-target={scene.start}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+      >
+        {scene.index} · {scene.label}
+      </button>
+    ))}
+  </div>
+
+  <!-- P3 Disclosure + Accessible Collapsible Transcript -->
+  <div class="gax-foot">
+    <p class="gax-disclosure">{explainer.disclosure}</p>
+    <details class="gax-transcript">
+      <summary>Leer guion completo de las {explainer.scenes.length} escenas</summary>
+      <ol class="gax-transcript-list">
+        {explainer.cues.map(cue => (
+          <li>
+            <span class="gax-tr-time">{formatClock(cue.start)}</span>
+            <span class="gax-tr-tag">{cue.tag}</span>
+            <p>{cue.display}</p>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </div>
+  {canvasSpecJson
+    ? <script is:inline type="application/json" data-gax-spec set:html={canvasSpecJson}></script>
+    : <script is:inline type="application/json" data-gax-copy set:html={canvasCopyJson}></script>}
+</figure>

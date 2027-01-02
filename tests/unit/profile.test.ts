@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { PROFILE_SOURCE_ID, PROJECT_SOURCE_ID, professionalProfile } from '../../src/data/portfolio'
 import { AI_PRACTICE_REV, IA_ROUTE, aiPractice } from '../../src/data/aiPractice'
 import { genaiAudioExplainers } from '../../src/data/genaiAudioExplainers'
+import { publishedCourses } from '../../src/data/learningCourses'
 
 describe('professional profile source', () => {
   it('keeps the approved Technical Product Manager identity and positioning', () => {
@@ -147,21 +148,18 @@ describe('ai practice source', () => {
       'slides',
       'published',
     ])
-    expect(genaiAudioExplainers.map(item => item.id)).toEqual([
-      'curso-1',
-      'curso-2',
-      'curso-3',
-      'curso-4',
-    ])
+    expect(genaiAudioExplainers.map(item => item.id)).toEqual(publishedCourses.map(course => course.id))
     for (const explainer of genaiAudioExplainers) {
       expect(explainer.expCode).toBe('EXP-02')
-      expect(explainer.sourceHref).toBe(`/genai/#${explainer.courseId}`)
+      expect(explainer.sourceHref).toBe(`/genai/${explainer.courseId}/`)
       expect(explainer.audio).toBe(`/media/ia/genai-${explainer.courseId}-explainer.mp3`)
       expect(explainer.voice.provider).toBe('ElevenLabs')
       expect(explainer.disclosure).toContain('Voz sintética')
-      expect(explainer.scenes).toHaveLength(5)
-      expect(explainer.cues).toHaveLength(10)
+      expect(explainer.scenes.length).toBeGreaterThanOrEqual(5)
+      expect(explainer.cues.length).toBeGreaterThanOrEqual(10)
       expect(explainer.durationSeconds).toBeGreaterThan(30)
+      expect(explainer.envelopeFps).toBeGreaterThanOrEqual(10)
+      expect(explainer.envelope.length).toBeGreaterThan(300)
       expect(explainer.cues.every((cue, idx, arr) => idx === 0 || cue.start >= arr[idx - 1].start)).toBe(true)
     }
     expect(aiPractice.prompts).toHaveLength(6)

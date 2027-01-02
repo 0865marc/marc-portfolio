@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Offline reproducible pipeline: /genai/ notes -> structured script -> ElevenLabs TTS
- * with character-level timestamps -> CBR mono MP3 -> typed src/data/genaiAudioExplainers.ts.
+ * Offline reproducible pipeline: /genai/curso-X/ notes -> dual-track script -> ElevenLabs TTS
+ * with character-level timestamps -> compact CBR mono MP3 + 15 Hz RMS speech envelope ->
+ * typed src/data/genaiAudioExplainers.ts powering live 60fps Canvas 2.5D stages.
  *
  * Usage:
- *   ELEVENLABS_API_KEY=... node scripts/generate-genai-audio-explainer.mjs curso-3
- *   ELEVENLABS_API_KEY_FILE=/path/to/key node scripts/generate-genai-audio-explainer.mjs curso-3
+ *   ELEVENLABS_API_KEY=... node scripts/generate-genai-audio-explainer.mjs curso-1 curso-2 curso-3 curso-4 curso-5
+ *   ELEVENLABS_API_KEY_FILE=/path/to/key node scripts/generate-genai-audio-explainer.mjs
  */
 import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
@@ -19,6 +20,8 @@ const GENERATED_DIR = join(SCRIPTS_DIR, 'generated')
 const OUTPUT_TS = join(ROOT, 'src/data/genaiAudioExplainers.ts')
 
 const SEPARATOR = ' '
+const ENVELOPE_FPS = 15
+const BASE36 = '0123456789abcdefghijklmnopqrstuvwxyz'
 
 function roundTime(value) {
   return Math.round(Math.max(0, value) * 100) / 100
@@ -86,7 +89,6 @@ function extractCueTimings(cues, ranges, alignment, totalDuration) {
     }
   })
 
-  // Ensure monotonically non-decreasing cue boundaries cleanly aligned to speech onsets
   for (let i = 0; i < timedCues.length; i += 1) {
     if (i === 0) timedCues[i].start = 0
     if (i < timedCues.length - 1) {
@@ -113,6 +115,46 @@ function probeDurationSeconds(audioFilePath) {
     throw new Error(`Invalid audio duration from ffprobe: ${out}`)
   }
   return roundTime(duration)
+}
+
+/**
+ * Extracts a compact base36-encoded speech RMS envelope at ENVELOPE_FPS (1 char = 0..35)
+ * so the live Canvas 2.5D engine reacts smoothly to Ricky's real vocal energy at ~1.5 KB/course.
+ */
+function extractEnvelopeBase36(audioFilePath, sampleRate = 8000) {
+  const raw = execFileSync(
+    'ffmpeg',
+    [
+      '-v', 'error',
+      '-i', audioFilePath,
+      '-ac', '1',
+      '-ar', String(sampleRate),
+      '-f', 'f32le',
+      'pipe:1',
+    ],
+    { maxBuffer: 64 * 1024 * 1024 },
+  )
+  const samples = new Float32Array(raw.buffer, raw.byteOffset, Math.floor(raw.byteLength / 4))
+  const windowSize = Math.max(1, Math.round(sampleRate / ENVELOPE_FPS))
+  const rmsValues = []
+  for (let offset = 0; offset < samples.length; offset += windowSize) {
+    const end = Math.min(samples.length, offset + windowSize)
+    let sumSq = 0
+    for (let i = offset; i < end; i += 1) {
+      const s = samples[i]
+      sumSq += s * s
+    }
+    rmsValues.push(Math.sqrt(sumSq / Math.max(1, end - offset)))
+  }
+  const sorted = [...rmsValues].sort((a, b) => a - b)
+  const p95 = sorted[Math.floor(sorted.length * 0.95)] || 0.25
+  const norm = Math.max(0.05, p95)
+  return rmsValues
+    .map(v => {
+      const clamped = Math.min(1, Math.max(0, Math.pow(v / norm, 0.78)))
+      return BASE36[Math.min(35, Math.round(clamped * 35))]
+    })
+    .join('')
 }
 
 async function synthesizeExplainer(specPath, apiKey) {
@@ -154,20 +196,19 @@ async function synthesizeExplainer(specPath, apiKey) {
     const targetPublicPath = join(ROOT, 'public', spec.audioPath.replace(/^\/+/, ''))
     await mkdir(dirname(targetPublicPath), { recursive: true })
 
-    const bitrate = `${spec.audioBitrateKbps || 48}k`
-    // CBR mono MP3 preserves exact audio.currentTime seeking and keeps G3 media budget tight.
+    const bitrateKbps = spec.audioBitrateKbps || 48
+    const bitrate = `${bitrateKbps}k`
+    // Studio-clarity mono speech MP3 (default 48 kbps CBR 24 kHz; supports <=20k ABR if explicitly configured).
+    const rateArgs = bitrateKbps <= 20
+      ? ['-ar', '22050', '-codec:a', 'libmp3lame', '-abr', '1', '-b:a', bitrate]
+      : ['-ar', '24000', '-codec:a', 'libmp3lame', '-b:a', bitrate, '-minrate', bitrate, '-maxrate', bitrate, '-bufsize', bitrate]
     execFileSync(
       'ffmpeg',
       [
         '-y',
         '-i', rawMp3,
         '-ac', '1',
-        '-ar', '44100',
-        '-codec:a', 'libmp3lame',
-        '-b:a', bitrate,
-        '-minrate', bitrate,
-        '-maxrate', bitrate,
-        '-bufsize', bitrate,
+        ...rateArgs,
         '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
         targetPublicPath,
       ],
@@ -176,6 +217,7 @@ async function synthesizeExplainer(specPath, apiKey) {
 
     const durationSeconds = probeDurationSeconds(targetPublicPath)
     const audioBytes = (await stat(targetPublicPath)).size
+    const envelope = extractEnvelopeBase36(targetPublicPath)
     const alignment = payload.alignment || payload.normalized_alignment
     const timedCues = extractCueTimings(spec.cues, ranges, alignment, durationSeconds)
 
@@ -208,9 +250,11 @@ async function synthesizeExplainer(specPath, apiKey) {
         voiceLabel: spec.voice.voiceLabel,
       },
       audio: spec.audioPath,
-      audioBitrateKbps: spec.audioBitrateKbps || 48,
+      audioBitrateKbps: bitrateKbps,
       audioBytes,
       durationSeconds,
+      envelopeFps: ENVELOPE_FPS,
+      envelope,
       scriptPrompt: spec.scriptPrompt,
       marcReview: spec.marcReview,
       scenes: timedScenes,
@@ -219,7 +263,7 @@ async function synthesizeExplainer(specPath, apiKey) {
 
     await mkdir(GENERATED_DIR, { recursive: true })
     await writeFile(join(GENERATED_DIR, `${spec.id}.generated.json`), `${JSON.stringify(generated, null, 2)}\n`, 'utf8')
-    console.log(`Generated ${spec.id}: ${durationSeconds}s, ${audioBytes} bytes (${(audioBytes / 1024).toFixed(1)} KB), ${timedCues.length} cues`)
+    console.log(`Generated ${spec.id}: ${durationSeconds}s, ${audioBytes} bytes (${(audioBytes / 1024).toFixed(1)} KB), ${timedCues.length} cues, ${envelope.length} RMS samples`)
   } finally {
     await rm(workDir, { recursive: true, force: true })
   }
@@ -238,7 +282,7 @@ async function emitTypedDataModule() {
   const sceneIdUnion = sceneIds.map(id => `'${id}'`).join(' | ')
 
   const ts = `// Auto-generated by scripts/generate-genai-audio-explainer.mjs.
-// Edit scripts/genai-explainers/<course>.json and re-run the pipeline to regenerate audio & timings.
+// Edit scripts/genai-explainers/<course>.json and re-run the pipeline to regenerate audio, RMS envelope & timings.
 
 export type GenaiAudioSceneId = ${sceneIdUnion}
 
@@ -284,6 +328,8 @@ export type GenaiAudioExplainer = {
   audioBitrateKbps: number
   audioBytes: number
   durationSeconds: number
+  envelopeFps: number
+  envelope: string
   scriptPrompt: string
   marcReview: readonly string[]
   scenes: readonly GenaiAudioScene[]

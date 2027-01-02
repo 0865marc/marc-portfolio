@@ -3,12 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 import SiteHeader from '../../components/SiteHeader.astro'
 import SiteFooter from '../../components/SiteFooter.astro'
 import CommandPalette from '../../components/CommandPalette.astro'
-import LearningNotes from '../../components/LearningNotes.astro'
-import GenaiWalkthrough from '../../components/GenaiWalkthrough.astro'
-import GenaiAudioStage from '../../components/GenaiAudioStage.astro'
-import { genaiAudioExplainers } from '../../data/genaiAudioExplainers'
 import {
   learningCourses,
+  publishedCourses,
   trainingChecks,
   glossaryCategories,
   humanGlossary,
@@ -16,14 +13,11 @@ import {
   GENAI_ROUTE,
 } from '../../data/learningCourses'
 import '../../learning.css'
-
-const publishedCount = learningCourses.filter(course => course.available).length
-const audioExplainerByCourse = new Map(genaiAudioExplainers.map(explainer => [explainer.courseId, explainer]))
 ---
 
 <BaseLayout
   title="Generative AI Engineering with LLMs — Cuaderno Técnico | Marc Teixidó"
-  description="Cuaderno técnico de la especialización IBM Generative AI Engineering with LLMs: fundamentos de tokenización, embeddings, Transformers, LoRA/QLoRA, SFT y Reward Modeling con diapositivas narradas y glosario."
+  description="Cuaderno técnico en subrutas de la especialización IBM Generative AI Engineering with LLMs: temarios desarrollados, animaciones Canvas 2.5D narradas, glosario de 52 conceptos y 11 fallos silenciosos al entrenar LLMs."
   canonicalPath={GENAI_ROUTE}
 >
   <SiteHeader active="learning" />
@@ -36,144 +30,99 @@ const audioExplainerByCourse = new Map(genaiAudioExplainers.map(explainer => [ex
             <svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9.5L2.5 2.5M2.5 7.5v-5h5"/></svg>
           </a>
           <div class="flex flex-wrap gap-2">
+            <a class="control" href="#temario-cursos">
+              Temario ({publishedCourses.length}/{learningCourses.length})
+              <svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>
+            </a>
             <a class="control" href="#glosario-humano">
-              Glosario humano
+              Glosario ({humanGlossary.length})
               <svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>
             </a>
             <a class="control" href="#checklist-entrenamiento">
-              Checklist de entrenamiento
+              Fallos silenciosos ({trainingChecks.length})
               <svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>
             </a>
           </div>
         </div>
 
-        <p class="section-kicker">Cuaderno técnico · IBM / Coursera ({publishedCount} de {learningCourses.length} cursos publicados)</p>
+        <p class="section-kicker">Cuaderno técnico · IBM / Coursera ({publishedCourses.length} de {learningCourses.length} cursos publicados)</p>
         <h1 data-route-heading tabindex="-1">Generative AI Engineering with LLMs</h1>
         <p class="learning-intro">
-          Apuntes propios, diapositivas HTML narradas y referencia práctica a partir de <a href={specializationUrl} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">IBM Generative AI Engineering with LLMs<svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4.5 2.5h5v5"/></svg></a>: primero la intuición y el problema real, después las matemáticas, las reglas prácticas y cómo se aplica en producto.
+          Apuntes completos y narrados en español a partir de <a href={specializationUrl} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">IBM Generative AI Engineering with LLMs<svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4.5 2.5h5v5"/></svg></a>. Cada temario vive en su propia subruta con hilo conductor, ejemplos reales de laboratorio, animación <strong>Canvas 2.5D narrada con ElevenLabs</strong>, su glosario y sus fallos silenciosos.
         </p>
+
+        <div class="hub-stats" aria-label="Resumen del cuaderno publicado">
+          <div><span>SUBRUTAS PUBLICADAS</span><strong>{publishedCourses.length} de {learningCourses.length} cursos</strong></div>
+          <div><span>ANIMACIONES 2.5D</span><strong>5 piezas · 25 escenas</strong></div>
+          <div><span>GLOSARIO HUMANO</span><strong>{humanGlossary.length} conceptos</strong></div>
+          <div><span>MUSEO DE TRAMPAS</span><strong>{trainingChecks.length} fallos silenciosos</strong></div>
+        </div>
       </header>
 
-      <div class="learning-layout">
-        <nav class="course-nav" aria-label="Cursos de la especialización">
-          <p class="course-nav-title">Temario ({publishedCount}/{learningCourses.length})</p>
-          <details data-course-menu open>
-            <summary>
-              <span>Seleccionar curso<strong data-current-course hidden></strong></span>
-              <span class="course-nav-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
-              </span>
-            </summary>
-            <ol>
-              {learningCourses.map((course, i) => (
-                <li>
-                  {course.available ? (
-                    <a href={`#${course.id}`} data-course-link data-course-short={course.shortTitle} class:list={[`is-${course.status}`]}>
-                      <span>{String(i + 1).padStart(2, '0')}</span>
-                      <span>
-                        {course.shortTitle}
-                        <small class:list={['course-badge-inline', course.status === 'covered' && 'is-covered']}>
-                          {course.status === 'in-progress' ? 'Módulo 1 · En curso' : 'Cubierto'}
-                        </small>
-                      </span>
-                    </a>
-                  ) : (
-                    <button type="button" class="course-unavailable" disabled>
-                      <span>{String(i + 1).padStart(2, '0')}</span>
-                      <span>
-                        {course.shortTitle}
-                        <small>Contenido no publicado</small>
-                      </span>
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </details>
-        </nav>
-
-        <div class="learning-content">
-          <div class="course-sections">
-            {learningCourses.map((course, i) => {
-              if (!course.available) return null
-              const audioExplainer = audioExplainerByCourse.get(course.id)
-              return (
-              <section id={course.id} class="course-section" aria-labelledby={`${course.id}-title`}>
-                <header class="course-header">
-                  <p class="course-number">
-                    Curso {String(i + 1).padStart(2, '0')}
-                    <span class:list={[course.status === 'in-progress' && 'is-progress']}>{course.statusLabel}</span>
-                    {audioExplainer ? (
-                      <span class="is-motion">Diapositivas narradas · {audioExplainer.scenes.length} viñetas</span>
-                    ) : (
-                      course.walkthrough && <span class="is-motion">Recorrido visual · 4 pasos</span>
-                    )}
-                  </p>
-                  <h2 id={`${course.id}-title`} data-route-heading tabindex="-1">{course.title}</h2>
-                  <a class="course-source" href={course.url} target="_blank" rel="noopener noreferrer" title="Se abre en una nueva pestaña">
-                    <span>{course.officialTitle}</span>
-                    <svg class="genai-inline-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4.5 2.5h5v5"/></svg>
-                  </a>
-                  <p class="course-oneliner">{course.oneLiner}</p>
-                </header>
-
-                <div class="course-explainer">
-                  <div class="course-copy">
-                    <h3>{course.question}</h3>
-                    <p>{course.description}</p>
-                    <dl>
-                      {course.ideas.map(([term, explanation]) => (
-                        <div>
-                          <dt>{term}</dt>
-                          <dd>{explanation}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                </div>
-
-                {audioExplainer ? (
-                  <GenaiAudioStage explainer={audioExplainer} />
-                ) : (
-                  course.walkthrough && <GenaiWalkthrough walkthrough={course.walkthrough} />
-                )}
-
-                {course.nextNote && (
-                  <aside class="genai-next-callout" aria-label="Siguiente módulo en curso">
-                    <span class="genai-next-kicker">SIGUIENTE PASO EN COURSERA</span>
-                    <p>{course.nextNote}</p>
-                  </aside>
-                )}
-
-                <LearningNotes course={course.id} />
-
-                {course.quiz && course.quiz.length > 0 && (
-                  <div class="course-quiz">
-                    <p class="course-quiz-kicker">Ponte a prueba · Preguntas rápidas</p>
-                    {course.quiz.map(([question, answer]) => (
-                      <details>
-                        <summary>{question}</summary>
-                        <p>{answer}</p>
-                      </details>
-                    ))}
-                  </div>
-                )}
-              </section>
-              )
-            })}
+      <section id="temario-cursos" aria-labelledby="hub-syllabus-title" class="scroll-mt-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="section-kicker">Mapa del recorrido · De texto crudo a modelos alineados</p>
+            <h2 id="hub-syllabus-title" class="ds-section-title mt-3">Temario por subrutas</h2>
           </div>
+          <a class="button-dark" href="/genai/curso-1/">Empezar por Curso 01 <span aria-hidden="true">→</span></a>
         </div>
-      </div>
+
+        <ol class="hub-course-grid" aria-label="Cursos de la especialización">
+          {learningCourses.map(course => (
+            <li class:list={['hub-course-card', !course.available && 'is-pending', course.status === 'in-progress' && 'is-progress']}>
+              <div class="hub-card-top">
+                <span class="hub-course-num">CURSO {course.number}</span>
+                <div class="hub-card-badges">
+                  <span class:list={['hub-status-pill', `is-${course.status}`]}>{course.statusLabel}</span>
+                  {course.available && <span class="hub-motion-pill">Canvas 2.5D · 5 escenas</span>}
+                </div>
+              </div>
+
+              {course.available ? (
+                <>
+                  <h3>
+                    <a class="hub-card-title-link" href={course.href}>{course.title}</a>
+                  </h3>
+                  <p class="hub-card-question">{course.question}</p>
+                  <p class="hub-card-summary">{course.narrativeHook}</p>
+                  <ul class="hub-card-highlights">
+                    {course.highlights.map(item => <li>{item}</li>)}
+                  </ul>
+                  <div class="hub-card-foot">
+                    <span class="hub-card-meta">{course.readingPattern} · {course.quiz.length} preguntas</span>
+                    <a class="button-dark" href={course.href}>
+                      Abrir Curso {course.number} <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h3>{course.title}</h3>
+                  <p class="hub-card-summary">{course.hubSummary}</p>
+                  <div class="hub-card-foot">
+                    <span class="hub-card-meta">{course.officialTitle}</span>
+                    <button type="button" class="course-unavailable hub-pending-btn" disabled>
+                      <span>{course.shortTitle}</span>
+                      <small>Contenido no publicado</small>
+                    </button>
+                  </div>
+                </>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
 
     <section id="glosario-humano" aria-labelledby="glosario-title" class="ds-paper-plain genai-glossary-band scroll-mt-6" data-glossary-root>
       <div class="ds-container">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="max-w-2xl">
-            <p class="section-kicker">Referencia rápida · Cursos 01 a 05 (M1)</p>
+            <p class="section-kicker">Referencia completa · Cursos 01 a 05 (M1)</p>
             <h2 id="glosario-title" class="ds-section-title mt-3">Glosario humano</h2>
             <p class="mt-3 text-base font-light leading-relaxed text-[#363632]">
-              Los {humanGlossary.length} conceptos clave de la especialización explicados sin humo, con analogía directa y salto al curso donde se desarrollan.
+              Los {humanGlossary.length} conceptos clave del cuaderno explicados sin humo, con analogía directa y enlace a la subruta donde se desarrollan.
             </p>
           </div>
           <p class="ds-meta" data-glossary-count>{humanGlossary.length} de {humanGlossary.length} conceptos</p>
@@ -210,7 +159,7 @@ const audioExplainerByCourse = new Map(genaiAudioExplainers.map(explainer => [ex
             <li class="glossary-card" data-glossary-item data-category={entry.category}>
               <div class="glossary-card-head">
                 <span class="glossary-tag">{entry.categoryLabel}</span>
-                <a class="glossary-jump" href={`#${entry.courseId}`}>
+                <a class="glossary-jump" href={`/genai/${entry.courseId}/#glosario-curso`}>
                   <span>{entry.courseId.replace('curso-', 'C0')}</span>
                   <svg class="genai-inline-icon" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4.5 2.5h5v5"/></svg>
                 </a>
@@ -228,10 +177,10 @@ const audioExplainerByCourse = new Map(genaiAudioExplainers.map(explainer => [ex
     <section id="checklist-entrenamiento" aria-labelledby="checklist-title" class="ds-dark scroll-mt-6">
       <div class="ds-container">
         <div class="max-w-3xl">
-          <p class="section-kicker">Checklist técnico · PyTorch, Hugging Face, PEFT y TRL</p>
+          <p class="section-kicker">Museo de trampas · PyTorch, Hugging Face, PEFT y TRL</p>
           <h2 id="checklist-title" class="ds-section-title mt-3">Fallos silenciosos al entrenar LLMs</h2>
           <p class="mt-4 text-base font-light leading-relaxed text-[#cfcdc5]">
-            En pipelines reales de entrenamiento y fine-tuning muchos errores no lanzan ninguna excepción: el código corre y la pérdida baja, pero el modelo aprende mal. Estos {trainingChecks.length} controles resumen los fallos silenciosos más habituales y cómo comprobarlos antes de dar un entrenamiento por bueno.
+            En pipelines reales muchos bugs no lanzan ninguna excepción: el código corre y la pérdida baja, pero el modelo aprende mal. Estos {trainingChecks.length} controles reúnen las trampas reales cazadas en los laboratorios de los Cursos 01 a 05 (cada subruta detalla además sus propios controles).
           </p>
         </div>
 
@@ -240,7 +189,7 @@ const audioExplainerByCourse = new Map(genaiAudioExplainers.map(explainer => [ex
             <li class="check-card">
               <div class="check-head">
                 <span class="check-num">{String(item.id).padStart(2, '0')}</span>
-                <span class="check-stage">{item.stage}</span>
+                <a class="check-stage-link" href={`/genai/${item.courseId}/#fallos-curso`}>{item.stage} ↗</a>
               </div>
               <h3>{item.pitfall}</h3>
               <p class="check-why">{item.why}</p>
@@ -254,6 +203,5 @@ const audioExplainerByCourse = new Map(genaiAudioExplainers.map(explainer => [ex
     <SiteFooter />
   </main>
   <CommandPalette />
-  <style set:html={learningCourses.filter(course => course.available).map(course => `.learning-page:has(#${course.id}:target) [data-course-link][href="#${course.id}"] { background: #141414; color: #f3f2ee; font-weight: 500; } .learning-page:has(#${course.id}:target) [data-course-link][href="#${course.id}"] > span:first-child { color: #ff8559; } .learning-page:has(#${course.id}:target) [data-course-link][href="#${course.id}"] .course-badge-inline { color: #d6d4cc; } .learning-page:has(#${course.id}:target) [data-course-link][href="#${course.id}"].is-in-progress .course-badge-inline { color: #ff8559; }`).join('\n')} />
   <script src="../../scripts/learningLabs.ts"></script>
 </BaseLayout>

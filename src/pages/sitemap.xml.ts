@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { projects } from '../data/portfolio'
+import { publishedCourses } from '../data/learningCourses'
 
 export const prerender = true
 
@@ -16,6 +17,7 @@ export const GET: APIRoute = ({ site }) => {
     { path: '/', lastmod: null },
     { path: '/ia/', lastmod: null },
     { path: '/genai/', lastmod: null },
+    ...publishedCourses.map(course => ({ path: course.href, lastmod: null })),
     { path: '/colophon/', lastmod: null },
     ...projects.map(project => ({ path: project.href, lastmod: '2026-09-16' })),
   ]

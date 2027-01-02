@@ -1,0 +1,22 @@
+schema_version: 1
+task_id: "20270101-genai-curso5-canvas"
+review_status: pending
+summary: "Course 05 uses a narrated Canvas stage with cue-based diagrams for SFT and pairwise reward modeling."
+knowledge_delta:
+  added_nodes:
+    - path: "src/scripts/genaiScenes/curso5.ts"
+      symbol: "renderCurso5"
+      fact: "The renderer follows the narration cue index and normalized progress. Keep cue order aligned with the Course 05 script."
+      evidence: "src/scripts/genaiCanvasStage.ts; scripts/genai-explainers/curso-5.json"
+  changed_nodes: []
+  deprecated_nodes: []
+  adr_needed: false
+  adr_reason: ""
+  design_changed: false
+  design_notes: ""
+  stale_knowledge:
+    - path: ".agents/context/architecture.md"
+      fact: "Entry and route selection and Styling and interaction still describe a Course 5 walkthrough. The published course uses GenaiCanvasStage with local narration."
+      evidence: "src/components/GenaiCanvasStage.astro; src/scripts/genaiCanvasStage.ts; tests/e2e/site.spec.ts"
+reviewed_by: ""
+reviewed_at: null

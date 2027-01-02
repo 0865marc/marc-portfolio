@@ -33,4 +33,4 @@ Astro pages under [`src/pages/`](../../src/pages/) emit directory-format static 
 
 ## Build boundary
 
-`npm run build` runs `astro check` and emits static output in `dist/`. `npm run verify` runs `.agents` validation, TypeScript/Astro checks, unit tests, static-output privacy/contract tests, and asset-budget verification (`scripts/measure-route-assets.mjs`).
+`npm run build` runs `astro check` and emits static output in `dist/`. `npm run verify` runs `.agents` validation, TypeScript/Astro checks, unit tests, static-output privacy/contract tests, profile checks, and local-only asset telemetry (`scripts/measure-route-assets.mjs`, enforcing zero remote media/CSS references; G3 byte caps retired on 2027-01-01).

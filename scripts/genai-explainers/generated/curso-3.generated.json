@@ -4,11 +4,11 @@
   "courseId": "curso-3",
   "courseNumber": "03",
   "courseLabel": "Curso 03 · Transformers y familias",
-  "sourceHref": "/genai/#curso-3",
-  "kicker": "EXP-02 · APUNTES /GENAI/ → GUION IA + VOZ ELEVENLABS + ANIMACIÓN SVG",
-  "title": "Convertir apuntes técnicos de /genai/ en píldora narrada y animada",
-  "summary": "Experimento reproducible a partir de mis apuntes del Curso 3 en /genai/: genero con IA un guion estructurado que separa notación técnica de texto fonético para TTS, sintetizo la locución en español con timestamps por carácter mediante ElevenLabs y sincronizo un escenario vectorial HTML/SVG con transcripción clicable.",
-  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como experimento de IA basado en mis apuntes reales de /genai/#curso-3; no es mi voz personal.",
+  "sourceHref": "/genai/curso-3/",
+  "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 03 · EL CORAZÓN DEL TRANSFORMER",
+  "title": "El corazón del Transformer y las tres grandes familias",
+  "summary": "Animación Canvas 2.5D narrada paso a paso desde los apuntes del Curso 3 en /genai/curso-3/: de vectores estáticos de «banco» y el problema del orden a Positional Encoding, atención Q·K·V con √d_k, dim=-1 y O(S²), Multi-Head, bloque apilable [B, S, D], doble máscara de padding en AG News, las tres familias (GPT causal, BERT bidireccional con MLM 80/10/10 + NSP, traductor Encoder-Decoder Multi30K con hasta 4 máscaras), Decoding sin tocar pesos, batch_first=True y entrenamiento a escala en GPU.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-3/; no es mi voz personal.",
   "voice": {
     "provider": "ElevenLabs",
     "modelId": "eleven_multilingual_v2",
@@ -17,156 +17,257 @@
   },
   "audio": "/media/ia/genai-curso-3-explainer.mp3",
   "audioBitrateKbps": 48,
-  "audioBytes": 706316,
-  "durationSeconds": 117.63,
-  "scriptPrompt": "A partir de los apuntes verificados de /genai/#curso-3 (learningCourses.ts + LearningNotes.astro), redacta un guion educativo de ~90 s en español dividido en 5 escenas y 10 cues. Para cada cue devuelve: sceneId, focus visual, display (notación real: Q·Kᵀ/√d_k, O(S²), −∞, batch_first=True, <pad>) y spoken (versión fonética natural para TTS en español, cuidando acentuación técnica). No añadas afirmaciones fuera del temario.",
+  "audioBytes": 2894060,
+  "durationSeconds": 482.23,
+  "envelopeFps": 15,
+  "envelope": "0qyt8zi5vualmzzhxp7ilyvrddojalptj4moih9643000000001ljdsmpffk9jvyr6vpa4456ztzmzwrqsuyp3enf400000jmjypdfqzzb8301107ozoyvroswrbgzwrlmzun4tumf0mvk95mbafa400000000000eshygsouo4nrrtudwqxsm9yxwl5ijgayllf9rpn8miybn830000000000000000000nqmwq9zqqvhqvsjj3frf4ijanikxwlme1111007m5xgozlumqvqse7jmm4d9zitf3molgdlgdo85bg810000000008rruwzze70jztqskhgvo11000000kxvpvijukzvsjolce82000000001mi5uq6ef7200000kzauzjzelma5usgqmhgn5de7200000001fpuzwuc68tzevdptnqxevu91nhlbdb83300000000bi9mk1tz5lj84lenoi2ztcoe400000000017zxtd6kp1poxtatpoakznhok6gkmgdfa4400000000mroc3xouusm9nhhqkl5lcgl8zw6mf400000025szvomqi6izxduvh420000009zvwi9qzlxovt6jhc3szvl4nsrimewgdlszkg71000000000wzo6tuwkyuqvgljwm5re5cjrpnuxcf6hxlgmbpofelziid53000000014zznlxl612332fzbvtrymszezqyyvm8wtnjghpfkg5mke9e72000000004wxxsrof9n7ihgzwewqog9ogl5oqrfgf50000000004smuxnugaznjefig3wyobko8p4mnmea5200000006raqyyo5xmvpi2szrvvwuc4mkl6hojshd9200000000jvxytk2ozgtzxtanmilfca71000000000000gvdvdmm61001100nxh9yzwhxoak7g2uxwlp6pztrg21110tt8qtt4t9x8kjqlrmi8pmoul4iafsttmidlgpj70pkeqj7ghovs6mrf6qq7agiq9edc54000000000000isystnb2n5fl75b4100000000gjaircizztpkpplafzrie610001124xbxwztzpbyxqic00000nlyafvquo7lz5l7z9o8o6nbb710000000iz3w8o7urpnprszzlkmimm4znka400000000uwycezwsszzriphoheg9e82000000bnzrugrmed50000000004kvumhofzyfxiuqznxg700004vzjc410000009mrul5uxng7ueme7skfejvihofqwd00000hruv7z6swbzucnzqvhzuvwf001106wzh9vre8zsnf9kc8db50000000005slmnp4000000000uwczuxsp97hzoifnf5zx8mzhbuqjg66pj8644100000003zzxrp8dyrvdsze1jyuar6jznoh6nszu7jalkcb964100000008tjoxdzm500001syxlpogg74400000000kxiruw7tk6rs6xsb6320000isflmlzrn6n9sqd9610002orphpk9khszuv8000000bzqsh4000kyzjh61000czzqsg3009ozqt7cf6sxkdg600001110ne8zm3ppdkhjkxc3rrhjiflwwt3phhknidpiid62000000000000001zyybkhwigusrpb7ih8hfjfaghtw31ipcpzhzhni2hdoxsokfkke4fqga7441000000000008uzixu611109yszgcsssg6cxqi2mvotqpmdmagh6wn5lm52ed5vtpkb1uzqic500000014dukaoxohjgffc8ltlhkmge5szrh70000000wqrpvsr35yzd8pjnvk9jbah4jpgac743000000000nwq7wo7ig71000000002arxqvfipkmrkityxrg200qylaoevlmk2vznbsus70tr9ixjecha30000008evozv200000000008zzztbkayoqmn9mqyjkvqg60evzzmizz8gpgz6pdcpcd92000000000000kz84zwrvvidl8mizwwl44000002byatlylaghzixfassoqtc2fb30000000000euc1szyswj3khpyur97rxsstessfb610000anqanmgnpzpjwvqu6hrqrtatv5lkcotticnj5ilvqd4hvncekifbalg56a41000000000nzd9zzw7mn7rbki5mqg9510000001rllzovphod3gd7100000006pko7ylombokoc6fhwlsefx98hvk21110ksaxrbzn85kwknh5jfszslid54100000000lzvw5vz64nze7y38rwffqkq3hdeph64100000000jyd4mxovw6inaeup72ie8nkls5f5ee500000000000rlmzyoxwsein5dtk5m6qlhlsijj92dtlie7icnp6aj95kgflz921000000000azyomrf3zztmi900dkrl9uklsf7qi2011110lzq3ztqtadcztitfkfii8czto5ml7tsrituqpc1014isgjf6gdd80su2bst9cjolc2j8kgda64300000000005phk8gqz2puf11222guamskzg6zvunitf2l9h5lpmb5hji6uhjd6410000008cqc2pqpzlrll6iurl8gf4fnfkl75laagbczrkb50011110hzs8nryvn911100pzpio9npspqd4mjkj8pdnmbb74300000000000mvtbyq3kvzxexpog1eh9yxqvk430110frzmzxnqhjzv5qm6ezxpk1kqksytoflti1101go637zrmsh4211210jpl8snjkmoidd620000001hputuhhtzxroj705rih4iijh8papnhaa6410000009ctv9pxt8410000aokkahisqa41232miyrnbkyuksjahmzsrr530100ryzxm0ordhgixg37weap5idjjizm20rkika6hkzvl92hsuhhniopg8f84300000000000izuuzxrgus8gypvr57hp2ptxt9lkinifqchyikg610012213zrupsdojekuvg7vx3hsc01221zvo8zt7ostusslklc8zqdbuq7ec541000000000wurzqsr5wznvxq4l6jjzzsto6ig6baegteki3wg2txi3khd8mws7imbk8llpuod74310000000000gyyu6ntstqzxnlcit4amf8520000erqozx71srzkuwl5311111odzshttvykzwinn3jh7txtitflzv6otgfugpaqiedb4000000000000kzu4wpuojzznuo4kek9yywusgosh6mh3bc441000000cpltxy6qojotqj7lf5ozkeja301fnvmbkvkkmdgf8ozle8100000000azxz70yzapv8iwndozvksnap64zzquicqjestzwuqo9kqqzre2100000clzzzirxveohgdipl8h93000000oggitzkxmkszxmuh6noia7200000000000000jq6szp4ttrpnkio4twtsvtj90000003zk8zi6rilf8zyf20006pftsg43100016snkgljjb5zvfh741000000000000jzuwvtezxvvmfozojaqljeaqg52000000000001qikfiivxss7sjr5wzbnvjl4jo94ig9300001xzyotzvtalj9be8200008zn2vubxrniun5e9ozqutzum6h7d3zzvsa12328toylzor7weaefzzu6qnvxq57mtrs5irjdiqzvldhmkvslfcoealshde92000000009i98zse11232izgxwusrsi408zztr8nqa5oei24zytk5lncohjnlhe60000000000astmagqmzme0qna4dhmzsnyi3009q7ginzuy4smkmprphli68m63j82000000008mp9zejpavrpzqb2001106zosztsnnhb4100003mxrkzymyk340tprwzqz6ph5ed4000008ztbhtlgzj8yn9005k7anllyk7oji4rld520000008czz6jzmhzys8o7uuuckrfvllbf9200000003knqwxltn4ntzn7wuh4qxums7vosdm6kyrsnltz8nbjelfcqhokbpfda42000000osftsw3kuo9lru5o3fmysmf42knk3hpzmqmk6imedshkg500000vzzavyrneniuijg6plj0dc64100000000000ouvzsnmgr6lmlhib4000000000xogzuizwh2p6lm5be510000013yzqxztrngb610000000000gqndwr900006j95ztxj80000000nkmcuyri000000000000009xtrk1bzopzh95hoxtgn91gd600000000009zyuyyzqrtu8la4rmnhnm38g820000000000m9pl8psf2zped600000000006yquh3zqpearhsc6mna2mhgktzod7100000000bnkjpzswpuwssbkwt32wtpla3000008izzj0401110vz5ztrzkprglt85kgml9mz9orq5nneflnqgdg9300000000000000009nmmizolfptzsp31115yzzybzy6ooz4twk69ytlonikrzehi920000000000zzzf8ura0000hkzsma4111104xwr3nzuvzyr6izw4jick92wws6pssmp74weeba6520111221wqzk7wrhizn5nr33wznjedd9tznacoegurhd82soeb400000000009lsvd5f5oj7g8jc6zxisp6001005zqeytqxfeqi7f820000003to3g7szpztzoui421000000000ztwtw5opzmmljeggbizpjxievtkp5f8rm7ia40000000ezzs7kli4wn00uxpmu9hnine21100000009siwplo88xohgyqkmedhgpnfgjmj9epzoc400000000000hzqzu5rlf6gpyplfbmtbvpwrzrpiuvj7gsuh9ilrknjellzt9nc2000000000jyzsidmkumxdgn5ariapf4ep9erb310000000004uowvyuwtxqwzp9ali9tz7jibkg1j4jwmsj3s7h6r6qwg2kechdpojaej53zwhe5000000000hxslnd00000pv5zt0onv7nihpyrto4nli4rnhbmhj8ixi620000000000zzzxzetkswp5igluztg501puuxruwz6ttqkpn9jnz7iou5ookktpa3puzykvf6ztsppouo5ikxofmz9stsm2114qkks7ffwzrf80000166txf1000xsrj6000000000001uh3zuknwrihhb40000001owit6xzsetoligyzvtpljgtzl8gwutepjmrwnrj8gngjxosk43spjspff83000000003o5qye000001pszzvuciurknajsmgg95400000000awmkto8k8qnzwd611107szytouh9st6ksnhvurkdohatp5trwvlc7pojtm210000001xrwzmmp6rwmjwuoseno8k84jsjb620000000000dtd1kzs54011101xzrkpkl5lupyxsuilwrb5111100ftiu9rlci7mkzwcjrj5jzv5fjhmm5ptmoxynnslif9qfjfqf9bf620000001wsxuscvlkme7xsk8jh9obb8200000000000qzzwkshi4mzl1jzuvrpcplllynwh4hi5otgelji75dbc9520000000000azztma000003zgezz7qqlepjszolmhhvtnme0follsslbef820011113hvr91ip7pm6oqmiekqejk4dcszquqmfi5g7ewfblidjhzpic6000111119rzzuk4mwg2nm800003kql3nn2gfdlidestke401111110nx7soop6sqshghd2nyvddl4oziwna11110jxzvtwsqnnzm6bn9eb8wsqi8jd2nvsnc4201110hzvdpokkliikuthjnmhkjlca940000000000000iuourlqszong66bmqlzyerfenjighhqzjum5301103ypzqxfrojpzh5lknf4gzm3iv9moopf5arureyl5topohkkbjga3000045rofgfcqshkmnol6ztafd300000007luzlpg301111czwq7rg4pzwanmp6lhtobbe92000000000dzvid9lzxc9701100myogylznvmjng6lloge95300000001jn6rjged6wwy8mqk4lzxdmvopto3nvorpqjmncoa4fd700000000zr5azp9012203zo8qql8z9szj30000it3zz3830q9szqvskoycqormkgld10000009okezmid610000ivojzqivr612211uzzvzvqunqsblog9e8100000000nzuaooofq6lqkamzifvqf206qt7sledtkb7810011100nzzm5wt9ronzcoo78ttzzo6znz8mljxz4iwn6iehzu7jysrjqpk9prfc30000110ktlv4se2id5100000gqdmkb8zozyea12221hz91ttosq5iczvecsampmfd73000000000014pnk4ugej4kjhzw4t5hglyok7eklb0cmwygb7amse86szm8232011216pmkwrgdb7vzp5000000000hsn63vtymsm5putp5eze4sk601110pudz3srsprpejjhszlb31105kc4lo7ek9jabzvgh842000025xzrpi4zzi420bklhhjtmhfvyg610000000000hw4rzzzux7ijjppmhgehrehpmgkgad5ea6o8nkj5dcpt6000000004xdnyyzwsuvbjogvsemrc7lovu38mvz3mp9mopg755000000000nzmto6yr4bri7vzg1bzzsi8qsfna210000000000lzf8rtbjpegc8rojkzb71jzp91hwuuoci6wug8cpq234100000004zqwjxfizlcomzg6uvschmmqhhic4fe7i9bb743000000000000mq6oxo900004timporn8xl5sc9llc60000000000000mpszztxmhuhuzbhoh7ddcys4rrzq5401100dzvzsqizsrcnwj8trk87iyoiokk5i7zhmvj31221kozzsurk4lzzuc2321szfzznxtsojh7mb6rk9fc54100000",
+  "scriptPrompt": "Síntesis pedagógica de 5 guiones elaborados con gpt-6.3-astra (medium) sobre /genai/curso-3/: recorrido completo de 6 escenas y 20 cues de foco único con ejemplos vivos y encadenamiento causal sin límite de peso G3.",
   "marcReview": [
-    "Separación entre notación visible y texto fonético TTS tras revisar el audio: ajusté «cu, ka y uve», «encóder/decóder», Q·Kᵀ / √d_k, O(S²), batch_first=True y <pad> con la voz Ricky de ElevenLabs.",
-    "Contraste 1:1 con /genai/#curso-3: ejemplo «La película no es buena» (68 % en «no»), regla MLM 80/10/10 de BERT y doble máscara de <pad> en PyTorch.",
-    "Audio mono CBR 48 kbps con carga diferida (preload=\"none\") + escenario vectorial SVG en lugar de vídeo para mantener nitidez en 320 px y respetar G3."
+    "Guion maestro integrado a partir de 5 borradores pedagógicos de gpt-6.3-astra (medium) con cierre circular sobre «banco» (parque vs hipoteca) y 1 foco visual por cue.",
+    "Contraste 1:1 con /genai/curso-3/ y Cuaderno Humano: Positional Encoding (sinusoidal/aprendido, 512 vs 10.000), Q·K·V en «La película no es buena» (65/25/10 ilustrativo), 40 vs 2 → >99,999 % y ÷√d_k, dim=-1, O(S²), Multi-Head, bloque [B,S,D] × 12–96, AG News doble <pad> (10 vs 60), GPT causal + autorregresivo + lm_head, BERT bidireccional + MLM 15 % (80/10/10, -100) + NSP, Multi30K Cross-Attention + 4 máscaras, Decoding, batch_first=True y Gradient Accumulation 8×2=16 + fp16/bf16."
   ],
   "scenes": [
     {
-      "id": "paralelo",
+      "id": "posicion",
       "index": "01",
-      "label": "Paralelo + Posición",
+      "label": "Posición",
       "kicker": "ESCENA 01 · DE SECUENCIAL A PARALELO",
-      "title": "Romper el cuello de botella RNN con Positional Encoding",
-      "badge": "TENSOR [B=1, S=5, D]",
+      "title": "De «banco» estático a leer en paralelo con Positional Encoding",
+      "badge": "EMBEDDING + POSICIÓN",
       "start": 0,
-      "end": 21.41
+      "end": 69.17
     },
     {
       "id": "atencion",
       "index": "02",
-      "label": "Atención Q·K·V",
-      "kicker": "ESCENA 02 · SCALED DOT-PRODUCT ATTENTION",
-      "title": "«buena» atiende un 68 % a «no» y escala por √d_k",
-      "badge": "softmax(Q·Kᵀ / √d_k) · V",
-      "start": 21.68,
-      "end": 49.22
+      "label": "Atención",
+      "kicker": "ESCENA 02 · EL MECANISMO Q·K·V POR DENTRO",
+      "title": "Biblioteca Q·K·V, escalado √d_k, mezcla dim=-1, O(S²) y Multi-Head",
+      "badge": "softmax(Q·Kᵀ/√d_k)·V",
+      "start": 69.85,
+      "end": 183.4
     },
     {
-      "id": "mascaras",
+      "id": "bloque",
       "index": "03",
-      "label": "Máscaras",
-      "kicker": "ESCENA 03 · REGLAS DE VISIBILIDAD",
-      "title": "Misma fórmula: −∞ en el futuro vs visión bidireccional",
-      "badge": "CAUSAL vs MLM 80/10/10",
-      "start": 49.89,
-      "end": 72.95
+      "label": "Bloque",
+      "kicker": "ESCENA 03 · APILAR PROFUNDIDAD Y CLASIFICAR",
+      "title": "Anatomía del bloque [B, S, D] × N y doble máscara <pad> en AG News",
+      "badge": "[B, S, D] · AG NEWS",
+      "start": 183.98,
+      "end": 235.42
     },
     {
-      "id": "familias",
+      "id": "gpt-bert",
       "index": "04",
-      "label": "Tres familias",
-      "kicker": "ESCENA 04 · BLOQUES APILABLES",
-      "title": "GPT, BERT y Encoder-Decoder con los mismos bloques",
-      "badge": "x + f(x) · LayerNorm",
-      "start": 73.35,
-      "end": 96.48
+      "label": "GPT y BERT",
+      "kicker": "ESCENA 04 · MISMA FÓRMULA, DISTINTA MÁSCARA",
+      "title": "GPT causal (generar) frente a BERT bidireccional (MLM + NSP)",
+      "badge": "CAUSAL vs BIDIRECCIONAL",
+      "start": 236.08,
+      "end": 356.53
     },
     {
-      "id": "decoding",
+      "id": "traductor",
       "index": "05",
-      "label": "Decoding y PyTorch",
-      "kicker": "ESCENA 05 · INFERENCIA Y ERRORES SILENCIOSOS",
-      "title": "Muestrear sin tocar pesos y blindar batch_first + <pad>",
-      "badge": "TEMP · TOP-P · PYTORCH",
-      "start": 96.91,
-      "end": 117.63
+      "label": "Traductor",
+      "kicker": "ESCENA 05 · ENCODER-DECODER EN MULTI30K",
+      "title": "Cross-Attention sobre memoria reutilizable y hasta 4 máscaras",
+      "badge": "CROSS-ATTENTION · 4 MÁSCARAS",
+      "start": 357.11,
+      "end": 403.1
+    },
+    {
+      "id": "operacion",
+      "index": "06",
+      "label": "Operación",
+      "kicker": "ESCENA 06 · DECODING, PYTORCH Y ESCALA",
+      "title": "Perillas de Decoding, batch_first=True y entrenar cuando no cabe",
+      "badge": "DECODING · [B,S,D] · GPU",
+      "start": 403.77,
+      "end": 482.23
     }
   ],
   "cues": [
     {
       "id": "c01",
-      "sceneId": "paralelo",
-      "focus": "rnn",
-      "tag": "CUELLO DE BOTELLA",
-      "display": "Las RNN leían palabra a palabra comprimiendo toda la frase en un solo vector; en textos largos olvidaban el principio.",
+      "sceneId": "posicion",
+      "focus": "banco-contextual",
+      "tag": "CONTEXTO · BANCO",
+      "display": "En Curso 02, las RNN olvidaban el inicio y Word2Vec daba un único vector fijo a «banco». El Transformer lee la frase en paralelo y separa «banco del parque» de «banco de hipoteca».",
       "start": 0,
-      "end": 9.47
+      "end": 20.55
     },
     {
       "id": "c02",
-      "sceneId": "paralelo",
-      "focus": "position",
-      "tag": "POSITIONAL ENCODING",
-      "display": "El Transformer lee todos los tokens en paralelo y suma Positional Encoding al embedding para distinguir «perro persigue gato» de «gato persigue perro».",
-      "start": 9.9,
-      "end": 21.41
+      "sceneId": "posicion",
+      "focus": "perro-gato",
+      "tag": "ORDEN EN PARALELO",
+      "display": "«El perro persigue al gato» ≠ «El gato persigue al perro». Si todas las palabras entran juntas sin señal de orden, la atención ve exactamente la misma bolsa de palabras.",
+      "start": 21.04,
+      "end": 42.62
     },
     {
       "id": "c03",
-      "sceneId": "atencion",
-      "focus": "qkv",
-      "tag": "QUERY · KEY · VALUE",
-      "display": "Con la atención Q·K·V, Query busca, Key etiqueta y Value aporta contenido: en «La película no es buena», «buena» concentra un 68 % en «no» e invierte su sentido.",
-      "start": 21.68,
-      "end": 35.37
+      "sceneId": "posicion",
+      "focus": "relojes-posicion",
+      "tag": "POSITIONAL ENCODING",
+      "display": "Entrada = Embedding + Positional Encoding (ondas sinusoidales fijas o tabla aprendida nn.Embedding). Calcular la posición 10.000 no garantiza generalizar tras entrenar con 512 tokens.",
+      "start": 43.05,
+      "end": 69.17
     },
     {
       "id": "c04",
       "sceneId": "atencion",
-      "focus": "scale",
-      "tag": "ESCALA √d_k · O(S²)",
-      "display": "Dividir Q·Kᵀ entre √d_k antes del softmax evita saturar gradientes; la contrapartida es un coste cuadrático O(S²).",
-      "start": 35.79,
-      "end": 49.22
+      "focus": "biblioteca-qkv",
+      "tag": "QUERY · KEY · VALUE",
+      "display": "«La película no es buena». Como en una biblioteca: Query (Q) pregunta qué busca «buena», Key (K) etiqueta qué ofrece cada palabra y Value (V) aporta el contenido real.",
+      "start": 69.85,
+      "end": 90.69
     },
     {
       "id": "c05",
-      "sceneId": "mascaras",
-      "focus": "causal",
-      "tag": "MÁSCARA CAUSAL",
-      "display": "Una sola máscara define la personalidad del modelo: con −∞ en el futuro, el decoder solo ve el pasado y genera texto.",
-      "start": 49.89,
-      "end": 58.83
+      "sceneId": "atencion",
+      "focus": "escalado-raiz",
+      "tag": "ESCALA ÷ √d_k",
+      "display": "Sin escalar, puntuaciones como 40 frente a 2 saturan softmax por encima del 99,999 % y casi anulan los gradientes. Dividir Q·Kᵀ entre √d_k mantiene el aprendizaje vivo.",
+      "start": 91.14,
+      "end": 116.24
     },
     {
       "id": "c06",
-      "sceneId": "mascaras",
-      "focus": "bidirectional",
-      "tag": "BIDIRECCIONAL · MLM",
-      "display": "Sin esa barrera, el encoder lee en ambos sentidos: así entrena BERT con MLM (15 % enmascarado: 80 % [MASK], 10 % azar, 10 % igual).",
-      "start": 59.29,
-      "end": 72.95
+      "sceneId": "atencion",
+      "focus": "mezcla-suave",
+      "tag": "DIM=-1 · PESOS @ V",
+      "display": "Attention(Q, K, V) = softmax(Q·Kᵀ / √d_k, dim=-1) · V. Normalizamos cada fila (nunca dim=0). Ejemplo ilustrativo: 65 % «no», 25 % «buena» y 10 % repartido.",
+      "start": 116.91,
+      "end": 140.4
     },
     {
       "id": "c07",
-      "sceneId": "familias",
-      "focus": "blocks",
-      "tag": "BLOQUE [B, S, D]",
-      "display": "Multi-Head Attention, Feed-Forward, conexiones residuales x + f(x) y LayerNorm mantienen la forma [B, S, D] para apilar capas.",
-      "start": 73.35,
-      "end": 84.01
+      "sceneId": "atencion",
+      "focus": "coste-cuadratico",
+      "tag": "COSTE O(S²)",
+      "display": "En Self-Attention cada token consulta a todos los demás (matriz S × S por cabeza). Duplicar la longitud S pasa a 2S × 2S: coste cuadrático O(S²), cuatro veces más.",
+      "start": 140.89,
+      "end": 160.65
     },
     {
       "id": "c08",
-      "sceneId": "familias",
-      "focus": "families",
-      "tag": "TRES FAMILIAS",
-      "display": "Así nacen tres familias: Decoder-only (GPT) para generar, Encoder-only (BERT) para clasificar y Encoder-Decoder (T5/BART) con Cross-Attention.",
-      "start": 84.46,
-      "end": 96.48
+      "sceneId": "atencion",
+      "focus": "multi-head",
+      "tag": "MULTI-HEAD ATTENTION",
+      "display": "Multi-Head Attention ejecuta varias atenciones en paralelo en subespacios (d_model / num_heads) y concatena sus salidas. Cada cabeza ve todas las posiciones permitidas.",
+      "start": 161.01,
+      "end": 183.4
     },
     {
       "id": "c09",
-      "sceneId": "decoding",
-      "focus": "decoding",
-      "tag": "DECODING",
-      "display": "Sin tocar los pesos, el decoding equilibra precisión y variedad mediante Greedy, Beam Search, Temperatura, Top-k y Top-p.",
-      "start": 96.91,
-      "end": 106.48
+      "sceneId": "bloque",
+      "focus": "bloque-torre",
+      "tag": "BLOQUE [B, S, D] × N",
+      "display": "[B, S, D] → Multi-Head + Dropout → Suma residual (x + f(x)) + LayerNorm → FFN por token → Suma + LayerNorm → [B, S, D]. Misma forma para apilar 12 a 96 bloques.",
+      "start": 183.98,
+      "end": 209.07
     },
     {
       "id": "c10",
-      "sceneId": "decoding",
-      "focus": "pytorch",
-      "tag": "CHECK PYTORCH",
-      "display": "En PyTorch, dos reglas evitan fallos silenciosos: fijar batch_first=True y enmascarar <pad> tanto en la atención como en el pooling final.",
-      "start": 106.91,
-      "end": 117.63
+      "sceneId": "bloque",
+      "focus": "agnews-pad",
+      "tag": "AG NEWS · DOBLE <pad>",
+      "display": "Clasificar noticias (AG News: 4 clases). Con 10 palabras reales y 50 <pad>, ignoramos el relleno dos veces: −∞ en la atención y Mean Pooling dividiendo solo entre 10 (no 60).",
+      "start": 209.56,
+      "end": 235.42
+    },
+    {
+      "id": "c11",
+      "sceneId": "gpt-bert",
+      "focus": "gpt-causal",
+      "tag": "GPT · MÁSCARA CAUSAL",
+      "display": "Misma fórmula, distinta máscara. GPT (Decoder-only) tapa el futuro con −∞ en escalera triangular y desplaza el objetivo +1: [Hoy, voy, al, parque] → [voy, al, parque, <|endoftext|>].",
+      "start": 236.08,
+      "end": 259.41
+    },
+    {
+      "id": "c12",
+      "sceneId": "gpt-bert",
+      "focus": "gpt-generar",
+      "tag": "AUTORREGRESIVO · LM_HEAD",
+      "display": "Al generar, el futuro aún no existe: «Hoy voy» → «al» → «parque» → <|endoftext|>. Control crítico: conectar lm_head a la salida del Transformer y añadir <|endoftext|> antes de recortar ventanas.",
+      "start": 259.9,
+      "end": 283.34
+    },
+    {
+      "id": "c13",
+      "sceneId": "gpt-bert",
+      "focus": "bert-hueco",
+      "tag": "BERT · BIDIRECCIONAL",
+      "display": "BERT (Encoder-only) abre ambos lados: en «Fui a la [MASK] a comprar pan», la pista a la derecha convierte una duda («playa / escuela / oficina») en «panadería».",
+      "start": 283.91,
+      "end": 306.55
+    },
+    {
+      "id": "c14",
+      "sceneId": "gpt-bert",
+      "focus": "bert-mlm",
+      "tag": "MLM · 15 % → 80/10/10",
+      "display": "MLM elige el 15 % de los tokens (el 85 % restante lleva −100 en CrossEntropyLoss). Dentro de ese 15 %: 80 % [MASK], 10 % aleatorio («bicicleta») y 10 % intacto, prediciendo siempre el original.",
+      "start": 307.47,
+      "end": 332.6
+    },
+    {
+      "id": "c15",
+      "sceneId": "gpt-bert",
+      "focus": "bert-nsp",
+      "tag": "NSP · UN TRONCO, DOS CABEZAS",
+      "display": "BERT original añade NSP: [CLS] Frase A [SEP] Frase B [SEP] con Segment IDs 0/1 (50 % consecutivas, 50 % aleatoria). Un único encoder alimenta las cabezas MLM y NSP.",
+      "start": 333.18,
+      "end": 356.53
+    },
+    {
+      "id": "c16",
+      "sceneId": "traductor",
+      "focus": "cross-attention",
+      "tag": "ENCODER-DECODER · MULTI30K",
+      "display": "Traducción alemán → inglés (Multi30K) con vocabularios separados (spaCy de/en, ID 45 DE ≠ EN). El Encoder lee el alemán 1 vez (memoria K, V); el Decoder consulta con Cross-Attention (Q).",
+      "start": 357.11,
+      "end": 381.36
+    },
+    {
+      "id": "c17",
+      "sceneId": "traductor",
+      "focus": "cuatro-mascaras",
+      "tag": "HASTA 4 MÁSCARAS",
+      "display": "Hasta 4 máscaras: ① padding en encoder, ② causal y ③ padding en decoder, y ④ memory_key_padding_mask en Cross-Attention para bloquear el relleno alemán al consultar la memoria.",
+      "start": 381.94,
+      "end": 403.1
+    },
+    {
+      "id": "c18",
+      "sceneId": "operacion",
+      "focus": "decoding-perillas",
+      "tag": "DECODING · PESOS FIJOS",
+      "display": "Sin tocar pesos: Greedy (favorita #1), Beam Search (k caminos), Temperatura (softmax(logits / T)), Top-k (k mejores) y Top-p (grupo mínimo que suma p, ej. 90 %).",
+      "start": 403.77,
+      "end": 429.64
+    },
+    {
+      "id": "c19",
+      "sceneId": "operacion",
+      "focus": "pytorch-ejes",
+      "tag": "BATCH_FIRST=TRUE",
+      "display": "B = lote, S = secuencia, D = dimensión. Hugging Face usa [B, S, D], pero nn.Transformer espera [S, B, D] por defecto: sin batch_first=True, la atención mezcla frases distintas.",
+      "start": 430.06,
+      "end": 454.28
+    },
+    {
+      "id": "c20",
+      "sceneId": "operacion",
+      "focus": "escala-banco-cierre",
+      "tag": "ESCALA GPU · CIERRE",
+      "display": "Si no cabe en GPU: Gradient Accumulation (8 × batch 2 = 16 efectivo, 1 optimizer.step()), Mixed Precision (fp16/bf16) y distribuido. Ahora «banco» vive en dos contextos distintos.",
+      "start": 454.85,
+      "end": 482.23
     }
   ]
 }

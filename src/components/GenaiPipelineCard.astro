@@ -47,9 +47,9 @@ const totalSlides = explainers.reduce((sum, item) => sum + item.scenes.length, 0
     <div class="flex flex-wrap items-center gap-2.5">
       <span class="bmcp-live-pill">
         <span class="gax-live-dot" aria-hidden="true"></span>
-        EXP-02 · PIPELINE TRANSCRIPT + ELEVENLABS + SVG
+        EXP-02 · PIPELINE GUION + ELEVENLABS + CANVAS 2.5D
       </span>
-      <span class="bmcp-head-meta">1280×720 · PULSA PLAY PARA VER CON VOZ · {explainers.length} CURSOS ({totalSlides} VIÑETAS)</span>
+      <span class="bmcp-head-meta">1280×720 · PULSA PLAY PARA VER CON VOZ · {explainers.length} CURSOS ({totalSlides} ESCENAS)</span>
     </div>
     <span class="bmcp-speed-pill">DEMO CON VOZ (ELEVENLABS)</span>
   </div>
@@ -150,7 +150,7 @@ const totalSlides = explainers.reduce((sum, item) => sum + item.scenes.length, 0
     </div>
   </div>
 
-  <div class="motion-chapters js-only" role="group" aria-label="Fases del pipeline de diapositivas narradas con ElevenLabs">
+  <div class="motion-chapters js-only" role="group" aria-label="Fases del pipeline de animaciones Canvas 2.5D narradas con ElevenLabs">
     {steps.map((step, idx) => (
       <button
         type="button"

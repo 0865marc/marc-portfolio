@@ -1,0 +1,248 @@
+---
+// Curso 05 (Módulo 1) · Dos actos causales (Obedecer con SFT → Juzgar con Reward Modeling) + Epílogo honesto M2
+---
+
+<div class="gc-flow">
+  <!-- MAPA DE 3 FASES DEL ASISTENTE -->
+  <div class="gc-phase-bar" aria-label="Tres fases para pasar de modelo base a asistente alineado">
+    <div>
+      <span class="gc-mono-tag">FASE 01 · CURSO 03</span>
+      <strong>Preentrenamiento</strong>
+      <p>Aprende lenguaje prediciendo la siguiente palabra.</p>
+    </div>
+    <div class="is-done">
+      <span class="gc-mono-tag is-green">FASE 02 · ACTO 1 AQUÍ</span>
+      <strong>Instruction Tuning (SFT)</strong>
+      <p>Aprende a responder órdenes en formato asistente.</p>
+    </div>
+    <div class="is-active">
+      <span class="gc-mono-tag is-signal">FASE 03 · ACTO 2 + M2 EN CURSO</span>
+      <strong>Alineamiento (RLHF / DPO)</strong>
+      <p>Reward Model cubierto aquí; PPO y DPO vienen en M2.</p>
+    </div>
+  </div>
+
+  <!-- ACTO 1 · INSTRUCTION TUNING (SFT) -->
+  <section id="acto-sft" class="gc-block scroll-mt-6" aria-labelledby="c5-s1-title">
+    <p class="gc-kicker">ACTO 1 · ENSEÑAR A OBEDECER</p>
+    <h2 id="c5-s1-title" class="gc-h2">De autocompletador descarrilado a asistente con plantilla y máscara</h2>
+    <p class="gc-prose">
+      Un modelo preentrenado sabe continuar texto, pero no sabe que debe contestarte. Si le preguntas <em>«¿Cuál es el océano más grande?»</em>, puede seguir escribiendo un examen entero de geografía. <strong>Instruction Tuning (SFT)</strong> corrige ese comportamiento entrenando sobre pares cuidados de orden y respuesta ideal.
+    </p>
+
+    <div class="gc-two-col">
+      <div class="gc-card is-warn">
+        <p class="gc-mono-tag is-signal">MODELO BASE (AUTOCOMPLETADO)</p>
+        <p class="gc-quote-paper">«¿Cuál es el océano más grande? <strong>¿Y el segundo más grande? Descúbrelo en este examen de geografía…</strong>»</p>
+        <p>No entiende que hay un usuario esperando respuesta; continúa el texto como si fuera un artículo web.</p>
+      </div>
+      <div class="gc-card is-good">
+        <p class="gc-mono-tag is-green">TRAS INSTRUCTION TUNING (SFT)</p>
+        <p class="gc-quote-paper">«<strong>The Pacific Ocean <code>&lt;/s&gt;</code></strong>»</p>
+        <p>Reconoce el delimitador de respuesta, contesta directamente y se detiene al emitir el token de fin.</p>
+      </div>
+    </div>
+
+    <div class="gc-specimen-pair mt-5">
+      <div>
+        <p class="gc-mono-tag mb-2">ANATOMÍA DE UNA PLANTILLA SFT (TEXTO PLANO)</p>
+        <pre class="gc-code" tabindex="0" aria-label="Plantilla de instrucción y respuesta en texto plano"><code>### Instruction:
+Write a Python function that returns x^2 + 3x.
+
+### Response:
+def f(x):
+    return x**2 + 3*x
+&lt;/s&gt;</code></pre>
+      </div>
+      <div class="gc-card">
+        <p class="gc-mono-tag">POR QUÉ CADA CARÁCTER IMPORTA</p>
+        <ul class="gc-list">
+          <li><strong>Tres campos reales (CodeAlpaca-20k):</strong> <code>instruction</code>, <code>input</code> opcional (solo ~40 % de los ejemplos lo llevan) y <code>output</code>.</li>
+          <li><strong>Saltos <code>\n</code> y fin <code>&lt;/s&gt;</code>:</strong> el LLM no ve columnas de Excel, solo una cadena plana; quitar <code>\n</code> destroza código Python y <code>&lt;/s&gt;</code> enseña cuándo callarse.</li>
+          <li><strong>Regla de producción:</strong> da igual usar <code>### Instruction:/### Response:</code> o <code>Human:/Assistant:</code>, pero la plantilla de inferencia debe ser <strong>exactamente idéntica</strong> a la de entrenamiento.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MÓDULO OSCURO INCRUSTADO: INSTRUCTION MASKING + NLL -->
+    <div class="gc-dark-band mt-6" aria-label="Instruction Masking y cálculo de NLL">
+      <p class="gc-kicker is-dark">INSTRUCTION MASKING · NO CASTIGUES POR NO ADIVINAR LA PREGUNTA</p>
+      <h3 class="gc-h3-dark">Lee toda la orden como contexto; calcula la pérdida solo sobre la respuesta</h3>
+      <p class="gc-prose is-dark">
+        La pregunta la escribe el usuario, no el modelo. Con <code>DataCollatorForCompletionOnlyLM</code> ignoramos la instrucción en el cálculo de la pérdida para concentrar el 100 % de los gradientes en responder bien sin memorizar preguntas repetitivas:
+      </p>
+
+      <div class="gc-mask-strip" aria-label="Secuencia con instrucción enmascarada y respuesta activa en la loss">
+        <span class="is-muted">### Instruction: <small>CTX ✓ · LOSS ✗</small></span>
+        <span class="is-muted">Which is the largest ocean? <small>CTX ✓ · LOSS ✗</small></span>
+        <span class="is-muted">### Response: <small>DELIMITADOR</small></span>
+        <span class="is-lit">The <small>LOSS ✓</small></span>
+        <span class="is-lit">Pacific <small>LOSS ✓</small></span>
+        <span class="is-lit">Ocean <small>LOSS ✓</small></span>
+        <span class="is-lit is-eos">&lt;/s&gt; <small>FIN ✓</small></span>
+      </div>
+
+      <div class="gc-two-col mt-5">
+        <div class="gc-dark-card">
+          <span class="gc-mono-tag is-dark">NLL EN NÚMEROS · L = −log(P_correcto)</span>
+          <ul class="gc-list is-dark mt-2">
+            <li>Si da <code>P("Pacific") = 0,2</code> → <code>L ≈ 1,61</code> (castigo fuerte).</li>
+            <li>Si da <code>P("Pacific") = 0,7</code> → <code>L ≈ 0,36</code> (error bajo).</li>
+            <li>Si diera <code>P = 1,0</code> → <code>L = 0</code>.</li>
+          </ul>
+        </div>
+        <div class="gc-dark-card">
+          <span class="gc-mono-tag is-signal-dark">MATIZ DE INVESTIGACIÓN (VÍDEO)</span>
+          <p class="mt-1">En datasets <strong>muy pequeños</strong>, algunos estudios ven mejor rendimiento sin enmascarar instrucciones por aportar más señal de gradiente. En pipelines estándar se enmascaran (y siempre se enmascara el <code>&lt;pad&gt;</code>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB 1 CODEALPACA + 5 REGLAS DE OFICIO -->
+  <section id="lab-codealpaca" class="gc-block scroll-mt-6" aria-labelledby="c5-s2-title">
+    <p class="gc-kicker">LAB 1 · SFT + LORA EN CODEALPACA-20K</p>
+    <h2 id="c5-s2-title" class="gc-h2">De SacreBLEU <code>0,4</code> a <code>14,7</code> (&gt;35×) y cinco reglas de oficio</h2>
+
+    <div class="gc-score-banner">
+      <div><span>MODELO BASE · OPT-350M</span><strong class="is-bad">0,4 / 100</strong></div>
+      <span class="gc-score-arrow" aria-hidden="true">→</span>
+      <div><span>SFT + LORA (r=16, BEAM=5)</span><strong class="is-good">14,7 / 100 (&gt;35×)</strong></div>
+    </div>
+
+    <ol class="gc-steps-list mt-4">
+      <li>Carga <strong>CodeAlpaca-20k</strong>, filtra ejemplos sin <code>input</code> y divide <strong>80 % train / 20 % test</strong>.</li>
+      <li>Carga <code>facebook/opt-350m</code> y su tokenizador con <code>padding_side="left"</code> para generar en lotes.</li>
+      <li>Evalúa el modelo base con <code>pipeline("text-generation", return_full_text=False)</code> y beam search (<code>num_beams=5</code>, <code>early_stopping=True</code>) → <code>0,4</code>.</li>
+      <li>Enchufa <strong>LoRA</strong> (<code>r=16</code>, <code>lora_alpha=32</code>, <code>target_modules=["q_proj", "v_proj"]</code>, <code>CAUSAL_LM</code>).</li>
+      <li>Entrena con <code>DataCollatorForCompletionOnlyLM</code> + <code>SFTConfig(fp16=True, max_seq_length=1024)</code> + <code>SFTTrainer(packing=False)</code>.</li>
+      <li>Mide de nuevo SacreBLEU → <strong><code>14,7</code></strong> <em>(nota honesta: en CPU el lab permite cargar salidas precomputadas sin ejecutar todo el entrenamiento)</em>.</li>
+    </ol>
+
+    <pre class="gc-code mt-4" tabindex="0" aria-label="Receta SFTTrainer con Instruction Masking en TRL"><code>from trl import SFTConfig, SFTTrainer, DataCollatorForCompletionOnlyLM
+
+collator = DataCollatorForCompletionOnlyLM("&#x23;&#x23;&#x23; Response:\n", tokenizer=tokenizer)
+trainer = SFTTrainer(
+    model=peft_model,
+    train_dataset=train_dataset,
+    eval_dataset=test_dataset,
+    formatting_func=formatting_prompts_func,
+    args=SFTConfig(output_dir="./sft_out", num_train_epochs=3, per_device_train_batch_size=2, fp16=True, max_seq_length=1024),
+    packing=False,
+    data_collator=collator,  # enmascara la instrucción en la pérdida
+)</code></pre>
+
+    <div class="gc-rules-grid mt-6" aria-label="Cinco buenas prácticas de Instruction Tuning">
+      <div><span>01</span><strong>Calidad y diversidad</strong><p>Mejor 5.000 ejemplos limpios y variados que 100.000 repetitivos.</p></div>
+      <div><span>02</span><strong>Especialista + generalista</strong><p>Mezcla datos de dominio con generales para frenar el olvido catastrófico.</p></div>
+      <div><span>03</span><strong>Variedad de prompts</strong><p>Redacta órdenes formales, informales, cortas y largas.</p></div>
+      <div><span>04</span><strong>Sin mono-tono</strong><p>Varía estilos y formatos de respuesta para no sobreajustar a un único molde.</p></div>
+      <div><span>05</span><strong>Consistencia + ojos humanos</strong><p>Prueba preguntas parecidas y lee siempre salidas reales.</p></div>
+    </div>
+  </section>
+
+  <!-- BISAGRA ENTRE ACTO 1 Y ACTO 2 -->
+  <aside class="gc-hinge" aria-label="Transición hacia Reward Modeling">
+    <p class="gc-mono-tag is-signal">EL LÍMITE DE SFT · POR QUÉ NECESITAMOS UN JUEZ</p>
+    <p>
+      Con SFT el modelo ya obedece la plantilla y se calla en <code>&lt;/s&gt;</code>, pero todavía puede <strong>alucinar con seguridad, ser grosero o poco útil</strong>. Como no podemos tener a 1.000 personas puntuando en directo cada frase durante RLHF, entrenamos un <strong>Reward Model</strong> que actúe de juez automático.
+    </p>
+  </aside>
+
+  <!-- ACTO 2 · REWARD MODELING -->
+  <section id="acto-reward" class="gc-dark-band scroll-mt-6" aria-labelledby="c5-s3-title">
+    <p class="gc-kicker is-dark">ACTO 2 · ENSEÑAR A JUZGAR (REWARD MODELING)</p>
+    <h2 id="c5-s3-title" class="gc-h2 is-dark">Un Transformer con una sola neurona de salida y preferencias por pares</h2>
+    <p class="gc-prose is-dark">
+      Por dentro es sorprendentemente simple: tomas un Transformer (BERT o GPT-2 con <code>num_labels=1</code>), le pasas la <strong>pregunta pegada a la respuesta</strong> y una última capa lineal escupe una nota escalar <code>r_φ(x, y)</code>. Y en vez de pedir notas absolutas del 1 al 10 —que bailan según el humor del día (<code>82</code> hoy frente a <code>65</code> otro evaluador)—, pedimos elegir <strong>«¿A o B?»</strong> lado a lado, construyendo tríos <code>(prompt, chosen, rejected)</code>.
+    </p>
+
+    <div class="gc-two-col">
+      <div class="gc-dark-card is-good-dark">
+        <div class="gc-score-head"><span class="gc-mono-tag is-green-dark">CHOSEN (PREFERIDA)</span><strong>0,89</strong></div>
+        <p class="gc-quote-dark">Prompt: «Which country owns Antarctica?»</p>
+        <p>«Antarctica is governed by the Antarctic Treaty System…»</p>
+      </div>
+      <div class="gc-dark-card is-bad-dark">
+        <div class="gc-score-head"><span class="gc-mono-tag is-signal-dark">REJECTED (DESCARTADA)</span><strong>0,03</strong></div>
+        <p class="gc-quote-dark">Prompt: «Which country owns Antarctica?»</p>
+        <p>«Penguin overlords run the show down there.»</p>
+      </div>
+    </div>
+
+    <aside class="gc-callout is-dark-warn mt-5">
+      <p class="gc-callout-title">El juez no conoce «la verdad»: refleja sus datos</p>
+      <p>Si entrenaras el mismo modelo con un dataset que premiara chistes absurdos, le pondría mejor nota a los señores pingüinos que al Tratado Antártico.</p>
+    </aside>
+  </section>
+
+  <!-- BRADLEY-TERRY + LAB 2 -->
+  <section id="bradley-terry" class="gc-block scroll-mt-6" aria-labelledby="c5-s4-title">
+    <p class="gc-kicker">MATEMÁTICA SIN MIEDO · BRADLEY-TERRY Y LAB 2</p>
+    <h2 id="c5-s4-title" class="gc-h2">Cómo entrena el juez: <code>L = −log σ(r_chosen − r_rejected)</code></h2>
+    <p class="gc-prose">
+      Llamemos <strong>Δ</strong> al margen <code>r_chosen − r_rejected</code>. Tres pasos limpios: (1) restamos ambas notas, (2) aplicamos la sigmoide <code>σ(Δ) = 1 / (1 + e⁻Δ)</code> para obtener la probabilidad de que gane la buena, y (3) aplicamos <code>−log(…)</code> para minimizarla. Cuando el juez duda o se equivoca (<code>Δ ≤ 0</code>), la pérdida supera <code>0,693</code> y empuja con fuerza; cuando ya separa holgadamente (<code>Δ = 3</code>), el gradiente se calma solo.
+    </p>
+
+    <div class="gc-table-wrap" tabindex="0" role="region" aria-label="Tabla numérica de la pérdida Bradley-Terry">
+      <table class="gc-table">
+        <thead>
+          <tr><th>Diferencia Δ = r_A − r_B</th><th>Probabilidad σ(Δ)</th><th>Pérdida −ln σ(Δ)</th><th>Qué hace el gradiente</th></tr>
+        </thead>
+        <tbody>
+          <tr class="is-highlight"><td><strong>0,0</strong> (empate)</td><td>50 %</td><td><strong>0,693</strong></td><td>Empuje fuerte: sube r_A y baja r_B.</td></tr>
+          <tr><td><strong>1,0</strong> (A algo mejor)</td><td>73 %</td><td><strong>0,313</strong></td><td>Empuje moderado para separar más.</td></tr>
+          <tr><td><strong>2,0</strong> (A claramente mejor)</td><td>88 %</td><td><strong>0,127</strong></td><td>Empuje suave.</td></tr>
+          <tr><td><strong>3,0</strong> (A gana de sobra)</td><td>95 %</td><td><strong>0,049</strong></td><td>Gradiente casi plano → entrenamiento estable.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="gc-prose mt-5">
+      En <strong>Lab 2 (<code>RewardTrainer-v1.ipynb</code>)</strong> se usa <code>Dahoas/synthetic-instruct-gptj-pairwise</code> formateado como <code>{'\\n\\nHuman: {prompt}\\n\\nAssistant: {resp}'}</code> en las <strong>4 columnas obligatorias</strong> (<code>input_ids_chosen</code>, <code>attention_mask_chosen</code>, <code>input_ids_rejected</code>, <code>attention_mask_rejected</code>) con <code>GPT2ForSequenceClassification(num_labels=1)</code> y LoRA (<code>SEQ_CLS</code>, <code>r=8</code>, <code>lora_alpha=32</code>):
+    </p>
+
+    <pre class="gc-code mt-3" tabindex="0" aria-label="Receta RewardTrainer con GPT-2 y LoRA en TRL"><code>tokenizer = GPT2Tokenizer.from_pretrained("gpt2")
+model = GPT2ForSequenceClassification.from_pretrained("gpt2", num_labels=1)
+
+# GPT-2 no tiene pad_token por defecto -> fijarlo en tokenizer Y model.config
+tokenizer.pad_token = tokenizer.eos_token
+model.config.pad_token_id = model.config.eos_token_id
+
+trainer = RewardTrainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir="./rm_out",
+        per_device_train_batch_size=3,
+        gradient_accumulation_steps=8,  # batch efectivo = 24 sin reventar memoria
+        num_train_epochs=3,
+        learning_rate=1.41e-5,
+    ),
+    tokenizer=tokenizer,
+    train_dataset=dataset_dict["train"],
+    eval_dataset=dataset_dict["test"],
+    peft_config=LoraConfig(task_type=TaskType.SEQ_CLS, r=8, lora_alpha=32),
+)</code></pre>
+
+    <aside class="gc-callout is-warn mt-4">
+      <p class="gc-callout-title">Ojo con el «100 % win rate» del laboratorio</p>
+      <p>
+        El 100 % del lab evalúa pares sacados del propio <code>train</code> en un dataset <strong>sintético</strong> muy limpio (y respaldado en CPU por <code>RetriverTrainerModel.zip</code>). Con preferencias humanas reales —donde los propios humanos discrepamos un <strong>25–30 %</strong> de las veces— un buen Reward Model suele rondar el <strong>60–70 %</strong> de acuerdo en validación.
+      </p>
+    </aside>
+  </section>
+
+  <!-- EPÍLOGO HONESTO · MÓDULO 2 -->
+  <section id="epilogo-m2" class="gc-next-band scroll-mt-6" aria-labelledby="c5-s5-title">
+    <p class="gc-mono-tag is-signal">SIGUIENTE PARADA EN COURSERA · CURSO 05 · MÓDULO 2 (EN CURSO)</p>
+    <h2 id="c5-s5-title" class="gc-h2">Ya tenemos al juez; ahora toca entrenar al alumno</h2>
+    <p class="gc-prose">
+      Módulo 1 deja listo al asistente SFT y al juez escalar. Lo que está ahora mismo en curso en el <strong>Módulo 2</strong> cierra el bucle del alineamiento:
+    </p>
+    <ul class="gc-list mt-3">
+      <li><strong>El LLM como distribución y política (<code>π_θ</code>):</strong> traducir la generación de tokens al lenguaje del aprendizaje por refuerzo.</li>
+      <li><strong>RLHF + PPO (<code>PPOTrainer</code>):</strong> usar las notas del Reward Model para mejorar el LLM aplicando una <strong>penalización KL</strong> que le impida perder el idioma o «hackear» al juez.</li>
+      <li><strong>DPO (<em>Direct Preference Optimization</em>):</strong> optimizar directamente sobre pares de preferencias en una sola pérdida supervisada, eliminando el Reward Model separado y PPO.</li>
+    </ul>
+  </section>
+</div>

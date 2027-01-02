@@ -1,0 +1,305 @@
+---
+// Curso 01 · Línea de montaje narrativa: del mapa generativo y FLAN-T5 al tensor [B, S] en PyTorch
+---
+
+<div class="gc-flow">
+  <!-- BLOQUE 1 · EL MAPA -->
+  <section id="mapa-familias" class="gc-block scroll-mt-6" aria-labelledby="c1-s1-title">
+    <p class="gc-kicker">01 · EL MAPA GENERATIVO</p>
+    <h2 id="c1-s1-title" class="gc-h2">Cinco planos creativos — y por qué tener más parámetros no gana solo</h2>
+    <p class="gc-prose">
+      Antes de abrir ningún modelo de lenguaje conviene ubicar el terreno. Llamamos <strong>IA generativa</strong> a los modelos que aprenden patrones a partir de muchos ejemplos y generan contenido nuevo (texto, imágenes o audio). Su <strong>arquitectura</strong> es el plano de construcción, y el curso agrupa el ecosistema en cinco perfiles creativos muy distintos:
+    </p>
+
+    <div class="gc-table-wrap" tabindex="0" role="region" aria-label="Cinco familias generativas">
+      <table class="gc-table">
+        <thead>
+          <tr>
+            <th>Familia</th>
+            <th>Cómo funciona en lenguaje humano</th>
+            <th>Dónde brilla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>RNN</strong> <span class="gc-sub">Red Recurrente</span></td>
+            <td>Lee una frase palabra por palabra tomando apuntes en una libretita mental. Si la frase es larga, lo del principio se le olvida.</td>
+            <td>Secuencias cortas (texto, audio, series temporales).</td>
+          </tr>
+          <tr class="is-highlight">
+            <td><strong>Transformer</strong> <span class="gc-sub">Base de los LLMs</span></td>
+            <td>Lee toda la frase a la vez y tira hilos de conexión entre palabras lejanas (conecta «no» con «buena» aunque haya palabras en medio).</td>
+            <td>Lenguaje (LLMs) y hoy casi cualquier tarea secuencial.</td>
+          </tr>
+          <tr>
+            <td><strong>GAN</strong> <span class="gc-sub">Generativa Adversaria</span></td>
+            <td>Un falsificador y un detective compitiendo: uno intenta colar muestras falsas y el otro pillarlas. A base de picarse, ambos mejoran.</td>
+            <td>Generación de imágenes realistas.</td>
+          </tr>
+          <tr>
+            <td><strong>VAE</strong> <span class="gc-sub">Autoencoder Variacional</span></td>
+            <td>Comprime un dato en una «receta corta» (espacio latente) y aprende a reconstruirlo; mover ingredientes genera variaciones suaves.</td>
+            <td>Imágenes, datos sintéticos e interpolaciones suaves.</td>
+          </tr>
+          <tr>
+            <td><strong>Difusión</strong></td>
+            <td>Aprende a quitar estática poco a poco. Empieza desde puro ruido y lo va esculpiendo hasta que aparece una imagen nítida.</td>
+            <td>Generación moderna de imágenes y vídeo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gc-role-strip" aria-label="Tres especialidades dentro de los modelos de lenguaje Transformer">
+      <div>
+        <span class="gc-mono-tag">ENTENDER</span>
+        <strong>BERT</strong>
+        <p>Clasificar, buscar y rellenar huecos mirando contexto completo.</p>
+      </div>
+      <div>
+        <span class="gc-mono-tag is-signal">CONTINUAR</span>
+        <strong>GPT</strong>
+        <p>Escribir texto, programar y conversar prediciendo la siguiente pieza.</p>
+      </div>
+      <div>
+        <span class="gc-mono-tag is-green">TRANSFORMAR</span>
+        <strong>BART y T5</strong>
+        <p>Leer una entrada entera y redactar una salida transformada (traducir, resumir).</p>
+      </div>
+    </div>
+
+    <aside class="gc-callout is-warn" aria-label="Ojo con el mito del tamaño">
+      <p class="gc-callout-title">Ojo con el mito del tamaño</p>
+      <p>
+        Los <strong>parámetros</strong> son los millones de ruedecillas numéricas internas que el modelo ajusta al aprender. Tener más parámetros da más capacidad, pero <strong>no garantiza</strong> mejor rendimiento en tu problema si los datos son flojos o el entrenamiento está mal planteado.
+      </p>
+    </aside>
+  </section>
+
+  <!-- BLOQUE 2 · LA BISAGRA: FLAN-T5 -->
+  <section id="espejismo-chat" class="gc-block scroll-mt-6" aria-labelledby="c1-s2-title">
+    <p class="gc-kicker">02 · LA BISAGRA REAL</p>
+    <h2 id="c1-s2-title" class="gc-h2">¿Qué pasa cuando hablas con un chatbot (y por qué olvida tu nombre)?</h2>
+    <p class="gc-prose">
+      En el primer ejercicio del curso se monta un chatbot mínimo cargando <strong>FLAN-T5-small</strong> con Hugging Face. Más allá del modelo concreto, observar el ida y vuelta real desmonta la sensación de «magia» y revela la pieza que ocupa el resto del temario: el <strong>tokenizador</strong> que aparece tanto en la entrada como en la salida.
+    </p>
+
+    <figure class="gc-diagram-card">
+      <svg viewBox="0 0 820 156" class="gc-svg" role="img" aria-label="Flujo de inferencia en FLAN-T5: pregunta en texto, tokenizador a IDs, modelo con pesos congelados, tokenizador inverso a texto y respuesta París">
+        <defs>
+          <marker id="c1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#FF5A1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </marker>
+        </defs>
+        <rect x="8" y="28" width="144" height="82" rx="12" fill="#FAF9F5" stroke="#C8C5BA" stroke-width="1.5" />
+        <text x="80" y="54" text-anchor="middle" fill="#9A3412" font-size="10" font-weight="700" font-family="ui-monospace, monospace">01 · ENTRADA</text>
+        <text x="80" y="76" text-anchor="middle" fill="#141414" font-size="12.5" font-weight="500" font-family="Kanit, sans-serif">«¿Capital de</text>
+        <text x="80" y="94" text-anchor="middle" fill="#141414" font-size="12.5" font-weight="500" font-family="Kanit, sans-serif">Francia?»</text>
+
+        <line x1="152" y1="69" x2="188" y2="69" stroke="#FF5A1F" stroke-width="2" marker-end="url(#c1-arr)" />
+
+        <rect x="192" y="22" width="154" height="94" rx="12" fill="#141414" stroke="#FF5A1F" stroke-width="2" />
+        <text x="269" y="47" text-anchor="middle" fill="#FF8559" font-size="10" font-weight="700" font-family="ui-monospace, monospace">02 · TOKENIZADOR</text>
+        <text x="269" y="71" text-anchor="middle" fill="#F3F2EE" font-size="13" font-weight="500" font-family="Kanit, sans-serif">Texto → IDs</text>
+        <text x="269" y="93" text-anchor="middle" fill="#C2C0B7" font-size="10.5" font-family="ui-monospace, monospace">[12, 481, 902, …]</text>
+
+        <line x1="346" y1="69" x2="382" y2="69" stroke="#FF5A1F" stroke-width="2" marker-end="url(#c1-arr)" />
+
+        <rect x="386" y="28" width="150" height="82" rx="12" fill="#E9E7E0" stroke="#141414" stroke-width="1.5" />
+        <text x="461" y="53" text-anchor="middle" fill="#4F4E48" font-size="10" font-weight="700" font-family="ui-monospace, monospace">03 · FLAN-T5</text>
+        <text x="461" y="75" text-anchor="middle" fill="#141414" font-size="13" font-weight="500" font-family="Kanit, sans-serif">Pesos congelados</text>
+        <text x="461" y="94" text-anchor="middle" fill="#4F4E48" font-size="10.5" font-family="ui-monospace, monospace">Solo lectura</text>
+
+        <line x1="536" y1="69" x2="572" y2="69" stroke="#FF5A1F" stroke-width="2" marker-end="url(#c1-arr)" />
+
+        <rect x="576" y="28" width="124" height="82" rx="12" fill="#141414" stroke="#2F2F2B" stroke-width="1.5" />
+        <text x="638" y="53" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="700" font-family="ui-monospace, monospace">04 · INVERSO</text>
+        <text x="638" y="76" text-anchor="middle" fill="#F3F2EE" font-size="12.5" font-weight="500" font-family="Kanit, sans-serif">IDs → Texto</text>
+        <text x="638" y="94" text-anchor="middle" fill="#C2C0B7" font-size="10" font-family="ui-monospace, monospace">decode()</text>
+
+        <line x1="700" y1="69" x2="732" y2="69" stroke="#FF5A1F" stroke-width="2" marker-end="url(#c1-arr)" />
+
+        <rect x="736" y="34" width="76" height="70" rx="12" fill="#FAF9F5" stroke="#065F46" stroke-width="1.8" />
+        <text x="774" y="61" text-anchor="middle" fill="#065F46" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">SALIDA</text>
+        <text x="774" y="83" text-anchor="middle" fill="#141414" font-size="14" font-weight="600" font-family="Kanit, sans-serif">«París»</text>
+
+        <text x="269" y="138" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700" font-family="ui-monospace, monospace">↑ AQUÍ EMPIEZA EL ZOOM DEL RESTO DEL CURSO</text>
+      </svg>
+    </figure>
+
+    <div class="gc-two-col">
+      <div class="gc-card">
+        <p class="gc-mono-tag">REGLA 01</p>
+        <h3>Hacer inferencia NO entrena al modelo</h3>
+        <p>Pedir una respuesta solo pasa números por las ruedecillas ya congeladas. Si corriges algo en el chat, no cambia ni un solo peso de forma permanente.</p>
+      </div>
+      <div class="gc-card">
+        <p class="gc-mono-tag">REGLA 02</p>
+        <h3>El modelo no tiene memoria mágica</h3>
+        <p>En un bucle básico, cada llamada envía solo tu última pregunta. Para que «recuerde» cómo te llamas, tu código tiene que reenviar el historial en cada turno.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3 · TOKENIZACIÓN -->
+  <section id="tokenizacion" class="gc-block scroll-mt-6" aria-labelledby="c1-s3-title">
+    <p class="gc-kicker">03 · DENTRO DEL TOKENIZADOR</p>
+    <h2 id="c1-s3-title" class="gc-h2">Trocear texto sin romperlo: por qué ni palabras ni letras funcionan</h2>
+    <p class="gc-prose">
+      Si abrimos esa caja llamada tokenizador, la primera sorpresa es que <strong>un token no siempre es una palabra</strong>: puede ser una palabra entera, un trozo frecuente, un signo de puntuación o incluso un espacio. Elegir cómo cortar decide cuánto crece el vocabulario y cuánto se alargan las frases:
+    </p>
+
+    <div class="gc-three-col">
+      <article class="gc-card">
+        <p class="gc-mono-tag">OPCIÓN A · POR PALABRAS</p>
+        <h3>Intuitivo, pero explota</h3>
+        <p class="gc-code-pill">"correr" · "corriendo" · "corredor" · "correría"</p>
+        <p>Cada conjugación o plural crea una entrada nueva en el diccionario, y cualquier errata o palabra desconocida deja al modelo en blanco.</p>
+      </article>
+
+      <article class="gc-card">
+        <p class="gc-mono-tag">OPCIÓN B · POR CARACTERES</p>
+        <h3>Vocabulario mínimo, frases eternas</h3>
+        <p class="gc-code-pill">"gato" → ["g", "a", "t", "o"]</p>
+        <p>Nunca hay desconocidas porque basta el abecedario y signos, pero cada frase se alarga tanto que a la red le cuesta mucho juntar significado.</p>
+      </article>
+
+      <article class="gc-card is-accent">
+        <p class="gc-mono-tag is-signal">PUNTO DULCE · SUBPALABRAS (SUBWORDS)</p>
+        <h3>Piezas de Lego reutilizables</h3>
+        <p class="gc-code-pill">"increíblemente" → ["increíble", "mente"]</p>
+        <p>Mantiene enteras las palabras comunes y arma las raras con fragmentos frecuentes. Es el estándar de los LLMs modernos (BERT, GPT, XLNet).</p>
+      </article>
+    </div>
+
+    <aside class="gc-callout" aria-label="Criterio estadístico de subwords">
+      <p class="gc-callout-title">No busques reglas de gramática en los subwords</p>
+      <p>
+        Los cortes nacen de <strong>estadística pura</strong> sobre qué combinaciones de letras se repiten más en el corpus, no de morfología escolar. Si pasas la misma frase a <strong>NLTK</strong>, <strong>spaCy</strong>, <code>basic_english</code> de <code>torchtext</code>, <strong>BERT</strong> o <strong>XLNet</strong>, cada uno la troceará diferente: no existe un único corte universal.
+      </p>
+    </aside>
+  </section>
+
+  <!-- BLOQUE 4 · VOCABULARIO E IDS -->
+  <section id="vocabulario-ids" class="gc-block scroll-mt-6" aria-labelledby="c1-s4-title">
+    <p class="gc-kicker">04 · EL NÚMERO ENGAÑOSO</p>
+    <h2 id="c1-s4-title" class="gc-h2">Por qué <code>[12, 7, 31]</code> todavía no significa nada para la red</h2>
+    <p class="gc-prose">
+      Trocear la frase sigue dejándonos cadenas de texto. El <strong>vocabulario</strong> traduce cada token a un entero único (su <strong>ID</strong>). Aquí suele aparecer el primer malentendido: ver números hace pensar que ya podemos meterlos a una capa matemática.
+    </p>
+
+    <div class="gc-trace" aria-label="Traza completa de texto a red neuronal">
+      <div class="gc-trace-step">
+        <span>TEXTO</span>
+        <strong>"me gusta aprender"</strong>
+      </div>
+      <span class="gc-trace-arrow" aria-hidden="true">→</span>
+      <div class="gc-trace-step">
+        <span>TOKENS</span>
+        <strong>["me", "gusta", "aprender"]</strong>
+      </div>
+      <span class="gc-trace-arrow" aria-hidden="true">→</span>
+      <div class="gc-trace-step is-signal">
+        <span>IDS (DORSALES)</span>
+        <strong>[12, 7, 31]</strong>
+      </div>
+      <span class="gc-trace-arrow" aria-hidden="true">→</span>
+      <div class="gc-trace-step is-green">
+        <span>TAQUILLA (CURSO 02)</span>
+        <strong>Embeddings → Red</strong>
+      </div>
+    </div>
+
+    <div class="gc-two-col">
+      <div class="gc-card">
+        <p class="gc-mono-tag">DORSAL ≠ MAGNITUD</p>
+        <h3>El ID 300 no vale el triple que el 100</h3>
+        <p>
+          Que «aprender» tenga el ID <code>31</code> y «gusta» el <code>7</code> no implica orden ni importancia. Funciona como el número de una taquilla del gimnasio: solo sirve para ir a abrirla y sacar el <strong>embedding</strong> (la lista de decimales útiles que trabajamos en <a class="gc-link" href="/genai/curso-2/">Curso 02</a>).
+        </p>
+      </div>
+      <div class="gc-card is-warn">
+        <p class="gc-mono-tag is-signal">MATRIMONIO INSEPARABLE</p>
+        <h3>Tokenizador y modelo van siempre juntos</h3>
+        <p>
+          El número <code>402</code> puede ser «mesa» en spaCy y «hospital» en BERT. Si mezclas vocabularios, el código corre sin lanzar ninguna excepción y el modelo lee un sinsentido. Y si construyes vocabulario propio con <code>build_vocab_from_iterator</code>, créalo <strong>solo con train</strong> y congélalo para validación y test.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 5 · EMPAQUETADO EN PYTORCH (BANDA GRAFITO) -->
+  <section id="empaquetado-pytorch" class="gc-dark-band scroll-mt-6" aria-labelledby="c1-s5-title">
+    <p class="gc-kicker is-dark">05 · EMPAQUETADO EN PYTORCH</p>
+    <h2 id="c1-s5-title" class="gc-h2 is-dark">De una frase suelta a una carretilla rectangular: <code>Dataset</code>, <code>DataLoader</code> y <code>collate_fn</code></h2>
+    <p class="gc-prose is-dark">
+      Antes de agrupar frases de distinta longitud en un mismo lote, reservamos cuatro etiquetas estructurales —las <strong>señales de tráfico</strong> del texto en este curso:
+    </p>
+
+    <div class="gc-token-signals" aria-label="Cuatro tokens especiales del Curso 01">
+      <div><code>&lt;unk&gt;</code><strong>«Ni idea de qué es esto»</strong><span>Sustituye palabras ausentes del vocabulario.</span></div>
+      <div class="is-signal"><code>&lt;pad&gt;</code><strong>«Aquí no hay nada, es relleno»</strong><span>Iguala frases cortas dentro de un lote.</span></div>
+      <div><code>&lt;bos&gt; / &lt;sos&gt;</code><strong>«¡Arrancamos!»</strong><span>Marca el inicio en traducción o generación.</span></div>
+      <div><code>&lt;eos&gt;</code><strong>«Hasta aquí, para ya»</strong><span>Indica al modelo cuándo detenerse.</span></div>
+    </div>
+
+    <p class="gc-prose is-dark mt-6">
+      Procesar frases de una en una es como cargar ladrillos a mano teniendo una carretilla. PyTorch separa el empaquetado por lotes (<strong>batches</strong>) en tres piezas muy limpias:
+    </p>
+
+    <div class="gc-three-col">
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">1 · EL ALMACÉN</span>
+        <h3><code>Dataset</code></h3>
+        <p>Sabe cuántos ejemplos tienes (<code>__len__</code>) y cómo devolver el ejemplo <code>i</code> (<code>__getitem__</code>).</p>
+      </div>
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">2 · EL REPARTIDOR</span>
+        <h3><code>DataLoader</code></h3>
+        <p>Agrupa lotes de tamaño <code>batch_size</code> y baraja con <code>shuffle=True</code> el orden de las frases, <strong>nunca</strong> el orden de las palabras dentro de una frase.</p>
+      </div>
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">3 · EL EMPAQUETADOR</span>
+        <h3><code>collate_fn</code></h3>
+        <p>Tokeniza cada frase del lote, la convierte en tensores PyTorch (nunca listas ni strings sueltos) y aplica <code>pad_sequence</code> hasta la frase más larga <em>de ese lote</em>.</p>
+      </div>
+    </div>
+
+    <div class="gc-pad-demo" aria-label="Ejemplo de padding con pad_sequence">
+      <div><span>Frase 1</span><code>[12, 7, 31]</code><span>→</span><code class="is-ok">[12, 7, 31]</code></div>
+      <div><span>Frase 2</span><code>[18, 9]</code><span>→</span><code class="is-ok">[18, 9, <mark>1</mark>]</code><small>(si &lt;pad&gt; = 1)</small></div>
+    </div>
+
+    <pre class="gc-code" tabindex="0" aria-label="Receta collate_fn con pad_sequence y pad_mask en PyTorch"><code>from torch.nn.utils.rnn import pad_sequence
+
+PAD_IDX = vocab["&lt;pad&gt;"]  # ¡Nunca asumas 0! En torchtext suele ser 1 (&lt;unk&gt; es 0)
+
+def collate_fn(batch):
+    seqs = [torch.tensor(vocab(tokenizer(text)), dtype=torch.long) for text in batch]
+    padded = pad_sequence(seqs, batch_first=True, padding_value=PAD_IDX)  # Tensor [B, S]
+    pad_mask = (padded == PAD_IDX)  # Entregable listo para que el modelo ignore relleno más adelante
+    return padded, pad_mask</code></pre>
+
+    <aside class="gc-callout is-dark-warn" aria-label="Trampa clásica de pad en torchtext">
+      <p class="gc-callout-title">Trampa silenciosa clásica: <code>&lt;pad&gt;</code> no siempre vale <code>0</code></p>
+      <p>
+        En los ejercicios con <code>torchtext</code>, <code>0</code> suele ser <code>&lt;unk&gt;</code> y <code>1</code> es <code>&lt;pad&gt;</code>. Si escribes <code>0</code> a mano, marcas como relleno palabras desconocidas reales. Leer <code>PAD_IDX = vocab["&lt;pad&gt;"]</code> y guardar <code>pad_mask</code> deja el tensor <code>[B, S]</code> listo para procesarse en paralelo en PyTorch y para que los modelos de los cursos siguientes ignoren esos huecos.
+      </p>
+    </aside>
+  </section>
+
+  <!-- BLOQUE 6 · NOTA DE CAMPO -->
+  <section id="campo-entorno" class="gc-block scroll-mt-6" aria-labelledby="c1-s6-title">
+    <p class="gc-kicker">06 · REALIDAD DE LOS LABS</p>
+    <h2 id="c1-s6-title" class="gc-h2">Cuando falla el entorno antes que el modelo</h2>
+    <div class="gc-field-note">
+      <p>
+        En los primeros laboratorios es habitual que algo rompa antes de entrenar una sola línea: choques de versiones entre paquetes o <code>spaCy</code> fallando al pedir un idioma como francés sin haber descargado el paquete completo (<code>fr_core_news_sm</code>). Dos atajos reales de trinchera:
+      </p>
+      <ul>
+        <li>Si solo necesitas separar palabras con reglas básicas, <code>spacy.blank("fr")</code> funciona sin descargar el modelo pesado.</li>
+        <li>Si instalas o actualizas librerías dentro de Jupyter, <strong>reinicia el kernel</strong> antes de asumir que tu código sigue roto.</li>
+      </ul>
+    </div>
+  </section>
+</div>

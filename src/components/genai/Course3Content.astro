@@ -1,0 +1,319 @@
+---
+// Curso 03 · Despiece industrial (Exploded Datasheet): Un solo motor, tres personalidades
+---
+
+<div class="gc-flow">
+  <!-- MAPA INICIAL + BANCO CONTEXTUAL -->
+  <section class="gc-block" aria-labelledby="c3-intro-title">
+    <p class="gc-kicker">TESIS CENTRAL · UN SOLO MOTOR, TRES PERSONALIDADES</p>
+    <h2 id="c3-intro-title" class="gc-h2">De vectores congelados a significados que cambian con el contexto</h2>
+    <p class="gc-prose">
+      En <a class="gc-link" href="/genai/curso-2/">Curso 02</a> nos quedamos con dos muros: las RNN leían de una en una olvidando el inicio, y Word2Vec o GloVe dejaban a <strong>«banco»</strong> atrapado en un único vector fijo. El <strong>Transformer</strong> rompe ambos a la vez: lee toda la frase en paralelo y deja que cada token consulte directamente a cualquier otro. Al salir de sus bloques, «banco» en el parque y «banco» en una hipoteca terminan en coordenadas totalmente distintas.
+    </p>
+
+    <figure class="gc-diagram-card">
+      <svg viewBox="0 0 820 144" class="gc-svg" role="img" aria-label="Recorrido completo en un Transformer: Texto, IDs, Embedding más Posición, Bloques Transformer, Vectores con contexto separando banco de parque y banco de hipoteca, y Cabeza final">
+        <g font-family="Kanit, sans-serif" text-anchor="middle">
+          <rect x="8" y="24" width="90" height="58" rx="10" fill="#FAF9F5" stroke="#C8C5BA" />
+          <text x="53" y="57" fill="#141414" font-size="13" font-weight="500">Texto → IDs</text>
+
+          <line x1="98" y1="53" x2="124" y2="53" stroke="#FF5A1F" stroke-width="2" />
+
+          <rect x="126" y="24" width="144" height="58" rx="10" fill="#E9E7E0" stroke="#141414" />
+          <text x="198" y="49" fill="#141414" font-size="12.5" font-weight="500">Embedding + Posición</text>
+          <text x="198" y="68" fill="#4F4E48" font-size="10" font-family="ui-monospace, monospace">orden sin leer en fila</text>
+
+          <line x1="270" y1="53" x2="296" y2="53" stroke="#FF5A1F" stroke-width="2" />
+
+          <rect x="298" y="18" width="176" height="70" rx="12" fill="#141414" stroke="#FF5A1F" stroke-width="2" />
+          <text x="386" y="46" fill="#FFFFFF" font-size="13.5" font-weight="600">Bloques Transformer</text>
+          <text x="386" y="68" fill="#FF8559" font-size="10.5" font-family="ui-monospace, monospace">Atención + FFN × N capas</text>
+
+          <line x1="474" y1="53" x2="500" y2="53" stroke="#FF5A1F" stroke-width="2" />
+
+          <rect x="502" y="20" width="174" height="66" rx="10" fill="#FAF9F5" stroke="#065F46" stroke-width="1.6" />
+          <text x="589" y="46" fill="#065F46" font-size="10" font-weight="700" font-family="ui-monospace, monospace">VECTORES CONTEXTUALES</text>
+          <text x="589" y="67" fill="#141414" font-size="12" font-weight="500">«banco» parque ≠ hipoteca</text>
+
+          <line x1="676" y1="53" x2="700" y2="53" stroke="#FF5A1F" stroke-width="2" />
+
+          <rect x="702" y="24" width="110" height="58" rx="10" fill="#FAF9F5" stroke="#C8C5BA" />
+          <text x="757" y="49" fill="#141414" font-size="12.5" font-weight="500">Cabeza final</text>
+          <text x="757" y="67" fill="#4F4E48" font-size="10" font-family="ui-monospace, monospace">GPT / BERT / T5</text>
+        </g>
+        <text x="410" y="122" text-anchor="middle" fill="#4F4E48" font-size="11" font-family="ui-monospace, monospace">LA FÓRMULA NO CAMBIA JAMÁS ENTRE FAMILIAS: SOLO CAMBIA LA MÁSCARA Y EL JUEGO DE ENTRENAMIENTO</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- CAP 01 · POSITIONAL ENCODING -->
+  <section id="posicion" class="gc-block scroll-mt-6" aria-labelledby="c3-s1-title">
+    <p class="gc-kicker">01 · POSITIONAL ENCODING</p>
+    <h2 id="c3-s1-title" class="gc-h2">Saber quién llegó primero sin hacer cola</h2>
+    <p class="gc-prose">
+      Si toda la frase entra en paralelo a la atención, sin una pista de orden el modelo ve una bolsa de palabras: <em>«El perro persigue al gato»</em> y <em>«El gato persigue al perro»</em> serían indistinguibles. Solución: sumamos un vector de posición del mismo tamaño a cada embedding: <code>Entrada = Embedding("qué es") + PositionalEncoding("dónde está")</code>.
+    </p>
+
+    <div class="gc-two-col">
+      <div class="gc-card">
+        <p class="gc-mono-tag">FÓRMULA SINUSOIDAL FIJA</p>
+        <h3>Relojes a distintas velocidades</h3>
+        <p>Combina senos y cosenos (como agujas de segundos, minutos y horas) generando una huella única para cada posición <code>0, 1, 2…</code> con <strong>cero parámetros entrenables</strong>.</p>
+      </div>
+      <div class="gc-card">
+        <p class="gc-mono-tag">POSICIONES APRENDIDAS</p>
+        <h3>Una tabla <code>nn.Embedding</code> por asiento</h3>
+        <p>La red entrena una segunda tabla donde la fila <code>0</code> es «primera posición», la fila <code>1</code> es «segunda», etc. Es la opción usada en modelos como BERT y GPT-2.</p>
+      </div>
+    </div>
+
+    <aside class="gc-callout is-warn mt-4">
+      <p class="gc-callout-title">Mito frecuente: la fórmula sinusoidal NO regala longitud infinita</p>
+      <p>
+        Aunque puedas calcular un vector sinusoidal para la posición <code>10.000</code>, un modelo entrenado con frases de <code>512</code> tokens nunca practicó atendiendo a esas distancias y degradará su rendimiento fuera del rango visto.
+      </p>
+    </aside>
+  </section>
+
+  <!-- CAP 02 · ATENCIÓN Q·K·V -->
+  <section id="atencion-qkv" class="gc-block scroll-mt-6" aria-labelledby="c3-s2-title">
+    <p class="gc-kicker">02 · EL MECANISMO CENTRAL</p>
+    <h2 id="c3-s2-title" class="gc-h2">Atención Q·K·V: intuición de biblioteca antes de la fórmula</h2>
+    <p class="gc-prose">
+      En <em>«La película <strong>no</strong> es <strong>buena</strong>»</em>, leer «buena» aislada engaña: necesita consultar atrás, detectar «no» e invertir su sentido. La atención hace una búsqueda <em>suave</em> (por porcentajes, no todo-o-nada como un diccionario Python) con tres proyecciones aprendidas: <strong>Query (<code>Q</code>)</strong> es lo que busco, <strong>Key (<code>K</code>)</strong> la etiqueta del lomo de cada libro, y <strong>Value (<code>V</code>)</strong> el contenido que mezclo si encaja.
+    </p>
+
+    <figure class="gc-diagram-card is-dark">
+      <svg viewBox="0 0 820 220" class="gc-svg" role="img" aria-label="Arcos de atención ilustrativos sobre La película no es buena: buena concentra 65 por ciento en no, 25 por ciento en sí misma y 10 por ciento repartido, más la fórmula scaled dot-product">
+        <text x="20" y="26" fill="#FF8559" font-size="11" font-weight="700" font-family="ui-monospace, monospace">EJEMPLO ILUSTRATIVO · Attention(Q, K, V) = softmax( Q·Kᵀ / √d_k ) · V</text>
+        <path d="M 650 132 C 570 30, 420 30, 350 132" fill="none" stroke="#FF5A1F" stroke-width="5" stroke-linecap="round" />
+        <path d="M 636 132 C 620 82, 682 82, 666 132" fill="none" stroke="#10B981" stroke-width="3" />
+        <path d="M 650 132 C 500 58, 300 58, 215 132" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-dasharray="5 4" />
+        <path d="M 650 132 C 470 46, 200 46, 95 132" fill="none" stroke="#5b5d57" stroke-width="1.2" stroke-dasharray="4 4" />
+
+        <rect x="446" y="34" width="114" height="24" rx="12" fill="#2A160F" stroke="#FF5A1F" />
+        <text x="503" y="50" text-anchor="middle" fill="#FF946E" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">65 % «no» (ej.)</text>
+        <rect x="615" y="70" width="72" height="20" rx="10" fill="#11241D" stroke="#10B981" />
+        <text x="651" y="84" text-anchor="middle" fill="#6EE7B7" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">25 % propia</text>
+        <text x="260" y="72" fill="#93C5FD" font-size="10.5" font-family="ui-monospace, monospace">10 % repartido</text>
+
+        <g font-family="ui-monospace, monospace" text-anchor="middle">
+          <rect x="48" y="136" width="94" height="42" rx="10" fill="#1C1C1A" stroke="#343631" />
+          <text x="95" y="162" fill="#E4E2DA" font-size="13">La</text>
+          <rect x="166" y="136" width="104" height="42" rx="10" fill="#1C1C1A" stroke="#47668e" />
+          <text x="218" y="162" fill="#E4E2DA" font-size="13">película</text>
+          <rect x="296" y="136" width="108" height="42" rx="10" fill="#2A160F" stroke="#FF5A1F" stroke-width="2" />
+          <text x="350" y="156" fill="#FFFFFF" font-size="14" font-weight="700">no</text>
+          <text x="350" y="170" fill="#FF946E" font-size="9">KEY PRINCIPAL</text>
+          <rect x="430" y="136" width="96" height="42" rx="10" fill="#1C1C1A" stroke="#343631" />
+          <text x="478" y="162" fill="#E4E2DA" font-size="13">es</text>
+          <rect x="554" y="136" width="192" height="42" rx="10" fill="#11241D" stroke="#10B981" stroke-width="2" />
+          <text x="650" y="156" fill="#FFFFFF" font-size="14" font-weight="700">buena</text>
+          <text x="650" y="170" fill="#6EE7B7" font-size="9">QUERY → SENTIDO INVERTIDO</text>
+        </g>
+        <text x="20" y="206" fill="#C2C0B7" font-size="10.5" font-family="ui-monospace, monospace">COSTE CUADRÁTICO O(S²): CADA TOKEN SE COMPARA CON TODOS → DUPLICAR CONTEXTO CUADRUPLICA LA MATRIZ</text>
+      </svg>
+    </figure>
+
+    <div class="gc-four-steps">
+      <div><span>01 · COMPARAR</span><strong><code>Q @ Kᵀ</code></strong><p>Producto escalar entre lo que busca cada query y lo que ofrece cada key.</p></div>
+      <div><span>02 · ESCALAR</span><strong><code>/ √d_k</code></strong><p>Sin dividir, valores grandes (<code>40</code> vs <code>2</code>) saturan softmax a <code>99,999 % / 0 %</code> y matan gradientes.</p></div>
+      <div><span>03 · PESAR</span><strong><code>softmax(dim=-1)</code></strong><p>Tras tapar con <code>-inf</code> lo prohibido, convierte cada fila en porcentajes que suman 1.</p></div>
+      <div><span>04 · MEZCLAR</span><strong><code>@ V</code></strong><p>Suma ponderada de los Values: nace el vector contextual enriquecido.</p></div>
+    </div>
+
+    <pre class="gc-code mt-5" tabindex="0" aria-label="Scaled Dot-Product Attention en 6 líneas de PyTorch"><code>scores = (Q @ K.transpose(-2, -1)) / math.sqrt(Q.shape[-1])
+if allowed_mask is not None:
+    scores = scores.masked_fill(~allowed_mask, float("-inf"))  # -inf -> 0 tras softmax
+weights = torch.softmax(scores, dim=-1)                        # SIEMPRE dim=-1 (sobre keys)
+context = weights @ V                                          # mezcla ponderada de values</code></pre>
+
+    <aside class="gc-callout is-warn mt-4" aria-label="Trampas cazadas en el Lab 1 de Atención">
+      <p class="gc-callout-title">Dos alertas reales del Lab 1 (Attention &amp; Positional Encoding)</p>
+      <p>
+        1) El ejemplo del diccionario francés-inglés (<code>le chat est sous la table</code>) con one-hot es solo una <strong>analogía didáctica</strong>: no es un traductor ni significa que <code>Q/K</code> sean idioma origen y <code>V</code> idioma destino. 2) En las celdas <code>translate</code> del notebook original aparece el bug <code>torch.softmax(Q @ K.T, dim=0)</code> sin <code>/ √d_k</code> (normaliza por columnas en vez de filas); en la clase <code>Head</code> al final ya lo corrigen con <code>dim=-1</code> y <code>* k.shape[-1]**-0.5</code>.
+      </p>
+    </aside>
+  </section>
+
+  <!-- CAP 03 · VARIANTES Y BLOQUE TRANSFORMER (BANDA GRAFITO) -->
+  <section id="bloque-transformer" class="gc-dark-band scroll-mt-6" aria-labelledby="c3-s3-title">
+    <p class="gc-kicker is-dark">03 · ANATOMÍA DEL BLOQUE APILABLE</p>
+    <h2 id="c3-s3-title" class="gc-h2 is-dark">Tres sabores de atención y por qué puedes apilar 12 o 96 bloques</h2>
+
+    <div class="gc-table-wrap" tabindex="0" role="region" aria-label="Tres variantes de atención en Transformers">
+      <table class="gc-table is-dark">
+        <thead>
+          <tr><th>Variante</th><th>De dónde salen Q, K, V</th><th>Para qué sirve</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Self-Attention</strong></td><td>Los tres salen de la <strong>misma frase</strong> (capas <code>W_Q, W_K, W_V</code>).</td><td>Que las palabras de una frase se entiendan entre sí.</td></tr>
+          <tr><td><strong>Cross-Attention</strong></td><td><code>Q</code> viene del decoder; <code>K</code> y <code>V</code> de la memoria del encoder.</td><td>Traducir o responder consultando una fuente de distinta longitud.</td></tr>
+          <tr><td><strong>Multi-Head</strong></td><td>Varias atenciones en paralelo en subespacios <code>d_model / num_heads</code>.</td><td>Varios pares de gafas a la vez (pronombres, verbos, negaciones).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="gc-prose is-dark mt-4">
+      <em>Nota de rigor sobre las heads:</em> cada cabeza ve <strong>todas las posiciones permitidas</strong> en un subespacio proyectado más pequeño — nunca troceamos la frase a la mitad ni le asignamos roles gramaticales a mano; el modelo descubre solo qué patrones bajan la pérdida.
+    </p>
+
+    <figure class="gc-diagram-card is-dark mt-5">
+      <svg viewBox="0 0 820 148" class="gc-svg" role="img" aria-label="Bloque Transformer con autopistas residuales x más f de x, LayerNorm, Multi-Head Attention y Feed-Forward manteniendo la forma B, S, D">
+        <path d="M 88 54 C 150 12, 330 12, 392 54" fill="none" stroke="#FF5A1F" stroke-width="2.2" stroke-dasharray="5 3" />
+        <text x="240" y="20" text-anchor="middle" fill="#FF8559" font-size="10" font-weight="700" font-family="ui-monospace, monospace">CONEXIÓN RESIDUAL (+ X)</text>
+        <path d="M 442 54 C 504 12, 668 12, 728 54" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-dasharray="5 3" />
+        <text x="585" y="20" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="700" font-family="ui-monospace, monospace">CONEXIÓN RESIDUAL (+)</text>
+
+        <g font-family="ui-monospace, monospace" text-anchor="middle">
+          <rect x="16" y="54" width="110" height="52" rx="10" fill="#1C1C1A" stroke="#60A5FA" />
+          <text x="71" y="77" fill="#93C5FD" font-size="10">ENTRADA</text>
+          <text x="71" y="96" fill="#FFFFFF" font-size="13" font-weight="700">[B, S, D]</text>
+
+          <rect x="150" y="54" width="174" height="52" rx="10" fill="#2A160F" stroke="#FF5A1F" stroke-width="1.8" />
+          <text x="237" y="77" fill="#FFFFFF" font-size="12" font-weight="700">Multi-Head Attention</text>
+          <text x="237" y="95" fill="#FF946E" font-size="10">+ Dropout</text>
+
+          <rect x="348" y="54" width="124" height="52" rx="10" fill="#1C1C1A" stroke="#F3F2EE" />
+          <text x="410" y="77" fill="#FFFFFF" font-size="11.5" font-weight="700">Suma +</text>
+          <text x="410" y="95" fill="#C2C0B7" font-size="11">LayerNorm</text>
+
+          <rect x="496" y="54" width="166" height="52" rx="10" fill="#17202E" stroke="#60A5FA" stroke-width="1.6" />
+          <text x="579" y="77" fill="#FFFFFF" font-size="12" font-weight="700">Feed-Forward</text>
+          <text x="579" y="95" fill="#93C5FD" font-size="10">por token + Dropout</text>
+
+          <rect x="686" y="54" width="118" height="52" rx="10" fill="#11241D" stroke="#10B981" stroke-width="1.8" />
+          <text x="745" y="77" fill="#6EE7B7" font-size="10">SALIDA × N</text>
+          <text x="745" y="96" fill="#FFFFFF" font-size="13" font-weight="700">[B, S, D]</text>
+        </g>
+        <text x="410" y="134" text-anchor="middle" fill="#C2C0B7" font-size="10.5" font-family="ui-monospace, monospace">MISMA FORMA A LA ENTRADA Y A LA SALIDA → APILABLE EN TORRES DE 12 A 96 BLOQUES SIN MATAR EL GRADIENTE</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- CAP 04 · MÁSCARAS Y AG NEWS -->
+  <section id="mascaras-agnews" class="gc-block scroll-mt-6" aria-labelledby="c3-s4-title">
+    <p class="gc-kicker">04 · REGLAS DE VISIBILIDAD Y PRIMER ENCODER</p>
+    <h2 id="c3-s4-title" class="gc-h2">Dos máscaras y un caso práctico: clasificar AG News sin diluir la señal</h2>
+    <p class="gc-prose">
+      Una máscara pone <code>−inf</code> antes del <code>softmax</code> para que el peso sea exactamente <code>0</code>: la <strong>máscara de padding</strong> (variable por frase) oculta huecos <code>&lt;pad&gt;</code>, mientras que la <strong>máscara causal</strong> (escalera triangular fija para todo el lote) prohíbe mirar tokens futuros.
+    </p>
+
+    <div class="gc-two-col">
+      <div class="gc-card">
+        <p class="gc-mono-tag">CASO PRÁCTICO · ENCODER EN AG NEWS</p>
+        <h3>De S vectores a 1 categoría con Mean Pooling</h3>
+        <p>Un Encoder bidireccional devuelve un vector por token. Para predecir una sola categoría (4 clases), hacemos la media de los tokens reales y la pasamos a una capa lineal:</p>
+        <p class="gc-code-pill mt-2">Noticia → Encoder → [v₁…v_S] → Mean Pooling → Lineal → 4 logits</p>
+      </div>
+      <aside class="gc-callout is-warn">
+        <p class="gc-callout-title">El relleno se ignora DOS veces</p>
+        <p>
+          1) En la <strong>atención</strong> (para no absorber ruido de <code>&lt;pad&gt;</code>). 2) Al calcular el <strong>mean pooling final</strong>: si una noticia tiene 10 palabras reales y 50 tokens de relleno y divides entre 60, diluyes toda la señal.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CAP 05 · EL PIVOTE: LAS TRES GRANDES FAMILIAS -->
+  <section id="tres-familias" class="gc-subtle-band scroll-mt-6" aria-labelledby="c3-s5-title">
+    <p class="gc-kicker">05 · EL PIVOTE · UN INTERRUPTOR, TRES FAMILIAS</p>
+    <h2 id="c3-s5-title" class="gc-h2">GPT, BERT y Encoder-Decoder: mismos bloques, distinto juego</h2>
+
+    <div class="gc-table-wrap" tabindex="0" role="region" aria-label="Comparativa de las tres familias de Transformers">
+      <table class="gc-table">
+        <thead>
+          <tr><th>Familia</th><th>Ejemplo</th><th>Qué mira</th><th>Juego de preentrenamiento</th><th>Mejor para…</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Decoder-only</strong></td><td><strong>GPT</strong></td><td>Solo el pasado (causal)</td><td>Predecir la siguiente palabra</td><td>Generar texto, conversar, programar</td></tr>
+          <tr><td><strong>Encoder-only</strong></td><td><strong>BERT</strong></td><td>Izquierda y derecha</td><td>Rellenar huecos (<code>[MASK]</code>) + NSP</td><td>Clasificar, buscar, extraer embeddings</td></tr>
+          <tr><td><strong>Encoder-Decoder</strong></td><td><strong>T5 / Traductor</strong></td><td>Fuente entera + salida previa</td><td>Leer frase A y generar frase B</td><td>Traducir, resumir, transformar texto</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gc-dossier-stack mt-6">
+      <article class="gc-dossier">
+        <div class="gc-dossier-head">
+          <span class="gc-mono-tag is-signal">5.1 · DECODER-ONLY (GPT)</span>
+          <h3>Entrena en paralelo desplazando un token; genera paso a paso</h3>
+        </div>
+        <p>
+          Sobre <em>«Hoy voy al parque»</em>, la entrada es <code>[Hoy, voy, al, parque]</code> y el objetivo desplazado una posición es <code>[voy, al, parque, &lt;|endoftext|&gt;]</code>. Con máscara causal evaluamos todas las posiciones en paralelo (Teacher Forcing), pero al chatear generamos un token por vuelta.
+        </p>
+        <p class="gc-dossier-trap">
+          <strong>Trampas del Lab IMDB vs GPT-2:</strong> puedes usar <code>nn.TransformerEncoder</code> como pila GPT si pasas máscara causal, pero <strong>verifica que <code>lm_head</code> reciba la salida del Transformer y no los embeddings directos</strong>; además, inserta <code>&lt;|endoftext|&gt;</code> al final de cada reseña <em>antes</em> de recortar ventanas para que aprenda cuándo callarse.
+        </p>
+      </article>
+
+      <article class="gc-dossier">
+        <div class="gc-dossier-head">
+          <span class="gc-mono-tag is-green">5.2 · ENCODER-ONLY (BERT)</span>
+          <h3>«Fui a la <code>[MASK]</code> a comprar pan» → «panadería»</h3>
+        </div>
+        <p>
+          Al leer en ambas direcciones deduce el hueco al instante. Un <strong>único tronco encoder</strong> alimenta dos cabezas de preentrenamiento: <strong>MLM</strong> (15 % elegido → <strong>80 % <code>[MASK]</code></strong>, <strong>10 % palabra aleatoria</strong>, <strong>10 % intacta</strong>, ignorando el 85 % restante con <code>-100</code> en <code>CrossEntropyLoss</code>) y <strong>NSP</strong> (<code>[CLS] Frase A [SEP] Frase B [SEP]</code> sumando <code>Segment IDs 0/1</code>; modelos posteriores como RoBERTa comprobaron que se podía prescindir de NSP).
+        </p>
+        <p class="gc-dossier-trap">
+          <strong>Trampas de los Labs BERT en IMDB:</strong> guarda las etiquetas limpias <em>antes</em> de corromper la entrada, construye el vocabulario solo con <code>train</code> y recuerda que rellenar <code>[MASK]</code> en BERT no equivale a generar continuaciones como GPT.
+        </p>
+      </article>
+
+      <article class="gc-dossier">
+        <div class="gc-dossier-head">
+          <span class="gc-mono-tag">5.3 · ENCODER-DECODER (TRADUCTOR MULTI30K)</span>
+          <h3>El encoder lee el alemán una sola vez; el decoder pregunta vía Cross-Attention</h3>
+        </div>
+        <p>
+          El Encoder procesa la frase origen completa sin máscara causal generando la <strong>memoria del encoder</strong> (comprensión contextual del alemán, aún no es traducción) y se ejecuta <strong>una sola vez</strong> por frase en inferencia. El Decoder aplica self-attention causal sobre lo que lleva escrito en inglés (<code>[BOS] I go…</code>) y consulta esa memoria con <strong>Cross-Attention</strong>.
+        </p>
+        <p class="gc-dossier-trap">
+          <strong>Hasta 4 máscaras y 2 trampas de Multi30K:</strong> padding en encoder, causal + padding en decoder y <code>memory_key_padding_mask</code> en cross-attention. Además, alemán e inglés llevan tokenizadores (<code>spacy de/en</code>) y vocabularios separados sobre <code>train</code> (el ID <code>45</code> es distinto en cada idioma). Al final se mide con BLEU y se aplica al ejercicio práctico de traducir un PDF.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CAP 06 · DECODING Y SUPERVIVENCIA PYTORCH -->
+  <section id="decoding-pytorch" class="gc-block scroll-mt-6" aria-labelledby="c3-s6-title">
+    <p class="gc-kicker">06 · PANEL DE CONTROL · INFERENCIA Y ESCALA</p>
+    <h2 id="c3-s6-title" class="gc-h2">Decoding sin tocar pesos y supervivencia PyTorch cuando el modelo crece</h2>
+    <p class="gc-prose">
+      Al generar texto, el modelo siempre devuelve probabilidades sobre el vocabulario. Las reglas de <strong>decoding</strong> deciden cómo elegir la siguiente palabra sin modificar ni un solo peso:
+    </p>
+
+    <div class="gc-table-wrap" tabindex="0" role="region" aria-label="Estrategias de decoding en inferencia">
+      <table class="gc-table">
+        <thead>
+          <tr><th>Estrategia</th><th>Cómo funciona en cristiano</th><th>Efecto práctico</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Greedy</strong></td><td>Elige siempre la palabra #1 más probable.</td><td>Determinista y seguro, pero repetitivo o soso.</td></tr>
+          <tr><td><strong>Beam Search</strong></td><td>Mantiene vivos los <code>k</code> caminos completos más prometedores.</td><td>Excelente en traducción o respuestas precisas; más lento.</td></tr>
+          <tr><td><strong>Temperatura (<code>T</code>)</strong></td><td>Divide logits antes de softmax: <code>T &lt; 1</code> concentra, <code>T &gt; 1</code> aplana.</td><td><code>T</code> baja = serio; <code>T</code> alta = creativo (o errático).</td></tr>
+          <tr><td><strong>Top-k</strong></td><td>Descarta todo menos las <code>k</code> opciones más probables y sortea.</td><td>Corta disparates muy improbables.</td></tr>
+          <tr><td><strong>Top-p (Nucleus)</strong></td><td>Toma el grupo mínimo que suma probabilidad acumulada <code>p</code> (ej. 90 %).</td><td>Adaptativo: 2 candidatos si está seguro, 20 si duda.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gc-two-col mt-6">
+      <div class="gc-card is-warn">
+        <p class="gc-mono-tag is-signal">CONVENCIÓN DE TENSORES</p>
+        <h3><code>[B, S, D]</code> vs <code>[S, B, D]</code></h3>
+        <p>
+          <strong>B</strong> = Batch, <strong>S</strong> = Sequence, <strong>D</strong> = Model dim. Hugging Face usa <code>[B, S, D]</code>, pero <code>nn.Transformer</code> en PyTorch espera <code>[S, B, D]</code> por defecto salvo que fijes <code>batch_first=True</code>. Sin ese flag, la atención mezcla palabras de frases distintas del lote.
+        </p>
+      </div>
+      <div class="gc-card">
+        <p class="gc-mono-tag">CUANDO NO CABE EN TU GPU</p>
+        <h3>Tres palancas de escala (puente a Curso 04)</h3>
+        <ul class="gc-list">
+          <li><strong>Gradient Accumulation:</strong> simula <code>batch_size=16</code> sumando 8 pasos de <code>batch_size=2</code> antes de llamar a <code>optimizer.step()</code>.</li>
+          <li><strong>Mixed Precision (<code>fp16</code> / <code>bf16</code>):</strong> ahorra VRAM y acelera en GPUs modernas.</li>
+          <li><strong>Distribuido:</strong> repartir lotes (<em>Data Parallel</em>) o trozos del modelo (<em>Model Parallel</em>) entre varias GPUs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

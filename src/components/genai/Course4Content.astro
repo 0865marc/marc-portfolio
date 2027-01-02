@@ -1,0 +1,261 @@
+---
+// Curso 04 · Playbook de ingeniería y economía GPU: 7 confusiones desmontadas, dos ejes ortogonales, PEFT/LoRA/QLoRA
+---
+
+<div class="gc-flow">
+  <!-- BLOQUE 1 · CICLO DE VIDA Y STACK -->
+  <section id="ciclo-stack" class="gc-block scroll-mt-6" aria-labelledby="c4-s1-title">
+    <p class="gc-kicker">01 · ECONOMÍA Y STACK REAL</p>
+    <h2 id="c4-s1-title" class="gc-h2">De preentrenar a especializar — y por qué PyTorch y Hugging Face no compiten</h2>
+    <p class="gc-prose">
+      Entrenar un LLM desde cero exige millones de dólares y montañas de texto. En la práctica aplicamos <strong>transfer learning</strong>: igual que contratarías a un periodista formado para clasificar críticas de cine en lugar de enseñarle el abecedario, partimos de un cerebro preentrenado y lo especializamos.
+    </p>
+
+    <div class="gc-table-wrap" tabindex="0" role="region" aria-label="Fases del ciclo de vida de un modelo">
+      <table class="gc-table">
+        <thead>
+          <tr><th>Fase</th><th>Qué hacemos</th><th>Coste y datos</th><th>¿Cambia pesos?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Preentrenamiento</strong></td><td>Educación general autosupervisada (siguiente token o MLM).</td><td>Enorme (muchas GPUs, días/semanas).</td><td>Sí (desde cero)</td></tr>
+          <tr><td><strong>2. Fine-tuning</strong></td><td>Especialización en tu tarea concreta (clasificar, asistente).</td><td>Pequeño/medio (miles de ejemplos).</td><td>Sí (ajusta pesos ya buenos)</td></tr>
+          <tr><td><strong>3. Inferencia</strong></td><td>Usar el modelo entrenado para responder o predecir.</td><td>Bajo (ms/segundos).</td><td>No (solo lectura)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="gc-callout mt-4">
+      <p class="gc-callout-title">Paso intermedio opcional: preentrenamiento continuo</p>
+      <p>Entre la fase 1 y la 2 puedes seguir preentrenando sin etiquetas sobre textos de tu sector (medicina o derecho) para ganar vocabulario de dominio antes de enseñar la tarea final.</p>
+    </aside>
+
+    <div class="gc-two-col mt-5">
+      <div class="gc-card">
+        <p class="gc-mono-tag">STACK APILADO · NO SON RIVALES</p>
+        <h3>PyTorch es el motor; Hugging Face va encima</h3>
+        <ul class="gc-list mt-2">
+          <li><strong>PyTorch:</strong> tensores, GPUs, <code>backward()</code>, optimizadores y control total paso a paso.</li>
+          <li><strong><code>transformers</code>:</strong> modelos (BERT, DistilBERT, GPT-2, OPT, T5), tokenizadores y <code>Trainer</code>.</li>
+          <li><strong><code>datasets</code>:</strong> descarga, filtrado y splits sin ahogar la RAM.</li>
+          <li><strong><code>peft</code> y <code>trl</code>:</strong> adaptadores ligeros (LoRA/QLoRA) y alineamiento (<code>SFTTrainer</code>, <code>RewardTrainer</code>, PPO, DPO).</li>
+        </ul>
+      </div>
+
+      <div class="gc-card is-warn">
+        <p class="gc-mono-tag is-signal">REGLA DE INFERENCIA Y CARGA</p>
+        <h3><code>softmax</code> mide confianza, no verdad</h3>
+        <p>
+          En el lab de <code>pipeline</code> (5 tareas: DistilBERT sentimiento, GPT-2, idioma, T5 traducción y BERT <code>[MASK]</code>), pasar un <strong>mensaje de spam</strong> a un clasificador de sentimiento devuelve positivo/negativo con alta seguridad: <em>un modelo solo contesta la pregunta para la que fue entrenado</em>.
+        </p>
+        <p class="mt-2">
+          Y al cargar en <code>transformers</code>: <code>BertForMaskedLM(config)</code> crea un <strong>cascarón aleatorio vacío</strong>; solo <code>.from_pretrained("bert-base-uncased")</code> trae los pesos entrenados (y el tokenizador siempre va casado con sus embeddings). En el lab de WikiText MLM (15 % autosupervisado) se contrasta además con <strong>SNLI</strong> (implicación/contradicción/neutro), que al llevar etiquetas humanas ya es supervisado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 2 · CIRUGÍA DE CABEZA Y LOS DOS EJES -->
+  <section id="cirugia-ejes" class="gc-subtle-band scroll-mt-6" aria-labelledby="c4-s2-title">
+    <p class="gc-kicker">02 · CIRUGÍA DE CABEZA Y LOS DOS EJES ORTOGONALES</p>
+    <h2 id="c4-s2-title" class="gc-h2">Cambiar la última capa, congelar el cuerpo y separar tarea de técnica</h2>
+    <p class="gc-prose">
+      Adaptar un clasificador suele ser una cirugía limpia: conservas el cuerpo Transformer que ya sabe leer y cambias solo la cabeza final — en PyTorch de <strong>AG News (4 clases) → IMDB (2 clases)</strong>, y en Hugging Face de <strong>BERT → Yelp (5 estrellas, <code>0..4</code>)</strong>.
+    </p>
+
+    <div class="gc-two-col">
+      <div class="gc-card">
+        <p class="gc-mono-tag">FULL FINE-TUNING</p>
+        <h3>Descongelar el 100 %</h3>
+        <p>Máxima libertad, pero la memoria GPU se multiplica porque además de los <strong>pesos</strong> debes almacenar <strong>gradientes</strong>, <strong>activaciones</strong> y <strong>estado del optimizador</strong> — y aumenta el riesgo de <strong>olvido catastrófico</strong>.</p>
+      </div>
+      <div class="gc-card">
+        <p class="gc-mono-tag is-green">FREEZING (<code>requires_grad = False</code>)</p>
+        <h3>Congelar la base</h3>
+        <p>Las capas base siguen ejecutando el <em>forward</em>, pero PyTorch no calcula sus gradientes ni las toca en <code>optimizer.step()</code>. Mucho más barato, aunque si la tarea nueva difiere demasiado puede quedarse corto.</p>
+      </div>
+    </div>
+
+    <div class="gc-axes-box mt-5">
+      <p class="gc-mono-tag is-signal">REGLA DE INGENIERÍA · DOS EJES QUE NO DEBES MEZCLAR</p>
+      <div class="gc-two-col mt-3">
+        <div>
+          <h3>Eje A · Qué tarea enseñas</h3>
+          <p>Clasificar reseñas (Yelp/IMDB), responder conversaciones (<strong>SFT</strong>, como el lab con <strong>OPT-350m + OpenAssistant</strong> y <code>SFTTrainer</code> enmascarando la pregunta del usuario) o puntuar preferencias (<strong>Reward Modeling</strong>).</p>
+        </div>
+        <div>
+          <h3>Eje B · Qué pesos dejas mover</h3>
+          <p>Full FT, Freezing, Adapters, Soft Prompts, LoRA o QLoRA. Al ser ortogonales puedes combinar <strong>QLoRA + clasificador DistilBERT</strong> aquí y <strong>SFT + LoRA</strong> en <a class="gc-link" href="/genai/curso-5/">Curso 05</a> (donde también entran RLHF y DPO).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3 · LA FAMILIA PEFT -->
+  <section id="familia-peft" class="gc-block scroll-mt-6" aria-labelledby="c4-s3-title">
+    <p class="gc-kicker">03 · PARAMETER-EFFICIENT FINE-TUNING (PEFT)</p>
+    <h2 id="c4-s3-title" class="gc-h2">Notas adhesivas en una enciclopedia de 10.000 páginas</h2>
+    <p class="gc-prose">
+      Si adaptas un modelo para 5 clientes con Full Fine-Tuning, imprimes 5 enciclopedias completas. Con <strong>PEFT</strong> guardas una sola enciclopedia congelada y entrenas paquetes diminutos de parámetros extra (a veces <strong>menos del 1 %</strong>) mediante tres estrategias:
+    </p>
+
+    <div class="gc-dossier-stack">
+      <article class="gc-dossier">
+        <div class="gc-dossier-head">
+          <span class="gc-mono-tag">A · ADAPTERS</span>
+          <h3>Cuellos de botella residuales enchufados dentro del Transformer</h3>
+        </div>
+        <p>
+          Mini-redes con forma de reloj de arena (<code>100 → 50 → activación no lineal → 100 + entrada original</code>) insertadas entre capas mientras el cuerpo queda congelado (lab <code>AG News → IMDB</code>). Comprimir reduce drásticamente los parámetros y la conexión residual impide romper el modelo al arrancar; su peaje frente a LoRA es añadir una pequeña latencia secuencial en inferencia.
+        </p>
+      </article>
+
+      <article class="gc-dossier">
+        <div class="gc-dossier-head">
+          <span class="gc-mono-tag is-signal">B · SOFT PROMPTS (SÍ ENTRENAN POR GRADIENTE)</span>
+          <h3>Vectores virtuales invisibles — no son prompt engineering manual</h3>
+        </div>
+        <p>
+          Necesitan ejemplos etiquetados y <em>backpropagation</em> para optimizar vectores numéricos que no corresponden a ninguna palabra del diccionario. El curso distingue tres variantes clave (más <em>Multitask Prompt Tuning</em>):
+        </p>
+        <div class="gc-table-wrap mt-3" tabindex="0" role="region" aria-label="Comparativa de variantes Soft Prompts">
+          <table class="gc-table">
+            <thead><tr><th>Variante</th><th>Dónde inyecta los vectores virtuales</th><th>Clave mental</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Prompt Tuning</strong></td><td>Solo en los <strong>embeddings de entrada</strong>.</td><td>Una nota pegada en la portada del texto.</td></tr>
+              <tr><td><strong>Prefix Tuning</strong></td><td>En <code>K</code> y <code>V</code> de <strong>todas las capas de atención</strong>.</td><td>Pistas en cada planta del edificio (no solo en la entrada).</td></tr>
+              <tr><td><strong>P-Tuning</strong></td><td>En la entrada, generados por una <strong>mini-red auxiliar</strong>.</td><td>Generador pequeño que facilita optimizar las pistas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="gc-dossier is-highlight">
+        <div class="gc-dossier-head">
+          <span class="gc-mono-tag is-green">C · LORA (LOW-RANK ADAPTATION) · ESTÁNDAR ACTUAL</span>
+          <h3>Dos láminas flacas <code>A · B</code>, <code>B = 0</code> y fusión con 0 latencia extra</h3>
+        </div>
+        <p>
+          En lugar de editar píxel a píxel toda la matriz <code>W</code> (Full FT), LoRA edita con unos pocos deslizadores (rango <code>r</code>): congela <code>W</code> y aproxima el cambio como <code>ΔW ≈ A · B</code>. En el lab de PyTorch (construido sobre GloVe + capas lineales para ver <code>LoRALayer</code> al desnudo), una capa <code>100 × 128</code> cae de <strong>12.800 pesos</strong> a <code>A(100×2) + B(2×128) =</code> <strong>456 pesos entrenables (~28× menos)</strong>.
+        </p>
+        <ul class="gc-list mt-3">
+          <li><strong>Inicialización <code>A</code> aleatoria y <code>B = 0</code>:</strong> en el paso 0 <code>A·B = 0</code> y arranca intacto; si ambas fueran cero, los gradientes morirían por simetría.</li>
+          <li><strong>Cero latencia en producción:</strong> al terminar se fusiona literalmente en <code>W_final = W + escala · (A · B)</code>.</li>
+          <li><strong>Variante mencionada:</strong> <strong>DoRA</strong> separa magnitud y dirección de los pesos al adaptar.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOQUE 4 · CUANTIZACIÓN Y QLORA (BANDA GRAFITO) -->
+  <section id="qlora-cuantizacion" class="gc-dark-band scroll-mt-6" aria-labelledby="c4-s4-title">
+    <p class="gc-kicker is-dark">04 · CUANTIZACIÓN Y QLORA</p>
+    <h2 id="c4-s4-title" class="gc-h2 is-dark">Meter un 7B en una GPU normal: 4 bits al guardar, 16 bits al operar</h2>
+    <p class="gc-prose is-dark">
+      LoRA aligera gradientes y optimizador, pero aún tienes que cargar el modelo base en memoria. <strong>Cuantizar</strong> es redondear decimales para usar menos bits: solo para guardar los pesos de un modelo de 7.000 millones de parámetros (7B), pasar de <strong>16 bits</strong> (<code>7B × 2 B ≈ 14 GB</code>) a <strong>4 bits</strong> (<code>7B × 0,5 B ≈ 3,5 GB</code>) reduce la memoria <strong>4×</strong>.
+    </p>
+
+    <div class="gc-three-col">
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">INVENTO 01</span>
+        <h3>NF4 (NormalFloat 4-bit)</h3>
+        <p>Formato de 4 bits con 16 niveles diseñados para pesos distribuidos en campana normal centrada en cero.</p>
+      </div>
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">INVENTO 02</span>
+        <h3>Doble cuantización</h3>
+        <p>Cuantiza también las constantes de escala auxiliares de cada bloque para rascar aún más VRAM.</p>
+      </div>
+      <div class="gc-dark-card">
+        <span class="gc-mono-tag is-dark">INVENTO 03</span>
+        <h3>Paged Optimizers</h3>
+        <p>Ante picos de memoria en secuencias largas, mueve páginas del optimizador a RAM de CPU contra <em>CUDA Out Of Memory</em>.</p>
+      </div>
+    </div>
+
+    <aside class="gc-callout is-dark-warn mt-5">
+      <p class="gc-callout-title">Mito desmontado: QLoRA NO entrena ni multiplica en 4 bits</p>
+      <p>
+        Los pesos base congelados se <em>almacenan</em> en NF4 4-bit para caber en tu GPU, pero al calcular se descuantizan al vuelo a <strong><code>bfloat16</code> (16 bits)</strong> y tanto las matrices LoRA como sus gradientes viven en 16 bits.
+      </p>
+    </aside>
+  </section>
+
+  <!-- BLOQUE 5 · 6 LABS REALES Y 2 RECETAS HONESTAS -->
+  <section id="labs-recetas" class="gc-block scroll-mt-6" aria-labelledby="c4-s5-title">
+    <p class="gc-kicker">05 · ANATOMÍA DE LOS LABS Y RECETAS SEPARADAS</p>
+    <h2 id="c4-s5-title" class="gc-h2">Los 6 laboratorios reales y dos configuraciones honestas en Hugging Face</h2>
+    <p class="gc-prose">
+      Los nombres de <code>target_modules</code> y <code>task_type</code> cambian según la arquitectura: aquí tienes por separado la receta LoRA para un LLM causal y la receta QLoRA exacta del lab real con <strong>DistilBERT</strong> clasificando <strong>IMDB</strong>.
+    </p>
+
+    <div class="gc-two-col">
+      <div>
+        <p class="gc-mono-tag mb-2">RECETA 1 · LORA PARA LLM CAUSAL (CAUSAL_LM)</p>
+        <pre class="gc-code" tabindex="0" aria-label="Configuración LoraConfig para modelos causales"><code>lora_config = LoraConfig(
+    r=16,                              # grosor de A y B
+    lora_alpha=32,                     # factor de escala al sumar A·B
+    target_modules=["q_proj", "v_proj"],
+    lora_dropout=0.1,
+    task_type=TaskType.CAUSAL_LM,
+)
+model = get_peft_model(base_model, lora_config)</code></pre>
+      </div>
+      <div>
+        <p class="gc-mono-tag is-green mb-2">RECETA 2 · LAB REAL QLORA EN DISTILBERT (IMDB · SEQ_CLS)</p>
+        <pre class="gc-code" tabindex="0" aria-label="Configuración QLoRA para DistilBERT en clasificación IMDB"><code>bnb_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="nf4",
+    bnb_4bit_use_double_quant=True,
+    bnb_4bit_compute_dtype=torch.bfloat16,  # cálculo en 16-bit
+)
+base = AutoModelForSequenceClassification.from_pretrained(
+    "distilbert-base-uncased", num_labels=2, quantization_config=bnb_config
+)
+lora = LoraConfig(
+    r=16, lora_alpha=32, lora_dropout=0.1,
+    target_modules=["q_lin", "k_lin", "v_lin"],  # capas propias de DistilBERT
+    task_type=TaskType.SEQ_CLS,
+)
+model = get_peft_model(base, lora)</code></pre>
+      </div>
+    </div>
+
+    <div class="gc-table-wrap mt-5" tabindex="0" role="region" aria-label="Resumen de los seis laboratorios del Curso 4">
+      <table class="gc-table">
+        <thead><tr><th>Lab del curso</th><th>Modelo y datos</th><th>Qué demuestra en la práctica</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HF Inference</strong></td><td>DistilBERT, GPT-2, T5, BERT</td><td><code>pipeline</code> en 3 líneas y por qué confianza <code>softmax</code> ≠ validez de tarea.</td></tr>
+          <tr><td><strong>Pre-training HF</strong></td><td>BERT + WikiText / SNLI</td><td>MLM 15 % autosupervisado vs SNLI supervisado; <code>from_config</code> vs <code>from_pretrained</code>.</td></tr>
+          <tr><td><strong>Fine-tuning PyTorch</strong></td><td>Transformer AG News → IMDB</td><td>Cirugía de cabeza manual (y vigilar que GloVe queda congelado).</td></tr>
+          <tr><td><strong>Fine-tuning HF</strong></td><td>BERT → Yelp · OPT-350m</td><td>5 estrellas en Yelp + salto a conversación SFT con <code>OpenAssistant</code> y <code>SFTTrainer</code>.</td></tr>
+          <tr><td><strong>Adapters + LoRA</strong></td><td>AG News → IMDB / GloVe</td><td>Cuello de botella <code>100→50→100</code> y <code>LoRALayer</code> al desnudo (<code>12.800 → 456</code>).</td></tr>
+          <tr><td><strong>QLoRA con HF</strong></td><td>DistilBERT NF4 + IMDB</td><td>Prueba que QLoRA también sirve para clasificadores, no solo LLMs generativos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BLOQUE 6 · MATRIZ DE DECISIÓN -->
+  <section id="guia-decision" class="gc-block scroll-mt-6" aria-labelledby="c4-s6-title">
+    <p class="gc-kicker">06 · CRITERIO EN PRODUCCIÓN</p>
+    <h2 id="c4-s6-title" class="gc-h2">Guía rápida de decisión: qué técnica elegir según tu restricción</h2>
+
+    <div class="gc-table-wrap" tabindex="0" role="region" aria-label="Guía rápida de decisión para Fine-Tuning y PEFT">
+      <table class="gc-table">
+        <thead><tr><th>Si tu situación es…</th><th>Técnica recomendada</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr><td>Modelo pequeño + mucha GPU + tarea muy distinta</td><td><strong>Full Fine-Tuning</strong></td><td>Máxima flexibilidad sin restricciones de rango.</td></tr>
+          <tr><td>Validar rápido una clasificación sencilla</td><td><strong>Solo cabeza final (base congelada)</strong></td><td>Rapidísimo como punto de partida para ver si basta.</td></tr>
+          <tr class="is-highlight"><td>Modelo mediano/grande, GPU decente, buena calidad</td><td><strong>LoRA</strong></td><td>Estándar de la industria; matrices pequeñas y fusionables con 0 latencia.</td></tr>
+          <tr><td>Modelo grande y tu GPU se queda corta de VRAM</td><td><strong>QLoRA</strong></td><td>Comprime ~4× los pesos base congelados manteniendo cálculo en 16 bits.</td></tr>
+          <tr><td>Servir decenas de tareas desde un único modelo base</td><td><strong>Soft Prompts / Adapters / Multi-LoRA</strong></td><td>Un solo cuerpo en memoria con adaptaciones ligeras intercambiables.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="gc-callout is-warn mt-4">
+      <p class="gc-callout-title">PEFT no te inmuniza contra el overfitting ni el olvido</p>
+      <p>Entrenar menos del 1 % ayuda muchísimo, pero con datos repetitivos o demasiadas épocas puedes sobreajustar igual. Evalúa siempre en datos nuevos y, si cambiaste la cabeza clasificadora (<code>fc2</code>), guarda juntos <strong>modelo base + matrices LoRA + nueva cabeza</strong>.</p>
+    </aside>
+  </section>
+</div>

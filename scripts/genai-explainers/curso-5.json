@@ -1,0 +1,236 @@
+{
+  "id": "curso-5",
+  "expCode": "EXP-02",
+  "courseId": "curso-5",
+  "courseNumber": "05",
+  "courseLabel": "Curso 05 · SFT y Reward Modeling (M1)",
+  "sourceHref": "/genai/curso-5/",
+  "kicker": "ANIMACIÓN CANVAS 2.5D NARRADA · CURSO 05 (M1) · SFT Y REWARD MODELING",
+  "title": "Enseñar a obedecer y a juzgar: Instruction Tuning y Reward Modeling",
+  "summary": "Del examen de geografía al juez de preferencias. Sigue una respuesta token a token, mide el efecto de LoRA en CodeAlpaca y descubre qué demuestra el 100 % del segundo laboratorio.",
+  "disclosure": "Voz sintética generada con ElevenLabs (modelo eleven_multilingual_v2, voz Ricky) como apoyo de estudio basado en mis apuntes reales de /genai/curso-5/; no es mi voz personal.",
+  "voice": {
+    "provider": "ElevenLabs",
+    "modelId": "eleven_multilingual_v2",
+    "voiceId": "yv3vt90rgveHul7WsJb3",
+    "voiceLabel": "Ricky · Español (ElevenLabs)",
+    "languageCode": "es",
+    "voiceSettings": {
+      "stability": 0.52,
+      "similarity_boost": 0.78,
+      "style": 0.12,
+      "speed": 1.04,
+      "use_speaker_boost": true
+    }
+  },
+  "audioPath": "/media/ia/genai-curso-5-explainer.mp3",
+  "audioBitrateKbps": 48,
+  "scriptPrompt": "Explica el módulo 1 con el examen de geografía como hilo conductor. Separa la señal por token de la preferencia por pares y explica qué mide cada laboratorio. Deja PPO y DPO como avance del módulo 2.",
+  "marcReview": [
+    "Debate editorial en 2 rondas: retirado GenaiWalkthrough.astro (que usaba prompt y Δ=1,5 ausentes del Cuaderno) en favor de animación Canvas 2.5D y bloques nativos fieles al Cuaderno."
+  ],
+  "scenes": [
+    {
+      "id": "base-vs-sft",
+      "index": "01",
+      "label": "Base vs SFT",
+      "kicker": "ESCENA 01 · DE AUTOCOMPLETAR A OBEDECER",
+      "title": "Cómo enseñar al modelo a contestar y detenerse",
+      "badge": "INSTRUCTION · INPUT (~40 %) · OUTPUT"
+    },
+    {
+      "id": "instruction-masking",
+      "index": "02",
+      "label": "Masking y NLL",
+      "kicker": "ESCENA 02 · INSTRUCTION MASKING Y NLL",
+      "title": "Qué parte de la respuesta cuenta para la pérdida",
+      "badge": "LOSS = −log P · SOLO RESPUESTA"
+    },
+    {
+      "id": "codealpaca-lab",
+      "index": "03",
+      "label": "Lab CodeAlpaca",
+      "kicker": "ESCENA 03 · EXPERIMENTO SFT + LORA",
+      "title": "CodeAlpaca-20k con OPT-350M + LoRA: de 0,4 a 14,7",
+      "badge": "SACREBLEU · 0,4 → 14,7"
+    },
+    {
+      "id": "reward-judge",
+      "index": "04",
+      "label": "Reward Model",
+      "kicker": "ESCENA 04 · ENTRENAR AL JUEZ AUTOMÁTICO",
+      "title": "Comparar pares frente a puntuar del 1 al 10",
+      "badge": "GPT-2 · num_labels = 1 · 0,89 vs 0,03"
+    },
+    {
+      "id": "bradley-terry-m2",
+      "index": "05",
+      "label": "Bradley-Terry → M2",
+      "kicker": "ESCENA 05 · BRADLEY-TERRY Y PASO A M2",
+      "title": "Curva de pérdida, trampa del 100 % y puente a PPO y DPO",
+      "badge": "PARES DE ENTRENAMIENTO · M2 EN CURSO"
+    }
+  ],
+  "cues": [
+    {
+      "id": "c01",
+      "sceneId": "base-vs-sft",
+      "focus": "base",
+      "tag": "MODELO BASE",
+      "display": "¿Cuál es el océano más grande? Imagina que escribes eso y el modelo continúa con otra pregunta. ¿Y el segundo más grande? Tú esperabas una respuesta y acabas de recibir un examen de geografía.",
+      "spoken": "¿Cuál es el océano más grande? Imagina que escribes eso y el modelo continúa con otra pregunta. ¿Y el segundo más grande? Tú esperabas una respuesta y acabas de recibir un examen de geografía."
+    },
+    {
+      "id": "c02",
+      "sceneId": "base-vs-sft",
+      "focus": "examples",
+      "tag": "AJUSTE SUPERVISADO",
+      "display": "Si el texto parece el comienzo de un examen, añadir otra pregunta tiene sentido. ¿Cómo le enseñamos a contestar «El Pacífico»? Le mostramos muchas órdenes con la respuesta que esperamos. Es el ajuste supervisado, o SFT.",
+      "spoken": "Si el texto parece el comienzo de un examen, añadir otra pregunta tiene sentido. ¿Cómo le enseñamos a contestar «El Pacífico»? Le mostramos muchas órdenes con la respuesta que esperamos. Es el ajuste supervisado, o ese efe te."
+    },
+    {
+      "id": "c03",
+      "sceneId": "base-vs-sft",
+      "focus": "format",
+      "tag": "PLANTILLA",
+      "display": "Vamos a pedirle una función de Python. En CodeAlpaca, cada ejemplo trae una instrucción y una solución. A veces hay un tercer campo, por ejemplo, un trozo de código que queremos corregir. En nuestra petición basta con la orden.",
+      "spoken": "Vamos a pedirle una función de Páiton. En Cód Alpaca, cada ejemplo trae una instrucción y una solución. A veces hay un tercer campo, por ejemplo, un trozo de código que queremos corregir. En nuestra petición basta con la orden."
+    },
+    {
+      "id": "c04",
+      "sceneId": "base-vs-sft",
+      "focus": "stop",
+      "tag": "FIN DE TURNO",
+      "display": "El modelo recibe una sola cadena de texto. Fíjate en el salto de línea y en la sangría del código. Conservamos la misma plantilla al preguntar y dejamos la respuesta en blanco. La marca final de los ejemplos le enseña cuándo parar.",
+      "spoken": "El modelo recibe una sola cadena de texto. Fíjate en el salto de línea y en la sangría del código. Conservamos la misma plantilla al preguntar y dejamos la respuesta en blanco. La marca final de los ejemplos le enseña cuándo parar."
+    },
+    {
+      "id": "c05",
+      "sceneId": "instruction-masking",
+      "focus": "mask",
+      "tag": "MÁSCARA",
+      "display": "Volvamos al examen. Al corregirlo, lees el enunciado entero, pero solo puntúas lo que ha escrito el alumno. Aquí hacemos lo mismo. La máscara de instrucciones deja la pregunta a la vista y reserva la nota para la respuesta, incluido el final.",
+      "spoken": "Volvamos al examen. Al corregirlo, lees el enunciado entero, pero solo puntúas lo que ha escrito el alumno. Aquí hacemos lo mismo. La máscara de instrucciones deja la pregunta a la vista y reserva la nota para la respuesta, incluido el final."
+    },
+    {
+      "id": "c06",
+      "sceneId": "instruction-masking",
+      "focus": "loss",
+      "tag": "PÉRDIDA POR TOKEN",
+      "display": "Mira la respuesta en inglés. Después de «The» toca «Pacific». Si el modelo le asigna un 20 % de probabilidad, la pérdida es 1,61. Con un 70 %, baja a 0,36. Es el efecto de tomar el logaritmo natural y cambiarle el signo.",
+      "spoken": "Mira la respuesta en inglés. Después de «de» toca «Pasífic». Si el modelo le asigna un veinte por ciento de probabilidad, la pérdida es uno coma sesenta y uno. Con un setenta por ciento, baja a cero coma treinta y seis. Es el efecto de tomar el logaritmo natural y cambiarle el signo."
+    },
+    {
+      "id": "c07",
+      "sceneId": "codealpaca-lab",
+      "focus": "split",
+      "tag": "LAB 1 · DATOS",
+      "display": "¿Cómo averiguamos si aprende a resolver otras peticiones? Antes de entrenar con CodeAlpaca, separamos los ejemplos. Usamos el 80 % para practicar y reservamos el otro 20 % para la prueba. Primero medimos el modelo base.",
+      "spoken": "¿Cómo averiguamos si aprende a resolver otras peticiones? Antes de entrenar con Cód Alpaca, separamos los ejemplos. Usamos el ochenta por ciento para practicar y reservamos el otro veinte por ciento para la prueba. Primero medimos el modelo base."
+    },
+    {
+      "id": "c08",
+      "sceneId": "codealpaca-lab",
+      "focus": "lora",
+      "tag": "SFT + LoRA",
+      "display": "En el curso anterior vimos cómo adaptar un modelo sin tocar todos sus pesos. Aquí congelamos OPT-350M y acoplamos dos adaptadores LoRA por bloque de atención. El entrenador los ajusta a partir de los errores en las respuestas.",
+      "spoken": "En el curso anterior vimos cómo adaptar un modelo sin tocar todos sus pesos. Aquí congelamos o pe te, de trescientos cincuenta millones de parámetros, y acoplamos dos adaptadores Lora por bloque de atención. El entrenador los ajusta a partir de los errores en las respuestas."
+    },
+    {
+      "id": "c09",
+      "sceneId": "codealpaca-lab",
+      "focus": "metric",
+      "tag": "SACREBLEU",
+      "display": "Repetimos la prueba y comparamos el texto generado con las soluciones de referencia. La puntuación SacreBLEU pasa de 0,4 a 14,7 sobre cien. ¿Eso garantiza que la función funciona? Para saberlo, tendríamos que ejecutar pruebas.",
+      "spoken": "Repetimos la prueba y comparamos el texto generado con las soluciones de referencia. La puntuación sacre blú pasa de cero coma cuatro a catorce coma siete sobre cien. ¿Eso garantiza que la función funciona? Para saberlo, tendríamos que ejecutar pruebas."
+    },
+    {
+      "id": "c10",
+      "sceneId": "reward-judge",
+      "focus": "choice",
+      "tag": "PARES VS NOTAS",
+      "display": "Otra pregunta de geografía. ¿Quién gobierna la Antártida? Una respuesta explica el Tratado Antártico. Otra asegura que mandan los pingüinos. Las dos contestan y se detienen. Si buscas información, ¿cuál te resulta más útil?",
+      "spoken": "Otra pregunta de geografía. ¿Quién gobierna la Antártida? Una respuesta explica el Tratado Antártico. Otra asegura que mandan los pingüinos. Las dos contestan y se detienen. Si buscas información, ¿cuál te resulta más útil?"
+    },
+    {
+      "id": "c11",
+      "sceneId": "reward-judge",
+      "focus": "pair",
+      "tag": "PREFERENCIAS",
+      "display": "Puede costarte decidir si la primera respuesta merece un siete o un ocho. Elegir entre las dos es más sencillo. Guardamos tres cosas juntas. La pregunta, la respuesta que preferimos y la que descartamos.",
+      "spoken": "Puede costarte decidir si la primera respuesta merece un siete o un ocho. Elegir entre las dos es más sencillo. Guardamos tres cosas juntas. La pregunta, la respuesta que preferimos y la que descartamos."
+    },
+    {
+      "id": "c12",
+      "sceneId": "reward-judge",
+      "focus": "score",
+      "tag": "REWARD MODEL",
+      "display": "Con muchas elecciones así entrenamos un juez, el modelo de recompensa. Le pasamos la pregunta junto a una respuesta cada vez. Al final del Transformer hay una sola salida. En el ejemplo, el tratado recibe 0,89 y los pingüinos, 0,03.",
+      "spoken": "Con muchas elecciones así entrenamos un juez, el modelo de recompensa. Le pasamos la pregunta junto a una respuesta cada vez. Al final del Transformer hay una sola salida. En el ejemplo, el tratado recibe cero coma ochenta y nueve y los pingüinos, cero coma cero tres."
+    },
+    {
+      "id": "c13",
+      "sceneId": "reward-judge",
+      "focus": "bias",
+      "tag": "EL CRITERIO",
+      "display": "Ahora imagina que quienes eligen las respuestas premian el mejor chiste. Con esos ejemplos, el mismo tipo de juez podría preferir a los pingüinos. Su puntuación refleja el criterio aprendido. Comprobar los hechos sigue siendo otra tarea.",
+      "spoken": "Ahora imagina que quienes eligen las respuestas premian el mejor chiste. Con esos ejemplos, el mismo tipo de juez podría preferir a los pingüinos. Su puntuación refleja el criterio aprendido. Comprobar los hechos sigue siendo otra tarea."
+    },
+    {
+      "id": "c14",
+      "sceneId": "bradley-terry-m2",
+      "focus": "margin",
+      "tag": "MARGEN",
+      "display": "¿Cómo corregimos al juez? Primero restamos las notas en un orden concreto. La preferida menos la descartada. En nuestro ejemplo, 0,89 menos 0,03 nos da un margen de 0,86. Si fuera negativo, el juez habría invertido el orden.",
+      "spoken": "¿Cómo corregimos al juez? Primero restamos las notas en un orden concreto. La preferida menos la descartada. En nuestro ejemplo, cero coma ochenta y nueve menos cero coma cero tres nos da un margen de cero coma ochenta y seis. Si fuera negativo, el juez habría invertido el orden."
+    },
+    {
+      "id": "c15",
+      "sceneId": "bradley-terry-m2",
+      "focus": "sigmoid",
+      "tag": "SIGMOIDE",
+      "display": "Probemos ahora con un empate. La curva que ves convierte el margen en una probabilidad. En cero, cada respuesta tiene la mitad de las opciones. Con un punto de ventaja, la probabilidad de elegir la preferida sube al 73 %.",
+      "spoken": "Probemos ahora con un empate. La curva que ves convierte el margen en una probabilidad. En cero, cada respuesta tiene la mitad de las opciones. Con un punto de ventaja, la probabilidad de elegir la preferida sube al setenta y tres por ciento."
+    },
+    {
+      "id": "c16",
+      "sceneId": "bradley-terry-m2",
+      "focus": "spring",
+      "tag": "BRADLEY-TERRY",
+      "display": "¿Recuerdas el logaritmo de antes? Ahora lo aplicamos a la probabilidad de acertar el par. Esta es la pérdida de Bradley-Terry. En el empate, el empuje para separar las notas es fuerte. Con tres puntos de ventaja apenas queda tensión.",
+      "spoken": "¿Recuerdas el logaritmo de antes? Ahora lo aplicamos a la probabilidad de acertar el par. Esta es la pérdida de Brádli Téri. En el empate, el empuje para separar las notas es fuerte. Con tres puntos de ventaja apenas queda tensión."
+    },
+    {
+      "id": "c17",
+      "sceneId": "bradley-terry-m2",
+      "focus": "columns",
+      "tag": "LAB 2 · PARES",
+      "display": "En el segundo laboratorio preparamos dos versiones de la misma conversación. En cada una guardamos los identificadores de los tokens y una máscara que distingue el texto del relleno. Dos columnas por alternativa. Cuatro en total.",
+      "spoken": "En el segundo laboratorio preparamos dos versiones de la misma conversación. En cada una guardamos los identificadores de los tokens y una máscara que distingue el texto del relleno. Dos columnas por alternativa. Cuatro en total."
+    },
+    {
+      "id": "c18",
+      "sceneId": "bradley-terry-m2",
+      "focus": "trainer",
+      "tag": "REWARDTRAINER",
+      "display": "Esta vez adaptamos GPT-2 para dar una puntuación. Procesamos tres pares por tanda y acumulamos los gradientes de ocho tandas. Así, cada actualización recoge la señal de veinticuatro pares sin tener que cargarlos todos a la vez.",
+      "spoken": "Esta vez adaptamos ge pe te dos para dar una puntuación. Procesamos tres pares por tanda y acumulamos los gradientes de ocho tandas. Así, cada actualización recoge la señal de veinticuatro pares sin tener que cargarlos todos a la vez."
+    },
+    {
+      "id": "c19",
+      "sceneId": "bradley-terry-m2",
+      "focus": "audit",
+      "tag": "EL 100 %",
+      "display": "El juez acertó el 100 % de los pares evaluados. Antes de celebrar el resultado, mira de dónde salieron. Eran pares sintéticos del propio entrenamiento. Es como repetir el examen con las mismas preguntas. ¿Qué pasaría con ejemplos nuevos?",
+      "spoken": "El juez acertó el cien por cien de los pares evaluados. Antes de celebrar el resultado, mira de dónde salieron. Eran pares sintéticos del propio entrenamiento. Es como repetir el examen con las mismas preguntas. ¿Qué pasaría con ejemplos nuevos?"
+    },
+    {
+      "id": "c20",
+      "sceneId": "bradley-terry-m2",
+      "focus": "next",
+      "tag": "M2 · EN CURSO",
+      "display": "Ya tenemos un asistente que contesta y un juez que puntúa. ¿Cómo hacemos que el asistente mejore? El segundo módulo, todavía en curso, explora dos caminos. Usar las notas del juez con PPO o aprender directamente de los pares con DPO.",
+      "spoken": "Ya tenemos un asistente que contesta y un juez que puntúa. ¿Cómo hacemos que el asistente mejore? El segundo módulo, todavía en curso, explora dos caminos. Usar las notas del juez con pe pe o o aprender directamente de los pares con de pe o."
+    }
+  ]
+}
